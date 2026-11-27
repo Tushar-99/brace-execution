@@ -644,3 +644,23 @@ scratchpad, before the v2 runs.
   only (new 'What BRACE achieved' slide; slide 14 adds CVaR95 below calibrated AC in simulation, -14 / -22 hs, and
   2nd of 63 on tail risk in the unseen agent-based simulator); Scope and Insight slides moved to backups E and F;
   one footnote on slide 11 keeps the real-flow caveat. Script 2,559 words, 20:00 at ~130 wpm. main.pdf 22 pages.
+
+## 2026-11-27 — Independent review and amendment A13 (review_A13; exploratory except E5)
+- 20:37 `BRACE_v2/review_A13/PLAN.md` written and hashed (PLAN.sha256) before any A13 evaluation and before any IEX
+  day after 2026-06-12 was read: E1 risk-matched urgency frontier, E2 trajectories / clones / effective urgency, E3
+  adversary-direction control (training), E4 replay with persistent impact and a deeper book, E5 confirmatory test on
+  107 fresh IEX days (2026-06-15..11-13), E6 PPO budget x10, E7 statistical re-analysis, E8 simulator-replay agreement.
+  Single-author registration (co-author not signed). Outputs only in review_A13; study folders read, never written,
+  except the provenance step below.
+- 20:37 Provenance: sha256 manifest + tarball of src/scripts/configs/tests/tools/docs as run
+  (review_A13/provenance, tarball sha256 686b75df8bc4...); git repository for code and docs (commit 8d5eac7 = that
+  snapshot; 425a574 = `code_version()` fix: it hashed ROOT/src under the results root, where src is empty, so every
+  DGX / A11 / A12 training record stored src-e3b0c44298; it now hashes CODE_ROOT and marks a dirty tree); cluster venv
+  frozen (review_A13/provenance/pip_freeze_cluster_venv.txt; DGX: torch 2.7.1+cu128 per the run registry).
+- 20:49 DGX login works again (refused since 21 Nov); A13 E3/E6 trainings run there (B200, torch 2.7.1), the same
+  hardware class as the stored runs; cluster gpuq was reserved until 07:13 next day.
+- 2026-11-28 04:10 A13 results (review_A13/RESULTS.md): E5 confirmatory on 107 fresh IEX days: C1 supported (plain
+  policy CVaR95 -3.58 hs vs TWAP), C2 not supported (+0.32 hs above the AC urgency frontier). E1: every BRACE policy
+  above the classical schedule frontier (plain +0.21 hs [+0.08, +0.33]; dominated by AC kappaT=3). E3: the adversary's
+  direction matters (random direction of equal norm: no effect). E4 (interim): with a deeper book the tail advantage
+  over TWAP reverses. Cluster SLURM controller stopped launching jobs ~23:20 (admins); E5 and E2 clones run on the DGX.
