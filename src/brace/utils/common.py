@@ -75,16 +75,21 @@ def file_hash(path: str | Path, n: int = 16) -> str:
 
 
 def code_version() -> str:
+    # 2026-11-27 (review A13, provenance fix): the code lives under CODE_ROOT, not under the results root ROOT
+    # (BRACE_ROOT). Hashing ROOT/src gave the SHA-256 of nothing ("src-e3b0c44298") for every run whose results root
+    # was not the code folder (all v2 / A11 / A12 training records). A dirty working tree is marked "+dirty".
     try:
-        out = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
+        out = subprocess.run(["git", "-C", str(CODE_ROOT), "rev-parse", "--short", "HEAD"],
                              capture_output=True, text=True, timeout=5)
         if out.returncode == 0:
-            return out.stdout.strip()
+            st = subprocess.run(["git", "-C", str(CODE_ROOT), "status", "--porcelain", "--", "src"],
+                                capture_output=True, text=True, timeout=5)
+            return out.stdout.strip() + ("+dirty" if st.returncode == 0 and st.stdout.strip() else "")
     except Exception:
         pass
     # fall back to a hash of the source tree
     h = hashlib.sha256()
-    for p in sorted((ROOT / "src").rglob("*.py")):
+    for p in sorted((CODE_ROOT / "src").rglob("*.py")):
         h.update(p.read_bytes())
     return "src-" + h.hexdigest()[:10]
 
