@@ -1,0 +1,85 @@
+{
+ "seed": 20261118,
+ "untouched": [
+  "ADBE",
+  "COST",
+  "MU",
+  "SBUX"
+ ],
+ "universe": [
+  "AAPL",
+  "AMD",
+  "AMZN",
+  "AVGO",
+  "CMCSA",
+  "CSCO",
+  "FB",
+  "GOOG",
+  "INTC",
+  "MSFT",
+  "NFLX",
+  "NVDA",
+  "PEP",
+  "PYPL",
+  "QCOM",
+  "TSLA"
+ ],
+ "train": [
+  "AAPL",
+  "AMZN",
+  "AVGO",
+  "CMCSA",
+  "CSCO",
+  "GOOG",
+  "MSFT",
+  "NFLX",
+  "PEP",
+  "PYPL",
+  "QCOM",
+  "TSLA"
+ ],
+ "heldout": [
+  "AMD",
+  "FB",
+  "INTC",
+  "NVDA"
+ ],
+ "large_tick": [
+  "AMD",
+  "CMCSA",
+  "CSCO",
+  "INTC",
+  "MSFT",
+  "QCOM"
+ ],
+ "small_tick": [
+  "AAPL",
+  "AMZN",
+  "AVGO",
+  "FB",
+  "GOOG",
+  "NFLX",
+  "NVDA",
+  "PEP",
+  "PYPL",
+  "TSLA"
+ ],
+ "median_spread_ticks_train_days": {
+  "AAPL": 2.0,
+  "AMD": 1.0,
+  "AMZN": 52.5,
+  "AVGO": 14.000000000000002,
+  "CMCSA": 1.0,
+  "CSCO": 1.0,
+  "FB": 3.0,
+  "GOOG": 56.5,
+  "INTC": 1.0,
+  "MSFT": 1.0,
+  "NFLX": 13.0,
+  "NVDA": 5.0,
+  "PEP": 2.0,
+  "PYPL": 2.0,
+  "QCOM": 1.5,
+  "TSLA": 13.5
+ }
+}

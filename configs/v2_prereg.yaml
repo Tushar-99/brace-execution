@@ -1,0 +1,346 @@
+# BRACE v2 analysis rules. Written on 2026-11-18 (about 13:30 IST) BEFORE any v2 calibration, training or evaluation.
+# The user decided (2026-11-18) that the full run, including the held-out test evaluation, goes ahead before co-author
+# review; co-authors review the results afterwards. These rules are therefore fixed by the analyst, not signed off.
+# Any later change is added under `amendments` with its date and what had been run at that time.
+
+scope:
+  data: Nasdaq TotalView-ITCH sample days, books rebuilt by tools/itch_to_lobster.py (../../BRACE/data/itch/lobster)
+  days: {train: 10 days 2019-01-30 .. 2021-07-13, validation: [2021-08-13, 2025-11-28 (early close)],
+         test: 2025-12-08 .. 2025-12-12, later_test: [2026-05-15, 2026-05-18, 2026-06-12]}
+  stocks: docs/stock_roles.json (12 training, 4 held-out, 4 untouched; drawn with seed 20261118)
+  normalisation: coarse tick and sizes per day (src/brace/data/itch.py, docs/DESIGN.md 2.1)
+
+methods:
+  schedules (1 deterministic policy each, chosen on the training simulator): [twap, twap_l1, vwap, ac_cal, best_expert,
+    ac_budget, ac_lo (new), ac_lo_imb (new)]
+  learned: {stack: PPO 10 seeds, stack_dr: PPO with day randomisation 10 seeds (new), es: 5, ppo_es: 5, ac_cem: 5,
+            ddqn_place: 5, a4: 5, brace: 5}
+  settings: as BRACE_N25 (configs/base.yaml policy / execution sections; 20 PPO iterations; evolution 200,000 episodes)
+
+primary_sets:
+  test: v2_test (training stocks, nominal QR-R simulator of the 5 test days)
+  later_test: v2_oot (training stocks, simulator of the 3 later-test days)
+  held_out: v2_heldout_test and v2_heldout_oot pooled (held-out stocks)
+  episodes: 2048 per policy and set, common random numbers within a set, risk budget at its reference value
+
+hypotheses:
+  H_DR:
+    claim: Day-randomised PPO (stack_dr) is cheaper than PPO trained on the pooled simulator (stack)
+    comparisons: stack_dr minus stack, mean cost and CVaR95, on test, later_test, held_out (6)
+    unit: training seed (10 per group); difference of means, percentile bootstrap 95 % (10,000 resamples), Welch t,
+      Holm over the 6
+    better: difference < 0, interval below 0 and Holm p < 0.05
+    not_worse: interval upper end below +0.10 hs
+    supported_if: better on at least 3 of 6 and not worse on the others
+  H8:
+    claim: Almgren-Chriss with passive child orders (ac_lo_imb) is cheaper than the calibrated Almgren-Chriss
+      schedule (ac_cal), and more so on more active stocks
+    comparisons: ac_lo_imb minus ac_cal, mean cost and CVaR95, on test, later_test, held_out (6); single policies, so
+      paired episode bootstrap on common random numbers (10,000 resamples) and a paired permutation-free Wilcoxon
+      signed-rank test on episode costs; Holm over the 6
+    supported_if: better on at least 3 of 6 and not worse on the others
+    activity_part: Spearman correlation across stocks (training + held-out, test period) between the stock's
+      QR event rate on the training days and its cost gain (ac_cal minus ac_lo_imb, bps); supported if rho > 0 with
+      a 95 % bootstrap interval above 0
+  R1_replication:
+    claim: (stage-D claim of BRACE_N25) calibrated Almgren-Chriss is cheaper than PPO
+    comparisons: ac_cal minus stack, mean cost and CVaR95, on test, later_test, held_out (6); the schedule is one
+      fixed value, so the interval is over PPO seeds; Holm over the 6
+  R2_original:
+    claim: (original BRACE claim C3) constrained-adversary training (brace) transfers better than PPO
+    comparisons: brace minus stack mean cost on the unseen simulators (e5_knn, e5_abm, e5_gen) and on held_out (4);
+      seed-level, Holm over the 4
+
+descriptive:
+  - every method on every primary, per-day, unseen-simulator, shift and perturbation set (tables)
+  - "day-level analysis (Agarwal et al. 2021): tasks = (test or later-test day) x (training / held-out stocks), 16
+    tasks; interquartile mean of per-seed costs normalised per task by (cost - cost of ac_cal) / cost of twap;
+    stratified bootstrap over seeds within tasks (5,000); probability of improvement P(X < Y) between method pairs;
+    performance profiles"
+  - hierarchical bootstrap over days and seeds for stack_dr minus stack on the per-day sets
+  - risk-budget control (e8, 10 budget levels) for stack, stack_dr, ppo_es, es (seeds 0-4) and ac_budget
+  - "simulator realism (LOB-Bench / Get-Real style): distributions of spread, best-queue sizes, queue imbalance,
+    inter-event times, event-type shares and 10-s / 60-s mid-price returns, real test days against every simulator
+    family; Wasserstein-1 and Kolmogorov-Smirnov distances"
+  - compute per method
+
+reporting: Every comparison above is reported, favourable or not. The earlier studies' verdicts are unchanged.
+
+# All amendments below were made before any evaluation of any v2 policy had run (every evaluation list was gated
+# shut until the rebuilt simulators existed); none changes a hypothesis, a comparison, a test or a selection rule.
+amendments:
+  - id: A1
+    date: 2026-11-18
+    what: The held-out test evaluation runs without a co-author sign-off of this file first (the user's decision,
+      2026-11-18 - results first, co-author review afterwards).
+  - id: A2
+    date: 2026-11-18
+    what: Price-move variance target computed within each day and in that day's coarse ticks
+      (calib.qr_calib.realised_pref_var); the pooled version included the jumps between days months or years apart.
+      Fits redone before training.
+  - id: A3
+    date: 2026-11-18
+    what: Crypto converter fixes (book cleared at each Tardis snapshot, per-message batching of level updates,
+      110 ms execution look-back on batched venues); all 12 crypto assets rebuilt. Crypto and IEX QR tables built on
+      a large-memory cluster CPU node and fitted on the DGX (scripts/v2_market.py tables / fit, same functions as
+      calib); IEX NVDA events rebuilt (the first build had run out of memory unnoticed).
+  - id: A4
+    date: 2026-11-18
+    what: "Data fix - Meta Platforms trades as META on Nasdaq since 2022-06-09; the asset FB was read under the
+      symbol FB on every day, which after that date is another, nearly untraded security (about 42 USD, 0-56 shares a
+      day). brace.data.itch.read_day now reads FB as META from 2022-06-09 (training days unchanged). FB events
+      rebuilt; test / later-test simulators (tables and test-period residual), the high-volatility simulator and the
+      per-day tables of the test / later-test days rebuilt. sim_params_val keeps a wrong but unused FB slice
+      (validation and ES snapshot selection use the training stocks only)."
+  - id: A5
+    date: 2026-11-18
+    what: High-volatility simulator (e9_hivol) built for the first time (the step had been killed silently at the
+      48 GB memory limit of the slice job); its event frames now hold only the 28 columns the tables use.
+      Compute moved to DGX B200s (one 3g.90gb slice, two full B200s with CUDA MPS); evaluation through
+      brace.exp.job is bit-identical across GPU types (tested 2026-11-12).
+  - id: A6
+    date: 2026-11-18
+    what: "Extension at the user's request (try all approaches on standard benchmarks). Not part of the hypotheses
+      above; reported as descriptive comparisons, every method on every set, favourable or not.
+      (a) Every other method of the codebase, each with the simulator family, seeds (5; schedules 1) and evolution
+      budget it had in the earlier BRACE studies, and no new tuning - schedules pov, cj, imb, ow, a9_kl, a9_amb;
+      deep RL a2c, a11, lnac, ddqn_mo, ppo_mv, ppo_dr, a3, rambo, mopo; BRACE ablations brace_lik, brace_know,
+      brace_mean; evolution cma, cem, ga, ars, snes; hybrids on PPO, A2C, DDQN and AC (es, cma, cem, ga, ars, snes
+      where they exist), brace_es, a4_es; seed ensembles ens_a2c_ga, ens_ppo_cma (lists t3a, t3b, t3c).
+      (b) Standard benchmarks for every policy - the task grid of Nevmyvaka, Feng and Kearns (ICML 2006): AMZN, NVDA,
+      QCOM x 5,000 / 10,000 shares x 2 / 8 minutes on the test-period simulators (they used 4 or 8 decision points;
+      the policies here act at N = 10); and the free LOBSTER sample day (AAPL, AMZN, GOOG, INTC, MSFT, 2012-06-21)
+      as an evaluation-only queue-reactive simulator, with the study's task mix and the same share / horizon grid.
+      (c) Policies not yet on the perturbation sets and the risk-budget grid (brace, a4, ddqn_place, ac_cem and the
+      extension policies) evaluated there too. Lists ev3, ev3m."
+  - id: A7
+    date: 2026-11-18
+    what: "Reporting rule for simulator quality, fixed before any policy evaluation (no evaluation had run; core and
+      extension training partly done). Every simulator asset's calibration loss (brace.calib.fit.fit_theta: price-move
+      variance and mean best-queue size against the real data) is reported. Assets with loss > 1 are flagged in every
+      table that shows them, and each market-level summary (CHI-X, IEX, crypto, untouched, LOBSTER) is given twice -
+      over all assets and over assets with loss <= 1. The crypto venues are small-tick markets (Binance BTC: spread of
+      one 0.01-USD tick, price moves of several USD a second), for which a queue-reactive model with one-tick price
+      steps is known to be a poor description (Huang, Lehalle and Rosenbaum 2015); the crypto results are descriptive
+      only and read with that caveat. The rule is the same for every method and changes no hypothesis or test."
+  - id: A8
+    date: 2026-11-18
+    what: "Summary of the extension (A6), fixed before any policy evaluation (src/brace/v2report/extension.py).
+      Benchmark sets (24): the three primary settings (test, later test, held-out stocks pooled); the four
+      Nevmyvaka-Feng-Kearns cells; the LOBSTER 2012 task mix and its four share / horizon cells; the unseen families
+      e5_knn, e5_abm, e5_gen; the shifts e9_hivol, e9_horizon, e9_size; the markets untouched (test, later), IEX
+      (test, later), CHI-X, crypto. On each set every method gets its mean over seeds of the per-seed mean cost (hs)
+      and of the per-seed CVaR95; methods are ranked per set (1 = cheapest, ties averaged). Average rank over the 24
+      sets for each measure, Friedman test and Nemenyi critical difference at 5 % (Demsar 2006, JMLR 7:1-30), over
+      the methods with results on all 24 sets (others listed with the sets they miss). Sets share policies and
+      simulators, so the test is descriptive. Position of BRACE (method brace, the registered constrained-adversary
+      variant; ablations and hybrids shown, never substituted) on every set: its two ranks, the cheapest method, and
+      brace minus ac_cal and brace minus stack with 95 % seed-bootstrap intervals (no new hypothesis, no p-values).
+      Perturbation and per-day sets are reported in tables but not ranked (they are variants of the test set)."
+  - id: A9
+    date: 2026-11-19
+    what: "Exploratory extension at the user's request (2026-11-19), written AFTER the core results were seen: every
+      registered test (H_DR, H8, R1, R2) and every core descriptive table (results/v2/RESULTS.md of 2026-11-19 03:33),
+      plus part of the extension evaluation. It is therefore NOT confirmatory: no p-values, no hypothesis, every
+      method treated identically, policies frozen (no retraining, no tuning), every number reported whatever it shows.
+      Nothing below was run before this text was written (the stock selection included).
+      (a) Forty more held-out Nasdaq stocks. Selection, from the Nasdaq TotalView-ITCH files already on disk: stock
+      directory of 2025-11-28 - market category Q (Global Select), issue classification C (common stock), not an ETP,
+      authenticity P (live); last visible trade price (ITCH C or P message) >= 5 USD; ranked by the number of visible
+      executions (ITCH E and C messages) on 2025-11-28, ties by symbol; the 40 highest-ranked symbols that are not
+      among the 20 study stocks (META counts as FB; other share classes of a study company are excluded too -
+      GOOGL for GOOG; clarification added 2026-11-19 07:23, before the selection was computed) and that have at least one visible execution under the same
+      symbol on each of the 8 test and later-test days. Books rebuilt by the study's tools (itch_filter,
+      itch_to_lobster), events and simulators built by the v2 procedure of the untouched stocks (scripts/v2_market.py:
+      per-day normalisation, queue-reactive tables and price-move fit of each period, family qr). Sets v2_ho40_test,
+      v2_ho40_oot (2,048 episodes per policy, study task, common random numbers). The tool and its output
+      (selection table) are kept in markets/ho40.
+      (b) Replay of the recorded order flow. A replay simulator (src/brace/replay) runs the recorded events of the
+      real day through the study's book representation (the same events the simulators are calibrated on: coarse
+      ticks, K = 3 levels a side, sizes in the day's average event size). After every recorded event the book is set
+      to the recorded state plus the policy's own resting order, and the reference price follows the record. The
+      policy acts exactly as in the simulators (same observation, same actions): its market orders fill against the
+      queues present at that moment and leave no trace on later states (no persistent price impact); its limit
+      order joins the back of the recorded queue, cancellations at its level hit the volume ahead with probability
+      ahead / queue (the simulators' rule), recorded market buys at its level fill the volume ahead first and then
+      the order; an order whose price leaves the 3-level window unfilled is dropped (the simulators' rule); hidden
+      executions and events outside the window do not change the visible queues; the forced final market order is
+      as in the simulators. Constants (tick in bps, daily volume, volatility, event rate) are those of the matching
+      simulator. Episodes: stock and day drawn uniformly from the set, start time uniform in the day's 09:45-15:45
+      window leaving 20 s before and the horizon after it, horizon and order size from the study's draws; 2,048
+      episodes per policy and set; the same draws for every policy. Sets: rp_test (12 training stocks, 5 test days),
+      rp_oot (training stocks, 3 later-test days), rp_heldout_test / _oot (4 held-out stocks), rp_untouched_test /
+      _oot, rp_ho40_test / _oot (the stocks of (a)), rp_iex_test / _oot, rp_chix_test, rp_lob12 (2012-06-21). Crypto
+      is not replayed (small-tick venues, amendment A7). Checks before any policy is replayed, reported in full:
+      (i) with no order the replayed book equals the recorded state after every event; (ii) the cost of market-order
+      TWAP in the replay equals a direct computation from the recorded states; (iii) diagnostic only - the share of
+      recorded events whose recorded next state the simulator's own event rule reproduces from the recorded state.
+      (c) Analysis, descriptive as in A8: per set the seed-mean of per-seed mean cost and CVaR95, ranks, the cheapest
+      method; average rank over the replay sets for methods with all of them; position of brace (brace - ac_cal,
+      brace - stack, 95 % seed-bootstrap intervals); for every method the replay-minus-simulator difference on
+      matching sets (rp_test vs v2_test, rp_oot vs v2_oot, rp_heldout vs v2_heldout, rp_untouched vs
+      v2_untouched, rp_ho40 vs v2_ho40, rp_iex vs v2_iex, rp_chix vs v2_chix, rp_lob12 vs v2_lob12) with 95 %
+      seed-bootstrap intervals. Methods: all 63 of A6, as trained. Lists ev4 (v2_ho40), ev5 (replay)."
+  - id: A10
+    date: 2026-11-20
+    what: "Exploratory follow-up at the user's request (2026-11-20, for a paper about BRACE), written AFTER every
+      result of the core study, the extension (A6-A8) and A9 had been seen, including the observation that BRACE
+      is cheaper than PPO on the shift sets and costlier on IEX / CHI-X. It is therefore NOT confirmatory: the
+      registered verdicts (H_DR, H8, R1, R2) stay exactly as they are, no p-values, no new hypothesis, every number
+      reported whatever it shows, and none of the 63 trained policies is retrained or tuned. Nothing below had run
+      when this text was written (2026-11-20 08:30).
+      (a) PPO on BRACE's training simulator. R2 changes two things at once (design doc sec. 8, point 1): PPO (stack)
+      is trained on qr, BRACE on qrr with the adversary. New runs stack@qrr_s0..s4: method stack, family qrr, seeds
+      0-4 (BRACE's seeds), the configuration, iterations, environments and network of stack and brace, no
+      adversary, no overrides, no tuning (list t10). Evaluated on every set on which brace was evaluated (the 63
+      sets holding brace@qrr_s*.parquet on 2026-11-20: 51 simulator sets incl. the risk-budget grid e8 with the
+      same kappa grid, the six perturbation sets and the day sets; 12 replay sets), with the same episodes (common
+      random numbers) and the same device rule as brace (simulator sets on the DGX through brace.exp.job, replay
+      sets on cluster CPU nodes) (lists ev10, ev10r). Reported: brace - stack@qrr (the adversary alone, same
+      simulator) and stack@qrr - stack (the training simulator alone) on every set, seed-mean of per-seed mean
+      cost and CVaR95 with 95 % seed-bootstrap intervals; the four R2 sets (e5_knn, e5_abm, e5_gen, held-out
+      pooled) shown first. stack@qrr is not inserted into the 63-method rank tables (they stay as published); a
+      separate table gives the rank it would have on each set.
+      (b) Perturbation intervals: brace - stack, brace - ac_cal and brace - stack@qrr on the six perturbation
+      sets (e13_*), same 95 % seed-bootstrap intervals as the A8 BRACE-position table (all seeds of each method).
+      (c) Ablation: brace_lik, brace_know, brace_mean, brace_es and stack@qrr, each minus brace, on every set where
+      both have results, 95 % seed-bootstrap intervals; per block (primary, NFK, LOBSTER, unseen, shifts,
+      perturbations, markets, replay) the number of sets with the interval below 0, above 0, or containing 0.
+      (d) Fill diagnostics. A diagnostic re-run (src/brace/exp/a10.py fills_job) of fixed policies on fixed sets
+      with the same episodes; it only reads the book's fill counters around the policy's own orders and must give
+      the stored episode costs exactly (checked and reported per policy and set). Per episode: share of the order
+      executed by the policy's market orders, by its limit orders, and by the forced final market order; limit
+      volume posted and filled (fill rate). Policies: brace, brace_lik, brace_know, brace_mean, brace_es,
+      stack@qrr, stack (seeds 0-4), ddqn_place (seeds 0-4), ac_cal, ac_lo, ac_lo_imb, twap, twap_l1. Sets:
+      v2_test, v2_heldout_test, e9_hivol, e9_size, v2_untouched_test, v2_iex_test, v2_iex_oot, v2_chix_test,
+      v2_lob12 (DGX) and rp_test, rp_iex_test, rp_chix_test (cluster CPU) (lists fd10, fr10). Question, fixed
+      here: does BRACE's cost gap to stack and to ac_cal across these sets go with its limit-order share and its
+      fill rate? Reported per set and method with 95 % seed-bootstrap intervals, and the across-(method, set)
+      Spearman correlation between passive share and cost minus ac_cal, descriptive only.
+      Report: src/brace/v2report/a10.py -> results/v2/A10.md, tables TB1-TB5."
+  - id: A11
+    date: 2026-11-20
+    what: "Per-dataset replication at the user's request (2026-11-20), written AFTER every result above (core study,
+      A6-A10) had been seen and BEFORE any A11 step: no A11 data, stock role, simulator, policy or number existed when
+      this text was written. Exploratory as a whole; the predictions P1-P5 below are fixed here and scored exactly as
+      stated; the registered verdicts of the main study stay as they are.
+      Aim: the main study trains once (12 Nasdaq stocks, 2019-2021 days) and tests elsewhere. A11 trains and tests
+      inside each of three other datasets, so that the venue and stock mismatch is removed.
+      Datasets, one study root each (/wd/users/s24124/BRACE_A11/<name>, sharing this code):
+      (1) iex - IEX DEEP+ books (data/iex/lobster of the BRACE folder) of the 16 universe stocks (META for FB). Roles
+      = the main study's: training AAPL AMZN AVGO CMCSA CSCO GOOG MSFT NFLX PEP PYPL QCOM TSLA; held-out AMD INTC META
+      NVDA. Days: training = the last trading day of each month January-October 2025 (2025-01-31, 02-28, 03-31,
+      04-30, 05-30, 06-30, 07-31, 08-29, 09-30, 10-31); validation = 2025-11-14 and the early close 2025-11-28; test
+      and later test = the main study's (2025-12-08..12; 2026-05-15, 2026-05-18, 2026-06-12).
+      (2) chix - Nasdaq Canada CHI-X books of the 21 stocks of the main study's CHI-X set, 22 days: training
+      2020-08-31..2020-09-10 (8 days), validation 2020-09-11 and 09-14, test 2020-09-15..09-22 (6 days), later test
+      2020-09-23..09-30 (6 days).
+      (3) nas40 - the forty A9 stocks (configs/base.yaml v2_markets.ho40) on the main study's 20 Nasdaq ITCH days, same
+      days and splits. Books of the 12 training and validation days rebuilt by the A9 tools (itch_filter,
+      itch_to_lobster; A9 rebuilt the test days). A stock enters only if it has at least one visible execution under
+      its symbol on every training and validation day (stocks listed later drop out).
+      Held-out stocks of chix and nas40: n_held = round_half_up(n / 4), drawn with numpy default_rng(20261118) and
+      stratified by tick size as in the main study: median over the training days of the per-day median quoted
+      spread in ticks (chix: data atlas column spread_ticks_med; nas40: the same statistic from the rebuilt books by
+      the data-atlas tool), large tick if <= 1.5 ticks; k_large = round_half_up(n_held * n_large / n) drawn from the
+      large-tick stocks first, the rest from the small-tick stocks; all other stocks are training stocks.
+      Settings: each root's configs/base.yaml is the main study's with only the data block (assets, roles, days,
+      splits, book folder) and the v2 role fields changed, and no extra markets. Same calibration (every simulator
+      family and fit of the main study, same caps), behaviour prior and kappa-range rule, day tables, training lists,
+      families, seeds (stack and stack_dr 10, schedules 1, others 5), budgets and networks; nothing is tuned to a
+      dataset.
+      Methods: all 63 of A6 (lists t1, t2, t3a, t3b, t3c of brace.exp.v2) plus the A10 control stack@qrr (seeds 0-4),
+      64 methods per dataset.
+      Sets per dataset (the main study's definitions on that dataset's simulators): v2_val; v2_test, v2_oot,
+      v2_heldout_test, v2_heldout_oot; e9_hivol, e9_horizon, e9_size; e13_base, e13_noise0.2, e13_lat50, e13_missing,
+      e13_scale0.8, e13_scale1.2; e5_knn, e5_abm, e5_gen; the risk-budget grid e8 as in the main study; the per-day
+      sets v2_dayT_* / v2_dayH_*; replay rp_test, rp_oot, rp_heldout_test, rp_heldout_oot (that dataset's recorded
+      events). Device rule as before: simulator sets on DGX B200 through brace.exp.job, replay sets on cluster CPU
+      nodes (BRACE_DEVICE=cpu); calibration and training on DGX B200 slices.
+      Trained-elsewhere comparison: the main study's 63 policies and stack@qrr as trained on Nasdaq (run-id tag nas)
+      on each dataset's primary, shift, perturbation and replay sets, same episodes.
+      Fill diagnostics (A10d procedure; fills_job must reproduce the stored costs): brace, stack@qrr, stack (seeds
+      0-4), ac_cal, ac_lo, twap_l1 on v2_test and rp_test of each dataset.
+      Predictions, per dataset. A difference counts when its 95 % seed-bootstrap interval (difference of seed means,
+      as in A10) lies entirely below or above 0.
+      P1: brace - stack@qrr (mean cost) is below 0 on at least 5 of the 6 perturbation sets.
+      P2: brace - stack@qrr (CVaR95) is below 0 on more of the 13 primary, shift and perturbation sets than it is
+      above 0.
+      P3: brace - ac_cal (mean cost) is below 0 on at most 1 of the 4 replay sets.
+      P4: BRACE's limit fill rate (mean over seeds) is lower on rp_test than on v2_test.
+      P5: brace trained on the dataset minus brace trained on Nasdaq (mean cost) is below 0 on at least 3 of the 4
+      primary sets.
+      Reporting, per dataset: the main study's tables (every method's seed mean of mean cost and CVaR95 on every set;
+      ranks over the 64 methods; BRACE position with brace - ac_cal, brace - stack, brace - stack@qrr), the A10
+      tables (adversary isolated, ablation counts, fills), trained-here minus trained-on-Nasdaq differences, the
+      calibration quality of every asset (A7 rule), and P1-P5 as met or not met. Every number is reported whatever it
+      shows. Report: src/brace/v2report/a11.py -> results/v2/A11.md.
+      Planned next, registered separately before it runs (A12): a simulator version whose limit-order fills are
+      calibrated to the recorded queues."
+  - id: A12
+    date: 2026-11-21
+    what: "Fill-calibrated simulators and a second replay rule for resting orders, at the user's request (2026-11-20:
+      fix the simulator's limit-order fills so that they match real data; 2026-11-21: start it while A11 finishes).
+      Written AFTER the core study, A6-A10 and the A12 design diagnostic below had been seen, and while the last A11
+      jobs were running: no A11 result had been analysed, and no A12 calibration, policy or number existed. Exploratory
+      as a whole; the predictions Q1-Q6 below are fixed here and scored exactly as stated; every earlier verdict and
+      every result under the registered replay rule (A9b) stays as it is and is still reported.
+      Design diagnostic (training days only; /wd/users/s24124/BRACE_A12/diag, probe_<dataset>_train.json): TWAP whose
+      every child order is a limit sell at L1, on the training stocks and training days, 768 episodes. Under the
+      registered replay rule a resting order is dropped unfilled when the recorded price moves through it (the recorded
+      best bid reaches its price). That happens to 45 % of the posted L1 volume on the main study's training days
+      (IEX 52 %, CHI-X 35 %, nas40 27 %). L1 fill rates, registered replay / with fills up to the recorded bid volume
+      at or above the order's price / training-period simulators QR, QR-R: main 0.15 / 0.23 / 0.38, 0.34; IEX 0.05 /
+      0.14 / 0.09, 0.16; CHI-X 0.16 / 0.36 / 0.37, 0.23; nas40 0.16 / 0.25 / 0.40, 0.23. So the registered rule is the
+      pessimistic end for limit orders, and the simulator-replay fill gap of A10 is partly a replay-rule effect.
+      (a) Trade-through replay rule (brace.replay.replay, spec fill_rule tt; sets rp_tt_<x> = rp_<x> with the same
+      episodes, windows and seeds): when the recorded price moves through the policy's resting sell order, the order
+      first fills at its own price up to the recorded bid volume priced at or above it; only the rest is dropped.
+      Everything else as A9b.
+      (b) Fill-calibrated simulators (brace.sim.core, artifact fill_eta): a background market buy that reaches the
+      policy's resting order (beyond the volume ahead) trades with it with probability eta[stock]; otherwise it trades
+      with other liquidity at that price, the volume ahead is consumed, and the order keeps its volume. eta = 1 for
+      every stock reproduces the simulator in distribution; without the artifact the code path is unchanged (checked
+      bit-identical, logs of /wd/users/s24124/BRACE_A12/diag/test_equiv). Calibration (brace.exp.a12), per dataset and
+      per simulator family (qr, qrr, hawkes, sdhawkes, mdqr, gen, knn, abm; qrr variants use the qrr fit): target =
+      the L1 probe's limit fill rate per training stock in the trade-through replay of the training days (2048
+      episodes, draws seed 12012, windows seed 12089, cluster CPU); eta per training stock by 10 bisection steps on
+      [0, 1] on the training-period simulator with common random numbers (DGX), eta = 1 where the simulator at eta = 1
+      fills no more than the target; stocks without a fit (held-out stocks) take the family's median over training
+      stocks. The same eta applies to every simulator of the family in that root (training, validation, test, later
+      test, high-volatility; perturbation and shift sets; the unseen families of e5). The probes on the validation days
+      (both rules) and on the training- and validation-period QR / QR-R simulators with and without eta are reported
+      as checks.
+      (c) Studies (/wd/users/s24124/BRACE_A12, scripts/a12_make_roots.py), datasets main (the main study) and A11's
+      iex, chix, nas40, each with the source study's data, stock roles, days and simulators (links, nothing copied or
+      changed): root <ds> = the fill-calibrated study: behaviour prior and kappa range refit on the calibrated QR-R by
+      the same code, then the 64 methods of A11 (266 runs) trained again with the same code, settings, seeds, budgets
+      and networks; evaluated on the simulator sets v2_test, v2_oot, v2_heldout_test, v2_heldout_oot, the six e13
+      perturbations, e9_hivol, e9_horizon, e9_size, v2_val, e5_knn, e5_abm, e5_gen (all calibrated), and on the replay
+      sets under both rules: rp_test, rp_oot, rp_heldout_test, rp_heldout_oot (main also rp_untouched_test and
+      rp_untouched_oot); fills (A10d procedure) for A11's fill policies on v2_test, rp_test and rp_tt_test. Root
+      <ds>_orig = the source study's own 266 policies, kappa range and windows on the same replay sets under the
+      trade-through rule (fills on rp_tt_test), plus a reproduction check of two policies on rp_test against the
+      source's stored episodes. Not included (compute): per-day sets, the e8 grid, the Nasdaq-trained cross
+      evaluation of A11, the main study's other-venue replay sets. Device rule as A11: replay sets and probes on
+      cluster CPU nodes (BRACE_DEVICE=cpu), fits, training and simulator sets on DGX B200 slices.
+      Predictions, per dataset. A difference counts when its 95 % seed-bootstrap interval (difference of seed means,
+      as in A10 / A11; single-seed schedules as one seed) lies entirely below or above 0. 'Source' = the main study or
+      the A11 root of the dataset; primary replay sets = the four rp_x / rp_tt_x of test, oot, heldout_test,
+      heldout_oot.
+      Q1: twap_l1's limit fill rate on v2_test of the calibrated simulator is within a factor 1.5 of its fill rate on
+      rp_tt_test (ratio between 1/1.5 and 1.5).
+      Q2: brace trained on the calibrated simulator minus brace of the source (mean cost) is below 0 on at least 3 of
+      the 4 primary trade-through replay sets.
+      Q3: the same difference is below 0 on at least 3 of the 4 primary registered-rule replay sets.
+      Q4: brace - ac_cal, both of the calibrated study (mean cost), is below 0 on at least 2 of the 4 primary
+      trade-through replay sets.
+      Q5: the Spearman correlation over the 64 methods between the seed-mean mean costs on v2_test and on rp_tt_test is
+      higher in the calibrated study than in the source (source: its v2_test and its rp_tt_test from <ds>_orig).
+      Q6: in the calibrated study, brace - stack@qrr (CVaR95) is below 0 on more of the 13 primary, shift and
+      perturbation sets than it is above 0.
+      Reporting, per dataset: eta per family and stock with the fit and the checks; every method's seed mean of mean
+      cost and CVaR95 on every set (calibrated study), ranks over the 64 methods; calibrated minus source for every
+      method on every replay set under both rules; the source study's methods under both replay rules (rule effect per
+      method, ranks under each rule); fills; Q1-Q6 as met or not met. Every number is reported whatever it shows.
+      Report: src/brace/v2report/a12.py -> results/v2/A12.md."

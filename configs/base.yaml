@@ -1,0 +1,109 @@
+# BRACE v2 base configuration, written by scripts/v2_make_config.py (docs/DESIGN.md). Do not edit by hand.
+data:
+  lobster_date: 2019-01-30..2026-06-12
+  assets: [AAPL, AMD, AMZN, AVGO, CMCSA, CSCO, FB, GOOG, INTC, MSFT, NFLX, NVDA, PEP, PYPL, QCOM, TSLA]
+  train_assets: [AAPL, AMZN, AVGO, CMCSA, CSCO, GOOG, MSFT, NFLX, PEP, PYPL, QCOM, TSLA]
+  heldout_assets: [AMD, FB, INTC, NVDA]
+  levels: 10
+  K: 3
+  tick: 0.01
+  large_tick_threshold: 1.5
+  hysteresis_frac: 0.15
+  size_max: 20
+  n_max: 60
+  session: {start: 34200, end: 57600, drop_open_min: 15, drop_close_min: 15}
+  splits:
+    train: [35100.0, 251100.0]
+    val: [251100.0, 283500.0]
+    test: [283500.0, 391500.0]
+    oot: [391500.0, 456300.0]
+  days:
+  - {date: '2019-01-30', split: train}
+  - {date: '2019-03-27', split: train}
+  - {date: '2019-05-30', split: train}
+  - {date: '2019-07-30', split: train}
+  - {date: '2019-08-30', split: train}
+  - {date: '2019-10-18', split: train}
+  - {date: '2019-10-30', split: train}
+  - {date: '2019-12-30', split: train}
+  - {date: '2020-01-30', split: train}
+  - {date: '2021-07-13', split: train}
+  - {date: '2021-08-13', split: val}
+  - {date: '2025-11-28', split: val, session_end: 46800}
+  - {date: '2025-12-08', split: test}
+  - {date: '2025-12-09', split: test}
+  - {date: '2025-12-10', split: test}
+  - {date: '2025-12-11', split: test}
+  - {date: '2025-12-12', split: test}
+  - {date: '2026-05-15', split: oot}
+  - {date: '2026-05-18', split: oot}
+  - {date: '2026-06-12', split: oot}
+  itch_dir: /wd/users/s24124/BRACE/data/itch/lobster
+  untouched_assets: &id001 [ADBE, COST, MU, SBUX]
+sim:
+  device: cuda
+  K: 3
+  events_cap_quantile: 0.999
+  theta_grid: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  theta_reinit_grid: [0.0, 0.05, 0.1, 0.2]
+  knn_max_events: 400000
+residual: {hidden: 32, b: 1.0, chunk: 256, batch: 256, epochs: 2, lr: 0.002, bootstrap_reps: 4, bootstrap_block_sec: 1800,
+  bootstrap_epochs: 1, per_day_cap: 150000, bootstrap_unit: day}
+execution:
+  horizons_min: [3, 6]
+  test_horizon_min: 12
+  N: 10
+  q_over_v: [0.0005, 0.003]
+  q_over_v_test: 0.006
+  participation_cap: 0.5
+  u_grid: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0]
+  placements: [MO, L1, L2, L3]
+  alpha: 0.95
+  alpha_secondary: 0.9
+  kappa_quantiles: [0.55, 0.95]
+  fee_bps: 0.0
+policy:
+  hidden: 64
+  b_pi: 2.0
+  uniform_floor: 0.02
+  awr_temperature: 1.0
+  ppo: {lr: 0.0003, clip: 0.2, epochs: 4, minibatches: 4, gae_lambda: 0.95, gamma: 1.0, ent_coef: 0.01, vf_coef: 0.5, max_grad_norm: 0.5}
+  n_envs: 1024
+  iterations: 20
+  dual: {kp: 0.05, ki: 0.01, kd: 0.0, lr: 0.05, n_kappa_bins: 8}
+  belief: {kind: switching, n_regimes: 3}
+adversary:
+  enabled: true
+  every: 3
+  lr: 0.05
+  n_envs: 512
+  mu_l: 50.0
+  mu_I: 5.0
+  mu_rt: 5.0
+  eps_mult: 1.0
+  target: cvar
+  constraints: [likelihood, impact, roundtrip]
+  probe_phis: [0.0003, 0.001, 0.003, 0.01]
+impact_band: {delta_lo: 0.4, delta_hi: 0.7, Y_lo: 0.25, Y_hi: 2.0, linear_below: 0.001}
+eval:
+  n_episodes: 2048
+  seeds_main: [0, 1, 2]
+  seeds_ablation: [0, 1]
+  bootstrap: 10000
+  practical: {half_spread_frac: 0.1, best_mean_frac: 0.05}
+compute:
+  gpus: [0, 1]
+  procs_per_gpu: 3
+v2:
+  seed_roles: 20261118
+  median_spread_train_days: {AAPL: 2.0, AMD: 1.0, AMZN: 52.5, AVGO: 14.000000000000002, CMCSA: 1.0, CSCO: 1.0, FB: 3.0, GOOG: 56.5,
+    INTC: 1.0, MSFT: 1.0, NFLX: 13.0, NVDA: 5.0, PEP: 2.0, PYPL: 2.0, QCOM: 1.5, TSLA: 13.5}
+  large_tick: [AMD, CMCSA, CSCO, INTC, MSFT, QCOM]
+  small_tick: [AAPL, AMZN, AVGO, FB, GOOG, NFLX, NVDA, PEP, PYPL, TSLA]
+v2_markets:
+  untouched: *id001
+  iex: [AAPL, AMD, AMZN, AVGO, CMCSA, CSCO, GOOG, INTC, META, MSFT, NFLX, NVDA, PEP, PYPL, QCOM, TSLA]
+  chix: [ABX, BAM-A, BCE, BMO, BNS, CM, CNQ, CNR, CP, ENB, FTS, MFC, PPL, RY, SHOP, SLF, SU, T, TD, TRP, XIU]
+  crypto: [CB-BTC, CB-ETH, CB-SOL, BF-BTC, BF-ETH, BF-SOL, BN-BTC, BN-ETH, BN-SOL, DB-BTC, DB-ETH, DB-SOL]
+  # amendment A9a: forty more held-out Nasdaq stocks, selected by scripts/a9_select_ho40.py (markets/ho40/selection.csv)
+  ho40: ['ADI', 'AMAT', 'APLD', 'APP', 'BKR', 'CIFR', 'COIN', 'CORZ', 'CRWV', 'DKNG', 'DXCM', 'FISV', 'FTNT', 'GILD', 'HOOD', 'LRCX', 'LULU', 'LYFT', 'MCHP', 'MRNA', 'MRVL', 'MSTR', 'NTNX', 'ON', 'OPEN', 'ORLY', 'PANW', 'PLTR', 'RIVN', 'SHOP', 'SMCI', 'SNDK', 'SOFI', 'STNE', 'TMC', 'TXN', 'UPST', 'WBD', 'WDC', 'ZS']   # quoted: YAML reads ON as a boolean

@@ -1,0 +1,12 @@
+# Code and documentation only. Data, results, checkpoints and run logs are hashed separately
+# (BRACE_v2/review_A13/provenance); they are not versioned here.
+/checkpoints/
+/data/
+/results/
+/logs/
+/markets/
+/dgx/
+/presentation/
+/.mplcache/
+__pycache__/
+*.pyc
