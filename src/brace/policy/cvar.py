@@ -4,8 +4,8 @@
 
 lambda(kappa) and nu(kappa) are piecewise-linear functions of kappa on a bin grid (multiplier as a
 function of kappa, PDF 4.1). nu tracks VaR_alpha within each bin (exact minimiser of the RU
-objective for the current policy); lambda follows PID-damped dual ascent on the estimated
-constraint violation. The policy state is augmented with accrued cost c_k and nu (time-consistency).
+objective for the current policy); lambda follows PI dual ascent on the estimated constraint
+violation (the controller has P, I and D gains; the study's config sets k_d = 0, so it acts as a PI update). The policy state is augmented with accrued cost c_k and nu (time-consistency).
 """
 from __future__ import annotations
 

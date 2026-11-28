@@ -6,6 +6,9 @@ Pipeline (PDF 5B "Preprocessing"):
  3. map LOBSTER types: 1 -> limit (L), 2/3 -> cancel (C), 4 -> market (M, aggregated per
     timestamp/side), 5 hidden executions counted in volume only, 6 cross trades dropped;
  4. normalise sizes by AES computed on the training split only;
+    (v2 note, 2026-11-28: in v2 this v1 reader is used only for the LOBSTER 2012 sample day, whose whole
+    9:45-15:45 window is labelled 'train' (scripts/v2_market.py), so 'training split' = that day. The v2 ITCH,
+    IEX and CHI-X data go through brace.data.itch.process_asset, which normalises per day: columns aes_d, w_d.)
  5. pad thin books with zeros (bins with no visible volume have size 0).
 
 State representation (Huang, Lehalle & Rosenbaum 2015): a reference price p_ref lives on the
