@@ -103,24 +103,37 @@ def deep_windows(spec: dict, win: dict, events_dir, deep_dir, B: int, burn_in: f
 
 
 
-def npz_memmap(path, name):
+def npz_memmap(path, name, *, copy_on_write=False):
     """Memory-map member `name` of an uncompressed .npz (np.savez) without reading it."""
     import struct
     import zipfile
-    with zipfile.ZipFile(path) as zf:
-        info = zf.getinfo(name + ".npy")
-    assert info.compress_type == zipfile.ZIP_STORED, f"{path}:{name} is compressed"
-    with open(path, "rb") as fh:
+    with open(path, "rb") as fh, zipfile.ZipFile(fh) as archive:
+        info = archive.getinfo(name + ".npy")
+        if info.compress_type != zipfile.ZIP_STORED or info.flag_bits & 1:
+            raise ValueError(f"{path}:{name} must be an unencrypted, stored NPY member")
         fh.seek(info.header_offset)
-        h = fh.read(30)
-        assert h[:4] == b"PK\x03\x04"
-        nlen, xlen = struct.unpack("<HH", h[26:30])
-        fh.seek(info.header_offset + 30 + nlen + xlen)
-        ver = np.lib.format.read_magic(fh)
-        rd = np.lib.format.read_array_header_1_0 if ver == (1, 0) else np.lib.format.read_array_header_2_0
-        shape, fortran, dtype = rd(fh)
-        off = fh.tell()
-    return np.memmap(path, dtype=dtype, mode="r", offset=off, shape=shape, order="F" if fortran else "C")
+        header = fh.read(30)
+        if len(header) != 30 or header[:4] != b"PK\x03\x04":
+            raise ValueError(f"{path}:{name} has an invalid ZIP local header")
+        nlen, xlen = struct.unpack("<HH", header[26:30])
+        start = info.header_offset + 30 + nlen + xlen
+        fh.seek(start)
+        version = np.lib.format.read_magic(fh)
+        readers = {(1, 0): np.lib.format.read_array_header_1_0, (2, 0): np.lib.format.read_array_header_2_0}
+        if version not in readers:
+            raise ValueError(f"{path}:{name} uses unsupported NPY version {version}")
+        shape, fortran, dtype = readers[version](fh)
+        offset = fh.tell()
+        if dtype.hasobject or any(n < 0 for n in shape):
+            raise ValueError(f"{path}:{name} requires a numeric array with nonnegative dimensions")
+        size = math.prod(shape) * dtype.itemsize
+        if offset + size != start + info.file_size or info.compress_size != info.file_size:
+            raise ValueError(f"{path}:{name} extent disagrees with the ZIP member size")
+        if not size:
+            return np.empty(shape, dtype=dtype, order="F" if fortran else "C")
+        # Map the same open file even if the archive is replaced on another node.
+        return np.memmap(fh, dtype=dtype, mode="c" if copy_on_write else "r", offset=offset, shape=shape,
+                         order="F" if fortran else "C")
 
 
 def deep_windows_lowmem(spec: dict, win: dict, events_dir, deep_dir, B: int, burn_in: float, only=None) -> dict:
@@ -187,8 +200,11 @@ def make_deep_sim_class(ImpactReplaySim):
     """DeepReplaySim on top of review_A13 harness.ImpactReplaySim (imported by the caller with its env set up)."""
 
     class DeepReplaySim(ImpactReplaySim):
-        def __init__(self, *a, deep=None, **kw):
+        def __init__(self, *a, deep=None, registered_visible=False, **kw):
             super().__init__(*a, **kw)
+            if registered_visible and self.half_life != 0:
+                raise ValueError("Registered visible fills require instantaneous refill (h=0)")
+            self.registered_visible = registered_visible
             self.R_qd = torch.as_tensor(deep["qd"][:, K_REG:KD], dtype=torch.float32, device=self.dev)   # bid 4..KD
             self.R_q0d = torch.as_tensor(deep["q0d"][:, K_REG:KD], dtype=torch.float32, device=self.dev)
             self.n_beyond_real = 0
@@ -202,6 +218,8 @@ def make_deep_sim_class(ImpactReplaySim):
             return self
 
         def deep_now(self):
+            if self.R_qd.shape[0] == 0:
+                return self.R_q0d.clamp_min(0)
             ptr = self.mst["ptr"]
             prev = (ptr - 1).clamp(min=0, max=max(self.R_qd.shape[0] - 1, 0))
             return torch.where((ptr > self.R_start).unsqueeze(1), self.R_qd[prev], self.R_q0d).clamp_min(0)
@@ -218,6 +236,21 @@ def make_deep_sim_class(ImpactReplaySim):
                 D = self.D * torch.pow(torch.tensor(0.5, device=self.dev),
                                        (self.t - self.tD).clamp_min(0) / self.half_life)
             vis = self.q[:, :K].clamp_min(0)
+            if self.registered_visible:
+                # G2 uses the registered book walk as its numerical reference.
+                # Its per-level debit and cash additions round differently from
+                # summing many cumulative-depth intervals before booking a fill.
+                from brace.sim.core import LOBSim
+                shallow = mask & (rem > 0) & (rem <= vis.sum(1))
+                if bool(shallow.any()):
+                    LOBSim.agent_market(self, size, shallow, max_walk=max_walk)
+                    self.n_orders += int((shallow & (rem > 1e-9)).sum())
+                    self.D = torch.where(shallow, rem, self.D)
+                    self.tD = torch.where(shallow, self.t, self.tD)
+                    mask = mask & ~shallow
+                    if not bool(mask.any()):
+                        return
+                    rem = torch.where(mask, rem, torch.zeros_like(rem))
             deep = self.deep_now()
             E2 = self.E - (KD - K)
             sizes = torch.cat([vis, deep, self.lvl_size.unsqueeze(1).expand(B, E2)], 1)

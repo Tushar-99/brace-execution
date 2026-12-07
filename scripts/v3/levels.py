@@ -5,10 +5,13 @@ Per policy group: mean cost and CVaR95 (per run, averaged over runs) with day-cl
 (10,000 resamples of the set's trading days, seed 20261202). Levels side by side; no differences to TWAP.
 """
 import sys
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 GROUPS = {"TWAP": ["run:twap@qrr_s0"], "AC kT=1": ["ac:1"], "AC kT=3": ["ac:3"], "AC kT=6": ["ac:6"], "MMM kT=3": ["mmm:3"],
           "BRACE": [f"run:stack@qr_s{i}" for i in range(10)], "BRACE + SNES": [f"run:ppo_snes@qr_s{i}" for i in range(5)],
@@ -40,17 +43,15 @@ def main(name, d, winp):
     d = Path(d)
     day = np.load(winp)["meta"][:, 0].astype(int)
     days = np.unique(day)
-    idx = {x: np.flatnonzero(day == x) for x in days}
-    rng = np.random.default_rng(20261202)
-    draws = [np.concatenate([idx[x] for x in rng.choice(days, len(days), replace=True)]) for _ in range(R)]
+    from brace.stats.cluster_bootstrap import day_bootstrap
     rows = []
     for lab, runs in GROUPS.items():
         fs = [d / f"{r}.parquet" for r in runs]
         if not all(f.exists() for f in fs):
             continue
         X = np.stack([pd.read_parquet(f, columns=["is_hs"]).is_hs.values for f in fs]).astype(np.float64)
-        bm = np.array([X[:, ix].mean() for ix in draws])
-        bc = np.array([cvar95(X[:, ix]).mean() for ix in draws])
+        means, tails = day_bootstrap(X, day, 20261202, R, device=os.environ.get("BRACE_BOOTSTRAP_DEVICE", "cpu"))
+        bm, bc = means.mean(1), tails.mean(1)
         rows.append({"policy": lab, "runs": len(runs), "orders": X.shape[1], "days": len(days),
                      "mean_hs": X.mean(), "mean_lo": np.percentile(bm, 2.5), "mean_hi": np.percentile(bm, 97.5),
                      "cvar95_hs": cvar95(X).mean(), "cvar_lo": np.percentile(bc, 2.5), "cvar_hi": np.percentile(bc, 97.5)})

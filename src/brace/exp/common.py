@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 import pandas as pd
@@ -35,7 +36,11 @@ def train_sampler(cfg, fixed_kappa=None) -> EpisodeSampler:
 # ----------------------------------------------------------------------------- artifacts
 def save_policy(path: Path, kind: str, spec: dict, state=None, meta=None):
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"type": kind, "spec": spec, "state": state, "meta": meta or {}}, path)
+    target = path.resolve()
+    with TemporaryDirectory(dir=target.parent) as tmp:
+        staged = Path(tmp) / target.name
+        torch.save({"type": kind, "spec": spec, "state": state, "meta": meta or {}}, staged)
+        staged.replace(target)
 
 
 def build_ac(spec: dict, d_obs: int, d_priv: int, n_actions: int, dev="cuda", home=None):

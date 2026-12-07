@@ -1,0 +1,2 @@
+# Optional compiled registered-book replay on the Python 3.11 CPU study runtime.
+numba==0.61.2

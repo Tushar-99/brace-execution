@@ -2,19 +2,18 @@
 score-function gradient on a Poisson toy problem, statistics, parsers.
 Run: .venv/bin/python -m pytest -q tests  (requires CUDA for simulator tests)."""
 import math
-import sys
+import os
 from pathlib import Path
 
 import numpy as np
 import pytest
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
 from brace.sim.core import LOBSim, AssetTables, FlowModel, expm_small, type_layout  # noqa: E402
 from brace.stats import tests as ST  # noqa: E402
 
-CUDA = torch.cuda.is_available()
+DEVICES = ["cpu", pytest.param("cuda", marks=pytest.mark.skipif(
+    not torch.cuda.is_available(), reason="CUDA unavailable"))]
 
 
 def toy_tables(K=3, nmax=60):
@@ -41,48 +40,49 @@ class Const(FlowModel):
         return qr_base_rates(sim)
 
 
-@pytest.mark.skipif(not CUDA, reason="CUDA required")
-def test_no_negative_queues_and_conservation():
-    tab = toy_tables().to("cuda")
-    sim = LOBSim(tab, Const(), 64, torch.zeros(64, dtype=torch.long), use_graph=False).reset()
+@pytest.mark.parametrize("device", DEVICES)
+def test_no_negative_queues_and_conservation(device):
+    tab = toy_tables().to(device)
+    sim = LOBSim(tab, Const(), 64, torch.zeros(64, dtype=torch.long), device=device, use_graph=False).reset()
     sim.ag_inv[:] = 30.0
-    sim.agent_market(torch.full((64,), 25.0, device="cuda"), torch.ones(64, dtype=torch.bool, device="cuda"))
+    sim.agent_market(torch.full((64,), 25.0, device=device), torch.ones(64, dtype=torch.bool, device=device))
     assert torch.allclose(sim.fill_vol, torch.full_like(sim.fill_vol, 25.0))
     assert torch.allclose(sim.ag_inv, torch.full_like(sim.ag_inv, 5.0))
     for _ in range(300):
-        sim.step_event(torch.full((64,), 50.0, device="cuda"))
+        sim.step_event(torch.full((64,), 50.0, device=device))
     assert float(sim.q.min()) >= 0.0
 
 
-@pytest.mark.skipif(not CUDA, reason="CUDA required")
-def test_price_time_priority():
+@pytest.mark.parametrize("device", DEVICES)
+def test_price_time_priority(device):
     """A buy market order consumes the volume ahead of the agent before the agent fills."""
-    tab = toy_tables().to("cuda")
-    sim = LOBSim(tab, Const(), 4, torch.zeros(4, dtype=torch.long), use_graph=False).reset()
+    tab = toy_tables().to(device)
+    sim = LOBSim(tab, Const(), 4, torch.zeros(4, dtype=torch.long), device=device, use_graph=False).reset()
     K = tab.K
     sim.ag_inv[:] = 5.0
-    sim.agent_limit(torch.full((4,), 5.0, device="cuda"), torch.ones(4, dtype=torch.long, device="cuda"),
-                    torch.ones(4, dtype=torch.bool, device="cuda"))
+    sim.agent_limit(torch.full((4,), 5.0, device=device), torch.ones(4, dtype=torch.long, device=device),
+                    torch.ones(4, dtype=torch.bool, device=device))
     ahead = sim.ag_ahead.clone()
-    j = torch.full((4,), 4 * K + 1, device="cuda")
+    j = torch.full((4,), 4 * K + 1, device=device)
     v = ahead - 1.0                                   # not enough to reach the agent
-    sim._apply(j, v, torch.ones(4, dtype=torch.bool, device="cuda"))
+    sim._apply(j, v, torch.ones(4, dtype=torch.bool, device=device))
     assert float(sim.fill_vol.max()) == 0.0
-    sim._apply(j, torch.full((4,), 3.0, device="cuda"), torch.ones(4, dtype=torch.bool, device="cuda"))
+    sim._apply(j, torch.full((4,), 3.0, device=device), torch.ones(4, dtype=torch.bool, device=device))
     assert torch.allclose(sim.fill_vol, torch.full_like(sim.fill_vol, 2.0))
 
 
-@pytest.mark.skipif(not CUDA, reason="CUDA required")
-def test_cancel_never_touches_agent_volume():
-    tab = toy_tables().to("cuda")
-    sim = LOBSim(tab, Const(), 8, torch.zeros(8, dtype=torch.long), use_graph=False).reset()
+@pytest.mark.parametrize("device", DEVICES)
+def test_cancel_never_touches_agent_volume(device):
+    tab = toy_tables().to(device)
+    sim = LOBSim(tab, Const(), 8, torch.zeros(8, dtype=torch.long), device=device, use_graph=False).reset()
     K = tab.K
-    sim.agent_limit(torch.full((8,), 4.0, device="cuda"), torch.ones(8, dtype=torch.long, device="cuda"),
-                    torch.ones(8, dtype=torch.bool, device="cuda"))
-    j = torch.full((8,), 3 * K, device="cuda")       # C_ask1
+    sim.agent_limit(torch.full((8,), 4.0, device=device), torch.ones(8, dtype=torch.long, device=device),
+                    torch.ones(8, dtype=torch.bool, device=device))
+    j = torch.full((8,), 3 * K, device=device)       # C_ask1
     for _ in range(30):
-        sim._apply(j, torch.full((8,), 5.0, device="cuda"), torch.ones(8, dtype=torch.bool, device="cuda"))
-    assert float(sim.q[:, K].min()) >= 4.0 - 1e-5 or float(sim.ag_vol.min()) == 0.0
+        sim._apply(j, torch.full((8,), 5.0, device=device), torch.ones(8, dtype=torch.bool, device=device))
+    assert torch.all(sim.ag_vol == 4.0)
+    assert torch.all(sim.q[:, K] >= sim.ag_vol - 1e-5)
 
 
 def test_score_function_poisson():
@@ -120,8 +120,9 @@ def test_type_layout():
 
 def test_parser_golden():
     """Golden check on the processed LOBSTER sample (if present)."""
-    p = Path(__file__).resolve().parents[1] / "data" / "processed" / "meta_INTC.json"
-    if not p.exists():
+    fixture = os.environ.get("BRACE_LOBSTER_META")
+    p = Path(fixture) if fixture else Path(__file__).resolve().parents[1] / "data/processed/meta_INTC.json"
+    if not fixture and not p.exists():
         pytest.skip("processed data not present")
     import json
     j = json.load(open(p))

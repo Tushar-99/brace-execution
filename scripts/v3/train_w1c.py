@@ -14,14 +14,17 @@ with its dual) and results/runs/train_hist/w1c_<ARM>_s<SEED>.json.
 Env: BRACE_ROOT=brace_v3/roots/w1c, BRACE_DEVICE=cpu, PYTHONPATH=<v3>/src:<A13>/scripts:<v3>/scripts/v3.
 """
 import argparse
+import fcntl
+import json
+import os
 import time
 from pathlib import Path
 
 import numpy as np
 import torch
 
-W = Path("/wd/users/s24124/brace_v3/roots/w1c")
-V2_POL = Path("/wd/users/s24124/BRACE_v2/full_implementation/checkpoints/policies")
+W = Path(os.environ.get("BRACE_ROOT", "/wd/users/s24124/brace_v3/roots/w1c"))
+V2_POL = Path(os.environ.get("A13_STUDY", "/wd/users/s24124/BRACE_v2/full_implementation")) / "checkpoints/policies"
 ASSETS = ["AAPL", "AMD", "AMZN", "AVGO", "CMCSA", "CSCO", "GOOG", "INTC", "META", "MSFT", "NFLX", "NVDA", "PEP", "PYPL",
           "QCOM", "TSLA"]
 N_CHUNK, CHUNK_B, SET_B = 4, 8192, 1024
@@ -40,10 +43,10 @@ def load_set(c, j):
     st, en = np.asarray(npz_memmap(wp, "start")), np.asarray(npz_memmap(wp, "end"))
     b0, b1 = j * SET_B, (j + 1) * SET_B
     r0, r1 = int(st[b0]), int(en[b1 - 1])
-    win = {k: np.asarray(npz_memmap(wp, k)[r0:r1]) for k in ("t", "j", "v", "q", "p")}
-    win.update({"start": st[b0:b1] - r0, "end": en[b0:b1] - r0, "q0": np.asarray(npz_memmap(wp, "q0")[b0:b1]),
-                "meta": np.asarray(npz_memmap(wp, "meta")[b0:b1])})
-    deep = {"qd": np.asarray(npz_memmap(dp, "qd")[r0:r1]), "q0d": np.asarray(npz_memmap(dp, "q0d")[b0:b1])}
+    win = {k: np.asarray(npz_memmap(wp, k, copy_on_write=True)[r0:r1]) for k in ("t", "j", "v", "q", "p")}
+    win.update({"start": st[b0:b1] - r0, "end": en[b0:b1] - r0, "q0": np.asarray(npz_memmap(wp, "q0", copy_on_write=True)[b0:b1]),
+                "meta": np.asarray(npz_memmap(wp, "meta", copy_on_write=True)[b0:b1])})
+    deep = {"qd": np.asarray(npz_memmap(dp, "qd", copy_on_write=True)[r0:r1]), "q0d": np.asarray(npz_memmap(dp, "q0d", copy_on_write=True)[b0:b1])}
     assert deep["qd"].shape[0] == len(win["t"])
     return win, deep
 
@@ -59,6 +62,37 @@ def main():
     ap.add_argument("--stop", type=int, default=0, help="stop after the snapshot at this iteration (the schedule of "
                     "--iters is kept: the same procedure as the dev runs, stopped early)")
     a = ap.parse_args()
+    if (a.iters <= 0 or a.snap <= 0 or a.pilot < 0 or a.stop < 0 or a.stop > a.iters
+            or (a.stop and a.stop != a.iters and a.stop % a.snap)):
+        ap.error("Use positive iterations and snapshot spacing, and stop at a scheduled snapshot.")
+    if a.pilot:
+        return train(a)
+    rid = f"w1c_{a.arm}_s{a.seed}"
+    folder = W / "checkpoints" / "runs" / rid
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / "train.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        target = a.stop or a.iters
+        history_file = W / "results/runs/train_hist" / f"{rid}.json"
+        snapshot_file = W / "checkpoints/policies" / f"{rid}_it{target}.pt"
+        if history_file.exists():
+            previous = json.loads(history_file.read_text())
+            if previous["iters"] != a.iters or previous["half_life"] != a.half_life:
+                raise ValueError(f"Training settings disagree with the existing run {rid}")
+            if snapshot_file.is_file() and len(previous["history"]) >= target:
+                print(f"Already trained {rid} through iteration {target}", flush=True)
+                return
+            if len(previous["history"]) > target:
+                raise RuntimeError(f"Missing historical snapshot at iteration {target} for {rid}")
+        return train(a)
+
+
+def draw_set(seed, it):
+    rng = np.random.default_rng([seed, it, 9101])
+    return int(rng.integers(N_CHUNK)), int(rng.integers(CHUNK_B // SET_B))
+
+
+def train(a):
     import harness as H
     from brace.exp.common import build_ac, save_policy, train_sampler
     from brace.policy.cvar import KappaDual
@@ -139,8 +173,7 @@ def main():
             snapshot(it)                                         # the policy after `it` updates
         if a.stop and it >= a.stop:
             raise Stop()
-        g = np.random.default_rng([seed, it, 9101])
-        c, j = int(g.integers(N_CHUNK)), int(g.integers(CHUNK_B // SET_B))
+        c, j = draw_set(seed, it)
         t0 = time.time()
         if cur["env"].set_id != (c, j):
             cur["env"] = None
@@ -163,8 +196,16 @@ def main():
         hist = tr.history
         log.info(f"stopped at iteration {tr.it} (--stop {a.stop}, schedule of {iters} iterations)")
     if not a.pilot:
-        save_json({"history": hist, "sets": sets, **meta}, RESULTS / "runs" / "train_hist" / f"{rid}.json")
-    log.info(f"trained {rid}: {iters} iterations")
+        path = RESULTS / "runs" / "train_hist" / f"{rid}.json"
+        by_it = {row["it"]: row for row in json.loads(path.read_text())["sets"]} if path.is_file() else {}
+        by_it.update({row["it"]: row for row in sets})
+        for rec in hist:
+            it = rec["it"]
+            if it not in by_it:
+                c, j = draw_set(seed, it)
+                by_it[it] = {"it": it, "chunk": c, "set": j, "T": hs[j % len(hs)]}
+        save_json({"history": hist, "sets": [by_it[r["it"]] for r in hist], **meta}, path)
+    log.info(f"trained {rid}: {tr.it} iterations")
     print(f"TRAINED {rid}", flush=True)
 
 

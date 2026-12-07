@@ -24,6 +24,7 @@ replayed before the first decision, as the simulators burn in.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -148,6 +149,7 @@ class ReplaySim(LOBSim):
         self.inf = torch.full((B,), float("inf"), device=d)
         assert fill_rule in ("registered", "tt"), fill_rule
         self.fill_rule = fill_rule
+        self.fast_cpu = self.dev.type == "cpu" and os.environ.get("BRACE_FAST_CPU_REPLAY") == "1"
         self.check = None                               # a list: record every replayed state (eager mode only)
 
     def reset(self):
@@ -212,6 +214,12 @@ class ReplaySim(LOBSim):
 
     def run_until(self, t_end, cap: int = 0):
         """Replay every recorded event up to t_end (cap ignored: the record decides the number of events)."""
+        if (self.fast_cpu and self.check is None and self.fill_rule == "registered"
+                and self.cancel_mode == "uniform" and self.art == {"instant_refill": True}
+                and type(self).step_event is ReplaySim.step_event and type(self)._apply is LOBSim._apply
+                and type(self)._depletion2 is ReplaySim._depletion2):
+            from brace.replay.cpu import run_until
+            return run_until(self, t_end)
         steps = 0
         graph = self.use_graph and self.check is None
         if graph:

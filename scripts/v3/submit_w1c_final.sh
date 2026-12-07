@@ -1,45 +1,49 @@
 #!/bin/bash
-# v3 W1c final phase (PLAN_V3_W1c.md, Selection + Test), run once after out/W1c/selection.json is written:
-#  seeds 3-9 of the chosen arm trained with the same code and schedule (--iters 200) and stopped at the chosen
-#  iteration; seeds 0-2 are the dev runs' snapshots at that iteration. Each seed is then evaluated on the fresh days:
-#  the real 10-level book (W1 setting of T1) at h = 0 (T15-T17), 10 s, 60 s, inf, and the 3-level registered replay.
-set -u
-V=/wd/users/s24124/brace_v3
+# Submit from any directory after w1c_select.py has frozen the validation choice.
+set -euo pipefail
+V=${BRACE_V3_HOME:-/wd/users/s24124/brace_v3}
+cd "$V"
 W=$V/roots/w1c
-cd $V || exit 1
-SEL=out/W1c/selection.json
-[ -f $SEL ] || { echo "no selection.json"; exit 1; }
-ARM=$(python3 -c "import json;print(json.load(open('$SEL'))['arm'])")
-IT=$(python3 -c "import json;print(json.load(open('$SEL'))['iteration'])")
-S=code/scripts/v3/v3.sbatch; R=$(readlink -f roots/fresh_v3); SF=/wd/users/s24124/BRACE_v2/review_A13/tasks/rp_fresh_spec.json
-DW=$(readlink -f roots/fresh_deep/deepwin_rp_fresh_4096.npz)
-X="n[31,49-56,59-64,80-81,85,101-103,105-109,112,120,139,154,174,176-177]"; L=logs/w1c_jobs.txt
-echo "# $(date '+%F %T') submit_w1c_final.sh arm=$ARM iteration=$IT" >> $L
-for s in 0 1 2 3 4 5 6 7 8 9; do
-  P=trun:w1c_${ARM}_s${s}_it${IT}
-  ln -sfn $W/checkpoints/policies/w1c_${ARM}_s${s}_it${IT}.pt trained/links/policies/w1c_${ARM}_s${s}_it${IT}.pt
-  dep=""
-  if [ $s -ge 3 ] && [ ! -f $W/checkpoints/policies/w1c_${ARM}_s${s}_it${IT}.pt ]; then   # else: the early full run's snapshot
-    t=$(sbatch --parsable -p lowpr -x "$X" -c 4 -t 4-00:00:00 -J w1c_${ARM}$s -o logs/w1c_train_${ARM}_s${s}_%j.out $S $W \
-        train_w1c.py $ARM $s --iters 200 --stop $IT)
-    echo "final $ARM s$s train $t" >> $L
-    dep="-d afterok:$t"
+S=code/scripts/v3/v3.sbatch
+exec 9>logs/w1c_final_submit.lock
+flock 9
+read -r arm it < <(python3 - <<'PY'
+import json
+s = json.load(open("out/W1c/selection.json"))
+assert s["arm"] in ("ft", "pr") and s["iteration"] in range(25, 201, 25)
+print(s["arm"], s["iteration"])
+PY
+)
+opts=(-p lowpr -x 'n[31,49-56,59-64,80-81,85,101-103,105-109,112,120,139,154,174,176-177]' --chdir="$V")
+deps=()
+for seed in {0..9}; do
+  run=w1c_${arm}_s${seed}
+  target="$W/checkpoints/policies/${run}_it$it.pt"
+  link="trained/links/policies/${run}_it$it.pt"
+  if [[ -L "$link" ]]; then
+    [[ "$(readlink -m "$link")" == "$(readlink -m "$target")" ]] || { echo "Unexpected policy link $link" >&2; exit 1; }
+  elif [[ ! -e "$link" ]]; then
+    ln -s "$target" "$link"
+  else
+    echo "Unexpected regular file $link" >&2; exit 1
   fi
-  for h in 0 10 60 inf; do
-    e=$(sbatch --parsable $dep -p lowpr -x "$X" -c 2 -t 2-00:00:00 -J w1c_t${h}_$s -o logs/w1c_test_h${h}_s${s}_%j.out $S $R \
-        eval_deep.py W1 $SF $P --half-life $h --B 4096 --deepwin $DW)
-    echo "test W1 h$h $P $e" >> $L
-  done
-  e=$(sbatch --parsable $dep -p lowpr -x "$X" -c 2 -t 1-00:00:00 -J w1c_reg_$s -o logs/w1c_test_reg_s${s}_%j.out $S $R \
-      eval_reg.py W1c rp_fresh $P --spec-json $SF --B 4096)
-  echo "test reg $P $e" >> $L
-done
-ACV=$(python3 -c "import json;print(json.load(open('$SEL'))['ac_val']['policy'])")
-for h in 0 10 60 inf; do                       # AC-val on the fresh deep book if not evaluated in W1 already
-  if [ ! -f out/W1/rp_fresh/h$h/$ACV.parquet ]; then
-    e=$(sbatch --parsable -p lowpr -x "$X" -c 2 -t 1-00:00:00 -J w1c_acv$h -o logs/w1c_test_acv_h${h}_%j.out $S $R \
-        eval_deep.py W1 $SF $ACV --half-life $h --B 4096 --deepwin $DW)
-    echo "test W1 h$h $ACV $e" >> $L
+  if [[ ! -s "$target" ]]; then
+    (( seed >= 3 )) || { echo "Missing development snapshot $target" >&2; exit 1; }
+    active=$(squeue -h -u "$USER" -n "w1cr_${arm}$seed,w1c_${arm}$seed" -o '%i')
+    if [[ -z "$active" ]]; then
+      active=$(sbatch --parsable "${opts[@]}" -c 4 -t 4-00:00:00 -J "w1c_${arm}$seed" \
+        -o "logs/w1c_final_train_${arm}_s${seed}_%j.out" "$S" "$W" train_w1c.py "$arm" "$seed" --iters 200 --stop "$it")
+    fi
+    while read -r id; do deps+=("${id%%;*}"); done <<< "$active"
   fi
 done
-tail -n 60 $L
+dep=()
+if (( ${#deps[@]} )); then
+  dep=(--dependency="afterok:$(IFS=:; echo "${deps[*]}")")
+fi
+id=$(sbatch --parsable "${opts[@]}" "${dep[@]}" --array=0-4 -c 4 -t 1-00:00:00 -J w1c_final \
+  -o 'logs/w1c_final_%A_%a.out' code/scripts/v3/w1c_final.sbatch)
+echo "final array $id arm=$arm iteration=$it" | tee -a logs/w1c_jobs.txt
+report=$(sbatch --parsable "${opts[@]}" --dependency="afterok:${id%%;*}" -c 4 -t 01:00:00 -J w1c_report \
+  -o 'logs/w1c_report_%j.out' "$S" "$V/roots/fresh_v3" ptests.py t15)
+echo "final analysis $report after $id" | tee -a logs/w1c_jobs.txt

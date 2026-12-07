@@ -12,14 +12,17 @@ Day-clustered paired bootstrap over the set's trading days (10,000 resamples), o
 policy CVaR95 - comparator CVaR95 >= 0; per-run CVaR95 averaged over seeds.
 """
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-V3 = Path("/wd/users/s24124/brace_v3")
-A13 = Path("/wd/users/s24124/BRACE_v2/review_A13")
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+V3 = Path(os.environ.get("BRACE_V3_HOME", "/wd/users/s24124/brace_v3"))
+A13 = Path(os.environ.get("A13_HOME", "/wd/users/s24124/BRACE_v2/review_A13"))
 OUT = V3 / "out"
 R = 10000
 
@@ -36,13 +39,11 @@ def load(d, runs):
 
 def boot(X, Y, day, seed):
     days = np.unique(day)
-    idx = {d: np.flatnonzero(day == d) for d in days}
-    rng = np.random.default_rng(seed)
     pt = float(cvar95(X).mean() - cvar95(Y).mean())
-    diffs = np.empty(R)
-    for i in range(R):
-        ix = np.concatenate([idx[d] for d in rng.choice(days, len(days), replace=True)])
-        diffs[i] = cvar95(X[:, ix]).mean() - cvar95(Y[:, ix]).mean()
+    from brace.stats.cluster_bootstrap import day_bootstrap
+    _, tails = day_bootstrap(np.vstack((X, Y)), day, seed, R,
+                             device=os.environ.get("BRACE_BOOTSTRAP_DEVICE", "cpu"))
+    diffs = tails[:, :len(X)].mean(1) - tails[:, len(X):].mean(1)
     return {"policy_cvar": float(cvar95(X).mean()), "comparator_cvar": float(cvar95(Y).mean()),
             "policy_mean": float(X.mean()), "comparator_mean": float(Y.mean()), "diff": pt,
             "ci95": [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))],
@@ -294,31 +295,8 @@ def t14():
 
 def t15():
     """PLAN_V3_W1c.md: T15-T17 on the real 10-level book at h = 0 (W1 setting of T1), seed 20261207, Holm over three."""
-    sel = json.loads((OUT / "W1c" / "selection.json").read_text())
-    w1c = [f"trun:w1c_{sel['arm']}_s{i}_it{sel['iteration']}" for i in range(10)]
-    d0 = W1 / "h0"
-    X = load(d0, w1c)
-    comps = {"T15": ("TWAP", ["run:twap@qrr_s0"]), "T16": ("BRACE (v2, 10 seeds)", [f"run:stack@qr_s{i}" for i in range(10)])}
-    acv = sel["ac_val"]
-    if acv["policy"] != "run:twap@qrr_s0":
-        comps["T17"] = (f"AC-val ({acv['label']})", [acv["policy"]])
-    res = {}
-    for t, (lab, runs) in comps.items():
-        res[t] = boot(X, load(d0, runs), fresh_days(), 20261207)
-        res[t]["comparator"] = lab
-    res = holm(res)
-    if "T17" not in res:
-        res["T17"] = {"same_as": "T15", "note": "AC-val is TWAP (PLAN_V3_W1c.md: reported once)"}
-    lv = {}
-    for h in ("h0", "h10", "h60", "hinf"):
-        d = W1 / h
-        if all((d / f"{r}.parquet").exists() for r in w1c):
-            Z = load(d, w1c)
-            lv[h] = {"runs": 10, "mean": float(Z.mean()), "cvar95": float(cvar95(Z).mean()),
-                     "cvar95_per_run": [float(c) for c in cvar95(Z)]}
-    out = {"selection": sel, "policies": w1c, "tests": res, "w1c_levels_by_half_life": lv}
-    (OUT / "T15T17.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps(out, indent=1))
+    from w1c_report import report
+    report(V3)
 
 
 if __name__ == "__main__":
