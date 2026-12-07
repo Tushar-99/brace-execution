@@ -13,6 +13,7 @@ used for rewards and the CVaR budget kappa across assets (PDF 1.1, point 5).
 from __future__ import annotations
 
 import math
+import os
 
 import torch
 
@@ -82,6 +83,7 @@ class ExecEnv:
         s.run_until(torch.full((self.B,), self.burn_in, device=self.dev), cap=200000)
         self.t0 = s.t.clone()
         self.p0 = s.pref.clone()
+        self.v0, self.c0 = s.bg_mvol.clone(), s.bg_mcash.clone()        # v3 W3b: VWAP of the execution horizon
         self.Q = (self.q_frac * self.tab.vd_units[self.asset]).clamp_min(1.0)
         s.ag_inv = self.Q.clone()
         self.k = 0
@@ -204,6 +206,12 @@ class ExecEnv:
         fv1, fc1 = self._book_fills()
         dv, dc = fv1 - fv0, fc1 - fc0
         inc_ticks = (dv * self.p0 - dc) / self.Q
+        if self.k == self.N - 1 and os.environ.get("BRACE_V3_OBJECTIVE") == "vwap":
+            # v3 W3b (opt-in): cost against the interval VWAP of the background market trades = arrival cost - (p0 - VWAP);
+            # charged at the last decision so that the observed running cost is the v2 one until then
+            mv, mc = s.bg_mvol - self.v0, s.bg_mcash - self.c0
+            vwap = torch.where(mv > 0, mc / mv.clamp_min(1e-9), s.pref)
+            inc_ticks = inc_ticks - (self.p0 - vwap)
         self.cost_ticks = self.cost_ticks + inc_ticks
         lim_filled = (fv1 - fv_mid)
         self.last = {"signed": s.ep_signed.clone(), "vol": s.ep_trade_vol.clone(), "events": s.ep_events.clone(),

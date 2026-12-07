@@ -25,7 +25,7 @@ import torch
 GLOBAL_TABLE_FIELDS = ("size_edges",)
 STATE_NAMES = ["q", "pref", "t", "flow_ema", "tsl_trade", "last_type", "ag_inv", "ag_vol", "ag_ahead",
                "ag_lvl", "fill_vol", "fill_cash", "ep_events", "ep_trade_vol", "ep_signed", "stale",
-               "forced", "occ_low", "occ_tot", "n_evt_kind"]
+               "forced", "occ_low", "occ_tot", "n_evt_kind", "bg_mvol", "bg_mcash"]
 
 
 # ----------------------------------------------------------------------------- helpers
@@ -236,7 +236,8 @@ class LOBSim:
                 "ag_lvl": torch.zeros(B, dtype=torch.long, device=dev),
                 "fill_vol": z.clone(), "fill_cash": z.clone(), "ep_events": z.clone(),
                 "ep_trade_vol": z.clone(), "ep_signed": z.clone(), "stale": z.clone(), "forced": z.clone(),
-                "occ_low": z.clone(), "occ_tot": z.clone(), "n_evt_kind": torch.zeros(B, 3, device=dev)}
+                "occ_low": z.clone(), "occ_tot": z.clone(), "n_evt_kind": torch.zeros(B, 3, device=dev),
+                "bg_mvol": z.clone(), "bg_mcash": z.clone()}
         first = not hasattr(self, "_static")
         if first:
             self._static = vals
@@ -389,6 +390,9 @@ class LOBSim:
         sgn = torch.where(side == 1, 1.0, -1.0)
         tv = torch.where(isM, vM, zero)
         self.ep_trade_vol = self.ep_trade_vol + tv
+        # v3 W3b: background market trades and their prices (first non-empty level, pre-event reference) -> VWAP
+        self.bg_mvol = self.bg_mvol + tv
+        self.bg_mcash = self.bg_mcash + tv * (self.pref + sgn * (first.float() + 0.5))
         self.ep_signed = self.ep_signed + sgn * tv
         self.flow_ema = torch.where(isM, 0.9 * self.flow_ema + 0.1 * sgn * vM, self.flow_ema)
         self.n_evt_kind = self.n_evt_kind + onehot(kind, 3) * valid.float().unsqueeze(-1)
