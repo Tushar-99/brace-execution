@@ -18,6 +18,41 @@ from pathlib import Path
 import numpy as np
 
 
+def env_from_arrays(H, cfg, spec, P, win, deep, DeepSim, half_life=0, registered_visible=False):
+    B = len(win["start"])
+    class DeepEnv(H.ExecEnv):
+        def __init__(self, tab, B, asset_idx, cfg, win, deep, seed, device, fill_rule, half_life):
+            super().__init__(tab, H.ReplayFlow(), B, asset_idx, cfg, seed=seed, device=device, use_graph=False,
+                             burn_in=H.BURN_IN)
+            self.sim = DeepSim(tab, B, asset_idx, win, device=device, seed=seed, use_graph=True, fill_rule=fill_rule,
+                               half_life=half_life, deep=deep, registered_visible=registered_visible)
+            self.tab = self.sim.tab
+            self.win_meta = win["meta"]
+
+    env = DeepEnv(P["tables"], B, H.asset_indices(P, spec["assets"], B, H.DEVICE), cfg, win, deep, spec["seed"],
+                  H.DEVICE, spec.get("fill_rule", "registered"), half_life)
+    return env
+
+
+def build_env(H, cfg, spec, B, deepwin, DeepSim, half_life=0, registered_visible=False):
+    """Build the same paired ten-level replay for study runs and execution audits."""
+    P = H.load_params(spec["params"], device=H.DEVICE)
+    win = H.cached_windows(cfg, spec, B)
+    # Keep ordinary compressed archives readable; map stored members without
+    # materialising the entire multi-gigabyte depth tape in every worker.
+    import zipfile
+    from brace.v3.depth import npz_memmap
+    with zipfile.ZipFile(deepwin) as archive:
+        stored = all(archive.getinfo(k + ".npy").compress_type == zipfile.ZIP_STORED for k in ("qd", "q0d"))
+    if stored:
+        deep = {k: npz_memmap(deepwin, k, copy_on_write=True) for k in ("qd", "q0d")}
+    else:
+        with np.load(deepwin) as z:
+            deep = {k: z[k] for k in ("qd", "q0d")}
+    assert deep["qd"].shape[0] == len(win["t"]), "deep windows do not match the registered windows"
+    return env_from_arrays(H, cfg, spec, P, win, deep, DeepSim, half_life, registered_visible)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("exp")
@@ -34,17 +69,6 @@ def main():
     import harness as H
     import w2_eval  # noqa: F401  (adds mmm:, trig:, ... to harness.policy_from)
     from brace.v3.depth import make_deep_sim_class
-    DeepSim = make_deep_sim_class(H.ImpactReplaySim)
-
-    class DeepEnv(H.ExecEnv):
-        def __init__(self, tab, B, asset_idx, cfg, win, deep, seed, device, fill_rule, half_life):
-            super().__init__(tab, H.ReplayFlow(), B, asset_idx, cfg, seed=seed, device=device, use_graph=False,
-                             burn_in=H.BURN_IN)
-            self.sim = DeepSim(tab, B, asset_idx, win, device=device, seed=seed, use_graph=True, fill_rule=fill_rule,
-                               half_life=half_life, deep=deep, registered_visible=a.registered_visible)
-            self.tab = self.sim.tab
-            self.win_meta = win["meta"]
-
     cfg = H.load_config()
     spec = json.load(open(a.spec_json))
     B = a.B
@@ -59,22 +83,8 @@ def main():
     commit = subprocess.run(["git", "-C", str(Path(__file__).resolve().parents[2]), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip()
     t0 = time.time()
-    P = H.load_params(spec["params"], device=H.DEVICE)
-    win = H.cached_windows(cfg, spec, B)
-    # Keep ordinary compressed archives readable; map stored members without
-    # materialising the entire multi-gigabyte depth tape in every worker.
-    import zipfile
-    from brace.v3.depth import npz_memmap
-    with zipfile.ZipFile(a.deepwin) as archive:
-        stored = all(archive.getinfo(k + ".npy").compress_type == zipfile.ZIP_STORED for k in ("qd", "q0d"))
-    if stored:
-        deep = {k: npz_memmap(a.deepwin, k, copy_on_write=True) for k in ("qd", "q0d")}
-    else:
-        with np.load(a.deepwin) as z:
-            deep = {k: z[k] for k in ("qd", "q0d")}
-    assert deep["qd"].shape[0] == len(win["t"]), "deep windows do not match the registered windows"
-    env = DeepEnv(P["tables"], B, H.asset_indices(P, spec["assets"], B, H.DEVICE), cfg, win, deep, spec["seed"],
-                  H.DEVICE, spec.get("fill_rule", "registered"), a.half_life)
+    env = build_env(H, cfg, spec, B, a.deepwin, make_deep_sim_class(H.ImpactReplaySim),
+                    a.half_life, a.registered_visible)
     kref = H.kappa_range()["k_ref"]
     H.evaluate(H.SchedulePolicy("twap", 0), env, H._draws(cfg, B, spec, kref, env))      # discarded warm-up
     print(f"{spec['name']}: env + warm-up {time.time() - t0:.0f} s, B={B}, h={a.half_life}, kappa={kref}", flush=True)

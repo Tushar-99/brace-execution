@@ -224,17 +224,32 @@ def make_deep_sim_class(ImpactReplaySim):
             prev = (ptr - 1).clamp(min=0, max=max(self.R_qd.shape[0] - 1, 0))
             return torch.where((ptr > self.R_start).unsqueeze(1), self.R_qd[prev], self.R_q0d).clamp_min(0)
 
+        def outstanding_volume(self, size):
+            """Previously consumed depth at this decision time, in AES units."""
+            if self.half_life <= 0:
+                return torch.zeros_like(size)
+            if math.isinf(self.half_life):
+                return self.D
+            return self.D * torch.pow(torch.tensor(0.5, device=self.dev),
+                                      (self.t - self.tD).clamp_min(0) / self.half_life)
+
+        @staticmethod
+        def price_market(sizes, price, D, rem):
+            cum = sizes.cumsum(1)
+            prev = cum - sizes
+            lo, hi = D.unsqueeze(1), (D + rem).unsqueeze(1)
+            fill = (torch.minimum(cum, hi) - torch.maximum(prev, lo)).clamp_min(0)
+            filled = fill.sum(1)
+            over = (rem - filled).clamp_min(0)
+            cash = (fill * price).sum(1) + over * price[:, -1]
+            exe = filled + over
+            return fill, cash, exe
+
         def agent_market(self, size, mask, max_walk=12):
             # harness.ImpactReplaySim.agent_market with levels K+1..KD taken from the record
             K, B = self.K, self.B
             rem = torch.where(mask, size, torch.zeros_like(size)).clamp_min(0)
-            if self.half_life <= 0:
-                D = torch.zeros_like(rem)
-            elif math.isinf(self.half_life):
-                D = self.D
-            else:
-                D = self.D * torch.pow(torch.tensor(0.5, device=self.dev),
-                                       (self.t - self.tD).clamp_min(0) / self.half_life)
+            D = self.outstanding_volume(rem)
             vis = self.q[:, :K].clamp_min(0)
             if self.registered_visible:
                 # G2 uses the registered book walk as its numerical reference.
@@ -255,14 +270,7 @@ def make_deep_sim_class(ImpactReplaySim):
             E2 = self.E - (KD - K)
             sizes = torch.cat([vis, deep, self.lvl_size.unsqueeze(1).expand(B, E2)], 1)
             price = self.pref.unsqueeze(1) - (torch.arange(K + self.E, device=self.dev).float() + 0.5)
-            cum = sizes.cumsum(1)
-            prev = cum - sizes
-            lo, hi = D.unsqueeze(1), (D + rem).unsqueeze(1)
-            fill = (torch.minimum(cum, hi) - torch.maximum(prev, lo)).clamp_min(0)
-            filled = fill.sum(1)
-            over = (rem - filled).clamp_min(0)
-            cash = (fill * price).sum(1) + over * price[:, -1]
-            exe = filled + over
+            fill, cash, exe = self.price_market(sizes, price, D, rem)
             act_any = mask & (rem > 1e-9)
             beyond_vis = act_any & ((D + rem) > vis.sum(1) + 1e-9)
             beyond_real = act_any & ((D + rem) > vis.sum(1) + deep.sum(1) + 1e-9)

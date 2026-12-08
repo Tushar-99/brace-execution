@@ -119,13 +119,15 @@ def test_type_layout():
 
 
 def test_parser_golden():
-    """Golden check on the processed LOBSTER sample (if present)."""
-    fixture = os.environ.get("BRACE_LOBSTER_META")
-    p = Path(fixture) if fixture else Path(__file__).resolve().parents[1] / "data/processed/meta_INTC.json"
-    if not fixture and not p.exists():
-        pytest.skip("processed data not present")
+    """Check the 2012 INTC LOBSTER sample in its own market directory."""
     import json
-    j = json.load(open(p))
+    root = Path(__file__).resolve().parents[1]
+    given = os.environ.get("BRACE_LOBSTER_META")
+    fixture = Path(given) if given else root / "markets/lob12/data/processed/meta_INTC.json"
+    if not given and not fixture.is_file():
+        pytest.skip("2012 INTC sample absent; set BRACE_LOBSTER_META to its processed metadata")
+    j = json.loads(fixture.read_text())
+    assert (j["meta"]["ticker"], j["meta"]["date"]) == ("INTC", "2012-06-21")
     assert j["meta"]["large_tick"] and j["meta"]["w"] == 1
     assert 400 < j["meta"]["aes"] < 520
     assert j["stats"]["n_events_qr"] > 400000

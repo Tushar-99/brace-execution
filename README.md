@@ -8,7 +8,7 @@ Use the study’s Python 3.11 environment with the packages in `requirements.txt
 
 ```bash
 export PYTHONPATH="$PWD/src"
-export BRACE_LOBSTER_META=/wd/users/s24124/BRACE/data/processed/meta_INTC.json
+export BRACE_LOBSTER_META=/wd/users/s24124/BRACE_v2/full_implementation/markets/lob12/data/processed/meta_INTC.json
 /wd/users/s24124/BRACE/.venv/bin/python -m pytest -q tests
 ```
 
@@ -28,3 +28,20 @@ The frozen choice, all validation candidates, 4,000 training updates, market-ord
 ## Reproduce the numerical audit
 
 The optional `eval_deep.py --registered-visible` mode uses the registered book walk for visible market orders at immediate refill. It writes to a distinct output directory. Run it on the original TWAP and ten BRACE seeds with the same fresh-day spec and deep windows as W1. Run `scripts/v3/check_visible_pricing.py` with `PYTHONPATH=src` to check the 0.0001 half-spread tolerance against the archived three-level replay. Published confirmatory results use the original impact pricing rule.
+
+## Follow-up execution and data validation
+
+The follow-up uses the frozen W1c policies. Its run directory is `../out/followup_20261207`. The input designs, per-order results and training records remain separate from the registered W1c tables. Shell examples below run from the study root (`brace_v3/`).
+
+- `code/scripts/v3/refill_calibration.py measure STOCK OUT` measures bid-band depth after large market sells with time-of-day-matched controls. Run it on each evaluation stock, then run `refill_calibration.py fit OUT`. The half-life for each stock is fitted on the earlier W1c training dates. Validation errors use separate dates.
+- `code/scripts/v3/execution_audit.py` runs TWAP and all ten selected policies on the same recorded ten-level windows. The `limits` scenario rejects child orders above 20% of their parent and orders based on feeds older than five seconds. The `paced` scenario caps requested size and trades early enough to retain capacity at later decisions. The `halt` scenario cancels outstanding orders halfway through and suppresses all further executions, including cleanup. These are synchronous simulations in the study's volume units.
+- Depth beyond the ten observed levels in this follow-up uses the opening snapshot for extrapolation. Stock-level refill changes the prices of later simulated orders. Background events follow the recording. The source tables identify fills that used extrapolated depth. Residual inventory is reported separately for interrupted and constrained orders.
+- `long_horizon_pilot.py SEED` trains the exploratory 30/60-minute model in an isolated GPU study root containing the v2 calibration and prior. Its budget is five PPO updates of 256 orders per seed. `later_days.py` takes a date's reconstructed books, frozen earlier asset constants, the refill fit and the policy-selection file. Its fixed time slots and horizons are in `out/followup_20261207/later_days/design.txt`.
+- `review_copy.py SOURCE OUTPUT` builds the two manuscript-only review packages when invoked on each manuscript directory, using pdfLaTeX, BibTeX and Poppler. The build checks source identity strings, visible text, PDF metadata and references.
+
+The execution replay uses the original study environment and A13 harness. For exact cross-host pairing, pass `--draws "$PWD/out/W1/rp_fresh/h0/run:twap@qrr_s0.parquet"` to `execution_audit.py`. The verifier checks each archived order size. From the study root, verify the completed tables with the following command.
+
+```bash
+export PYTHONPATH="$PWD/code/src:$PWD/code/scripts/v3"
+python code/scripts/v3/followup_report.py "$PWD" "$PWD/out/followup_20261207" --later
+```
