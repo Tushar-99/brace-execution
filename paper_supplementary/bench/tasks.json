@@ -1,0 +1,4747 @@
+{
+ "benchmark": "UrgencyBench v1",
+ "plan": "PLAN_V6_benchmark.md",
+ "amendments": [
+  "98bfe592db9d12cec7f2e55f8a5cf29a2c93c5399d3a91f5e397ca531aa15fb3",
+  "9dfdd5bdefbabcc36a8e0ae117341ec787655387facfd77072926381c9ab6ee1",
+  "0648805074533459fc11e0120c714cdf34724c7ec3a9b4b7c8dd09f951319ac4",
+  "b22f507f76b210e0fcfe08ab18af2667c999ddf937d546d310304466d1917c5a",
+  "39c2b8b1571a9fda19d6067cf149e760c2c68f1d82baae6cfee8b7c0075d9161",
+  "508fc2d73837021baa449a46d5a31952e9db5fc0542549f50c370bd75276ad8f",
+  "9e005bab782202e425525e0d1888318ad34e53766eb4630f6bcd20113aeb68fb"
+ ],
+ "orders_per_draw": 4096,
+ "tasks": {
+  "IEX-25": {
+   "venue": "IEX",
+   "assets": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CMCSA",
+    "CSCO",
+    "GOOG",
+    "INTC",
+    "META",
+    "MSFT",
+    "NFLX",
+    "NVDA",
+    "PEP",
+    "PYPL",
+    "QCOM",
+    "TSLA"
+   ],
+   "n_days": 97,
+   "days": [
+    "2025-01-02",
+    "2025-01-06",
+    "2025-01-08",
+    "2025-01-13",
+    "2025-01-15",
+    "2025-01-17",
+    "2025-01-22",
+    "2025-01-24",
+    "2025-01-28",
+    "2025-01-30",
+    "2025-02-04",
+    "2025-02-06",
+    "2025-02-10",
+    "2025-02-12",
+    "2025-02-14",
+    "2025-02-19",
+    "2025-02-21",
+    "2025-02-25",
+    "2025-02-27",
+    "2025-03-04",
+    "2025-03-06",
+    "2025-03-10",
+    "2025-03-12",
+    "2025-03-21",
+    "2025-03-25",
+    "2025-03-27",
+    "2025-04-01",
+    "2025-04-03",
+    "2025-04-07",
+    "2025-04-09",
+    "2025-04-11",
+    "2025-04-15",
+    "2025-04-17",
+    "2025-04-22",
+    "2025-04-24",
+    "2025-04-28",
+    "2025-05-01",
+    "2025-05-05",
+    "2025-05-07",
+    "2025-05-09",
+    "2025-05-13",
+    "2025-05-15",
+    "2025-05-19",
+    "2025-05-21",
+    "2025-05-23",
+    "2025-05-28",
+    "2025-06-02",
+    "2025-06-04",
+    "2025-06-06",
+    "2025-06-10",
+    "2025-06-12",
+    "2025-06-16",
+    "2025-06-18",
+    "2025-06-23",
+    "2025-06-25",
+    "2025-06-27",
+    "2025-07-02",
+    "2025-07-08",
+    "2025-07-10",
+    "2025-07-14",
+    "2025-07-16",
+    "2025-07-18",
+    "2025-07-22",
+    "2025-07-24",
+    "2025-07-28",
+    "2025-07-30",
+    "2025-08-04",
+    "2025-08-06",
+    "2025-08-08",
+    "2025-08-12",
+    "2025-08-14",
+    "2025-08-18",
+    "2025-08-20",
+    "2025-08-22",
+    "2025-08-26",
+    "2025-08-28",
+    "2025-09-03",
+    "2025-09-05",
+    "2025-09-09",
+    "2025-09-11",
+    "2025-09-15",
+    "2025-09-17",
+    "2025-09-19",
+    "2025-09-23",
+    "2025-09-25",
+    "2025-09-29",
+    "2025-10-02",
+    "2025-10-06",
+    "2025-10-08",
+    "2025-10-10",
+    "2025-10-14",
+    "2025-10-16",
+    "2025-10-20",
+    "2025-10-22",
+    "2025-10-24",
+    "2025-10-28",
+    "2025-10-30"
+   ],
+   "overlap": null,
+   "draws": {
+    "rp_u25": {
+     "seed": 2971,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v4c_rp_u25_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/u25_v3/results/replay_windows/rp_u25_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/u25_deep/deepwin_rp_u25_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "f1f46070abdd7ccc4477f09ebf805cc8fdd99718bdabe00eec46678644caf4df",
+      "deep_windows_sha256": "d3de37def04b5ccc49410989d7ba39778b1fc0533a2cbe09f066929567b70c1e"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/u25_v3/results/replay_windows/rp_u25_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/u25_deep/deepwin_rp_u25_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_u25",
+       "name": "rp_u25_mbuy",
+       "involution_windows": true,
+       "existing_buy_file": "rp_u25_buy_4096.npz",
+       "existing_buy_file_equal": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "f9d71e9c033b026ddf82685259f9a1bb5848dfda6d9de9f198fe32632dffe029",
+      "deep_windows_sha256": "189c629baa093170e5906da8a85ab04f2cc73b5292b1fcc3b8df40e0d7d78cd2"
+     },
+     "spec_sha256": "c0fc230b15e4fa05fc4681e2772c2c96f008b7fd88290a1fe3f16a5d7112b85b"
+    },
+    "rp_u25b": {
+     "seed": 52971,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v4c_rp_u25b_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/u25_v3/results/replay_windows/rp_u25b_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/u25_deep/deepwin_rp_u25b_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "38fb535dc4ec89385caf8146d755f898ce8cadbd715b4c18bc841595d0bd533f",
+      "deep_windows_sha256": "3794a914188ecb01535b54389bb48a4de3c12acda1e4c25bf0b20046b022c206"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/u25_v3/results/replay_windows/rp_u25b_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/u25_deep/deepwin_rp_u25b_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_u25b",
+       "name": "rp_u25b_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "306031db4b510ee06306d56944dd9a6c6928f93ef21abf29a9859ca0b80f38df",
+      "deep_windows_sha256": "e6477260c378e95d126169aa9b196e66a0ff5986cf30207fcb508117bbb91117"
+     },
+     "spec_sha256": "76b5029906b01f9e5fc1889f36a5d66f2f7102f43e18b90bf71f2672179c0133"
+    },
+    "rp_u25c": {
+     "seed": 52972,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v4c_rp_u25c_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/u25_v3/results/replay_windows/rp_u25c_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/u25_deep/deepwin_rp_u25c_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "444734f229545ab7f0e3268b60f9b8239814ee8d7b5d1a57ace00ed4065330f5",
+      "deep_windows_sha256": "9f56cbcd58dc24884c6e533778d7af4a279bca29d2e05e60b421147e5355c42f"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/u25_v3/results/replay_windows/rp_u25c_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/u25_deep/deepwin_rp_u25c_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_u25c",
+       "name": "rp_u25c_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "5a9bcd3b5636747e1f8b09a039205f75ee6321775135c5d707342877d06043dd",
+      "deep_windows_sha256": "6cbd52b7b596a22fa1269ebcba46949a887d010658d77a01f1e2461e6e593527"
+     },
+     "spec_sha256": "39405baba86aeb952a29c6fecf6dba92bab0b61ad459b12f1d2d5c0fb8e5a0ba"
+    }
+   },
+   "deep_books": {
+    "AAPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_AAPL.npz",
+     "G1": {
+      "rows": 103860431,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 103860431,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_AAPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_AAPL.parquet",
+      "split": null,
+      "rows": 103860431,
+      "rows_checked": 103860431,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ebad7a943850c40531251739c0b4c4234c5f65086f8c48ef94f72d422effabea"
+    },
+    "AMD": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_AMD.npz",
+     "G1": {
+      "rows": 100748965,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 100748965,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_AMD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_AMD.parquet",
+      "split": null,
+      "rows": 100748965,
+      "rows_checked": 100748965,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "cceac6e93f73e4faf6f1c793aa8d087ec34b94053a526d2367ba2392c7c39f26"
+    },
+    "AMZN": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_AMZN.npz",
+     "G1": {
+      "rows": 106876462,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 106876462,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_AMZN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_AMZN.parquet",
+      "split": null,
+      "rows": 106876462,
+      "rows_checked": 106876462,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "2a5a76e25c0beb9a87239d472905e7239b21a6e1ed0428a1dcd1625cbf6c5d84"
+    },
+    "AVGO": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_AVGO.npz",
+     "G1": {
+      "rows": 10010317,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 10010317,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_AVGO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_AVGO.parquet",
+      "split": null,
+      "rows": 10010317,
+      "rows_checked": 10010317,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "a89880ef081b06498622d86985307e20c9a2f95431c6a3c749c15a8b92768f28"
+    },
+    "CMCSA": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_CMCSA.npz",
+     "G1": {
+      "rows": 13363096,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 13363096,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_CMCSA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_CMCSA.parquet",
+      "split": null,
+      "rows": 13363096,
+      "rows_checked": 13363096,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "69817071ad210cf527e76a501fe723bb06c64003304c7add25b2216d2871ee40"
+    },
+    "CSCO": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_CSCO.npz",
+     "G1": {
+      "rows": 23448029,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 23448029,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_CSCO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_CSCO.parquet",
+      "split": null,
+      "rows": 23448029,
+      "rows_checked": 23448029,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "cbf3b68283a86633dfff5fe9e2c55fe44d5f4954afd6115fba9a24917308fdb8"
+    },
+    "GOOG": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_GOOG.npz",
+     "G1": {
+      "rows": 131996186,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 131996186,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_GOOG.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_GOOG.parquet",
+      "split": null,
+      "rows": 131996186,
+      "rows_checked": 131996186,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "0725df1288cbe9129370a07adaa3f3441a819cf7002023492355b97e80f2dc8b"
+    },
+    "INTC": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_INTC.npz",
+     "G1": {
+      "rows": 31590566,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 31590566,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_INTC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_INTC.parquet",
+      "split": null,
+      "rows": 31590566,
+      "rows_checked": 31590566,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "dbf0ff7ad953930035f889467e8d3b6697f22c52a9a37290a4ace1b9de6e5b41"
+    },
+    "META": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_META.npz",
+     "G1": {
+      "rows": 5340382,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 5340382,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_META.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_META.parquet",
+      "split": null,
+      "rows": 5340382,
+      "rows_checked": 5340382,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ce93035f1f6e2d7cc2fdbfd1541217ff9dafe3a3580147a7919452cc6a788a4c"
+    },
+    "MSFT": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_MSFT.npz",
+     "G1": {
+      "rows": 16643076,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 16643076,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_MSFT.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_MSFT.parquet",
+      "split": null,
+      "rows": 16643076,
+      "rows_checked": 16643076,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "e96aa06811bc957d59f2a69a9197302cdc332572f0a2de969cbd582413d2efbc"
+    },
+    "NFLX": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_NFLX.npz",
+     "G1": {
+      "rows": 2194895,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 2194895,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_NFLX.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_NFLX.parquet",
+      "split": null,
+      "rows": 2194895,
+      "rows_checked": 2194895,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "9e19fc9c9ca77beb17b00c5f8c2527e7d21d74eee89e6e53e4ad2f595309d545"
+    },
+    "NVDA": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_NVDA.npz",
+     "G1": {
+      "rows": 206863758,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 206863758,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_NVDA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_NVDA.parquet",
+      "split": null,
+      "rows": 206863758,
+      "rows_checked": 206863758,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "989ae26a50715560230bd90f054a5806bc7827b8acfa66eb4bb3c3964f3e1154"
+    },
+    "PEP": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_PEP.npz",
+     "G1": {
+      "rows": 13630241,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 13630241,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_PEP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_PEP.parquet",
+      "split": null,
+      "rows": 13630241,
+      "rows_checked": 13630241,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "f6170706eb490ae1ee4f1f43cecc7ada1c28fd446d5ed0d5cb8e629bc814c92e"
+    },
+    "PYPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_PYPL.npz",
+     "G1": {
+      "rows": 34460975,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 34460975,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_PYPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_PYPL.parquet",
+      "split": null,
+      "rows": 34460975,
+      "rows_checked": 34460975,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "63f2af5faa9ba3471e6790986e56fe2105e0cf33f2a1cf52579e2c402c2f67c9"
+    },
+    "QCOM": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_QCOM.npz",
+     "G1": {
+      "rows": 9635517,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 9635517,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_QCOM.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_QCOM.parquet",
+      "split": null,
+      "rows": 9635517,
+      "rows_checked": 9635517,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "fed914e89b6f54810c3e95ad44e514d1e863db13a6c4439b2f70d260f1a88656"
+    },
+    "TSLA": {
+     "file": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_TSLA.npz",
+     "G1": {
+      "rows": 35713496,
+      "days": 97,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 35713496,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/u25_deep/deep_TSLA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/u25_v3/markets/iexu25/data/processed/events_TSLA.parquet",
+      "split": null,
+      "rows": 35713496,
+      "rows_checked": 35713496,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "22d211bcf245a18279cbeb2fd203328d3cc72e4ce7fc5de3fba3dbd037b0b25e"
+    }
+   }
+  },
+  "IEX-26": {
+   "venue": "IEX",
+   "assets": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CMCSA",
+    "CSCO",
+    "GOOG",
+    "INTC",
+    "META",
+    "MSFT",
+    "NFLX",
+    "NVDA",
+    "PEP",
+    "PYPL",
+    "QCOM",
+    "TSLA"
+   ],
+   "n_days": 107,
+   "days": [
+    "2026-06-15",
+    "2026-06-16",
+    "2026-06-17",
+    "2026-06-18",
+    "2026-06-22",
+    "2026-06-23",
+    "2026-06-24",
+    "2026-06-25",
+    "2026-06-26",
+    "2026-06-29",
+    "2026-06-30",
+    "2026-07-01",
+    "2026-07-02",
+    "2026-07-06",
+    "2026-07-07",
+    "2026-07-08",
+    "2026-07-09",
+    "2026-07-10",
+    "2026-07-13",
+    "2026-07-14",
+    "2026-07-15",
+    "2026-07-16",
+    "2026-07-17",
+    "2026-07-20",
+    "2026-07-21",
+    "2026-07-22",
+    "2026-07-23",
+    "2026-07-24",
+    "2026-07-27",
+    "2026-07-28",
+    "2026-07-29",
+    "2026-07-30",
+    "2026-07-31",
+    "2026-08-03",
+    "2026-08-04",
+    "2026-08-05",
+    "2026-08-06",
+    "2026-08-07",
+    "2026-08-10",
+    "2026-08-11",
+    "2026-08-12",
+    "2026-08-13",
+    "2026-08-14",
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-25",
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13"
+   ],
+   "overlap": null,
+   "draws": {
+    "rp_fresh2": {
+     "seed": 2914,
+     "spec": "/wd/users/s24124/BRACE_v2/review_A13/tasks/rp_fresh2_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/fresh_v3/results/replay_windows/rp_fresh2_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/fresh_deep/deepwin_rp_fresh2_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "61ba7b7b756e7f23e1a25d2e7f2cbdb21b80e23d4ccd6eb64a7f5ed57da70e37",
+      "deep_windows_sha256": "e05a5d1bfb118adb89a327751f056b6622d14dcc265e8a5cb91dc71f522e6e63"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/fresh_v3/results/replay_windows/rp_fresh2_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/fresh_deep/deepwin_rp_fresh2_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_fresh2",
+       "name": "rp_fresh2_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "35a68d3af89ad5626439821cba7497642401a606eecd076c39910b03b8fa055e",
+      "deep_windows_sha256": "7f349d83c71ebc7682d3235547bc32276df2b5d6fa1ff163b34a80a9bf8e6026"
+     },
+     "spec_sha256": "2aed701881fff04254982fca3e531d2fbfddffb99dccaeb4a0f4213e7533a76e"
+    },
+    "rp_fresh3": {
+     "seed": 2915,
+     "spec": "/wd/users/s24124/BRACE_v2/review_A13/tasks/rp_fresh3_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/fresh_v3/results/replay_windows/rp_fresh3_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/fresh_deep/deepwin_rp_fresh3_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "fb9a0f917cf397a9b0fc8e279adfa162e9e6e1dd647ef4cc45b7cd188c680d3b",
+      "deep_windows_sha256": "5e5f6914a66e46b98943110f03b3f288c87bdfb1fe470562522988bc62e6f18e"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/fresh_v3/results/replay_windows/rp_fresh3_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/fresh_deep/deepwin_rp_fresh3_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_fresh3",
+       "name": "rp_fresh3_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "67fb09d8547f109ab866642c48ebe63279a65466d1daf176698d9cda5133d6be",
+      "deep_windows_sha256": "503dccd99762d1753107363483c2aba886a382065e72ee67f36b7f8afe4514eb"
+     },
+     "spec_sha256": "448df354212257aaa387f4bddecfc0b03514e620b2197bee9c3202fd639d5b6d"
+    },
+    "rp_fresh4": {
+     "seed": 2916,
+     "spec": "/wd/users/s24124/BRACE_v2/review_A13/tasks/rp_fresh4_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/fresh_v3/results/replay_windows/rp_fresh4_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/fresh_deep/deepwin_rp_fresh4_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "a2b29986a69f45d8217b7c98fa14fa1c51a2be771fc2530383e10c45fc1d27b1",
+      "deep_windows_sha256": "db70cae228cc6b33e5fabe36eda5a9f871d11fb397ceeb715f33f2270bc66378"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/fresh_v3/results/replay_windows/rp_fresh4_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/fresh_deep/deepwin_rp_fresh4_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_fresh4",
+       "name": "rp_fresh4_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "7b28d7bf27de326e116398678eeb0e8ffdcc643d4c5e1309ffc6a14a574ac459",
+      "deep_windows_sha256": "eb3fbe32e8e8a1286827dcf7e00e2a853f9a87889e97f437925d469fcfaf90f3"
+     },
+     "spec_sha256": "8255b6eb7b7850fea6fe42656cf310f901f5e40427dae19c257a858f9c1632e1"
+    }
+   },
+   "deep_books": {
+    "AAPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_AAPL.npz",
+     "G1": {
+      "rows": 123755260,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 123755260,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_AAPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_AAPL.parquet",
+      "split": null,
+      "rows": 123755260,
+      "rows_checked": 123755260,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "5860676a2ac16bc52457e0c8f70f3be8f5b649b58698b2cc97b770456141433f"
+    },
+    "AMD": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_AMD.npz",
+     "G1": {
+      "rows": 19616434,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 19616434,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_AMD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_AMD.parquet",
+      "split": null,
+      "rows": 19616434,
+      "rows_checked": 19616434,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "10f3668f4e586528fa7519e2f38823c71935be0e9e79dbce7f20b504cea03bcd"
+    },
+    "AMZN": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_AMZN.npz",
+     "G1": {
+      "rows": 133131157,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 133131157,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_AMZN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_AMZN.parquet",
+      "split": null,
+      "rows": 133131157,
+      "rows_checked": 133131157,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6e3a3fc048064f3aabee6254577d1bdcaf09fccea588a54c0339a8dedf300159"
+    },
+    "AVGO": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_AVGO.npz",
+     "G1": {
+      "rows": 16383050,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 16383050,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_AVGO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_AVGO.parquet",
+      "split": null,
+      "rows": 16383050,
+      "rows_checked": 16383050,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "c805a183d03a9cde4ed886b814bba60082cafc3ae6e691d528142f61ce846ba2"
+    },
+    "CMCSA": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_CMCSA.npz",
+     "G1": {
+      "rows": 22510495,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 22510495,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_CMCSA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_CMCSA.parquet",
+      "split": null,
+      "rows": 22510495,
+      "rows_checked": 22510495,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "1bcf9c32b8323943a0609dda15864efc13f3689cb8f0c12702bdfb3f0dbef9f9"
+    },
+    "CSCO": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_CSCO.npz",
+     "G1": {
+      "rows": 66152684,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 66152684,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_CSCO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_CSCO.parquet",
+      "split": null,
+      "rows": 66152684,
+      "rows_checked": 66152684,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ba0e9a01fc7791a3364e1008939ee75d289342332c5fa97c0f785c15310f9c2a"
+    },
+    "GOOG": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_GOOG.npz",
+     "G1": {
+      "rows": 40927230,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 40927230,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_GOOG.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_GOOG.parquet",
+      "split": null,
+      "rows": 40927230,
+      "rows_checked": 40927230,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "1bf9d439e5cdd18373bbebfde656cbbf7b47bf25f0d97c8e1929e4899a7c73ca"
+    },
+    "INTC": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_INTC.npz",
+     "G1": {
+      "rows": 303400033,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "builder": "lowmem",
+      "rows_done": 303400033,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_INTC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_INTC.parquet",
+      "split": null,
+      "rows": 303400033,
+      "rows_checked": 303400033,
+      "max_abs_diff_f32": 500.0,
+      "rows_bad": 110,
+      "pass": false
+     },
+     "sha256": "6d26fb36fa53f3d595c0df1c86ed201201b728905d93d365ccde4f950bb46fbe"
+    },
+    "META": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_META.npz",
+     "G1": {
+      "rows": 8693570,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 8693570,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_META.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_META.parquet",
+      "split": null,
+      "rows": 8693570,
+      "rows_checked": 8693570,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "c173c394212d6446ed01fc640ff4664491546384e52917ec546974924b3d630c"
+    },
+    "MSFT": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_MSFT.npz",
+     "G1": {
+      "rows": 22476144,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 22476144,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_MSFT.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_MSFT.parquet",
+      "split": null,
+      "rows": 22476144,
+      "rows_checked": 22476144,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "de680ce8fd524cc926e1c04f720286222e747820f120429c80f44308f7e1c2b9"
+    },
+    "NFLX": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_NFLX.npz",
+     "G1": {
+      "rows": 91392929,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 91392929,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_NFLX.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_NFLX.parquet",
+      "split": null,
+      "rows": 91392929,
+      "rows_checked": 91392929,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "34b9a9f6317d6f807ea05792f62cc71fe7ca60bf8380a2cb6549b8fa848b9bab"
+    },
+    "NVDA": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_NVDA.npz",
+     "G1": {
+      "rows": 305438604,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 305438604,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_NVDA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_NVDA.parquet",
+      "split": null,
+      "rows": 305438604,
+      "rows_checked": 305438604,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "bcba2b7e7cf929bc183162e91a23b1e162fed48f93a81f1f50c1bc1f8c626b58"
+    },
+    "PEP": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_PEP.npz",
+     "G1": {
+      "rows": 20098637,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 20098637,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_PEP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_PEP.parquet",
+      "split": null,
+      "rows": 20098637,
+      "rows_checked": 20098637,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "3c9dc0563b69727b65f89c0d1e94714181f75090202c7f717605f21ce5c3fdc7"
+    },
+    "PYPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_PYPL.npz",
+     "G1": {
+      "rows": 38908871,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 38908871,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_PYPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_PYPL.parquet",
+      "split": null,
+      "rows": 38908871,
+      "rows_checked": 38908871,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "0fefd807069cff82377b120c10c6892c0044dfea1307d395f6c1030608806215"
+    },
+    "QCOM": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_QCOM.npz",
+     "G1": {
+      "rows": 7775143,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 7775143,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_QCOM.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_QCOM.parquet",
+      "split": null,
+      "rows": 7775143,
+      "rows_checked": 7775143,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "acff6039baccd47210e299d94b997a0f30571c37eeded9efabf7edea2e6635d5"
+    },
+    "TSLA": {
+     "file": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_TSLA.npz",
+     "G1": {
+      "rows": 31817484,
+      "days": 107,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 4.656612873077393e-10,
+      "rows_done": 31817484,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/fresh_deep/deep_TSLA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/fresh_v3/markets/iexfresh/data/processed/events_TSLA.parquet",
+      "split": null,
+      "rows": 31817484,
+      "rows_checked": 31817484,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "64c10b8b7734aab2347fdd6104409098439683a75dc6b7b8537bf3c3daaf5485"
+    }
+   }
+  },
+  "NQ": {
+   "venue": "Nasdaq",
+   "assets": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CMCSA",
+    "CSCO",
+    "GOOG",
+    "INTC",
+    "FB",
+    "MSFT",
+    "NFLX",
+    "NVDA",
+    "PEP",
+    "PYPL",
+    "QCOM",
+    "TSLA"
+   ],
+   "n_days": 19,
+   "days": [
+    "2019-01-30",
+    "2019-03-27",
+    "2019-05-30",
+    "2019-07-30",
+    "2019-08-30",
+    "2019-10-18",
+    "2019-10-30",
+    "2019-12-30",
+    "2020-01-30",
+    "2021-07-13",
+    "2021-08-13",
+    "2025-12-08",
+    "2025-12-09",
+    "2025-12-10",
+    "2025-12-11",
+    "2025-12-12",
+    "2026-05-15",
+    "2026-05-18",
+    "2026-06-12"
+   ],
+   "overlap": "main-study Nasdaq training/validation dates (11 of 19 days)",
+   "draws": {
+    "rp_nq": {
+     "seed": 61001,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v5_rp_nq_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/nq_v5/results/replay_windows/rp_nq_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/nq_deep/deepwin_rp_nq_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "e27dec44b06d920b24e41316e83f99278558a54a4b0c99327f08eb840a22c32f",
+      "deep_windows_sha256": "cfe61b59eff346d16c6145c90357cf1315e980fe8a75ef96cc1e7e2b85773576"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/nq_v5/results/replay_windows/rp_nq_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/nq_deep/deepwin_rp_nq_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_nq",
+       "name": "rp_nq_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "1b166c5c4890be83df09f3c9ca9403b0d82c3fb8e7ec0c0c26373f91033ecdee",
+      "deep_windows_sha256": "a60be5eaaf80529c163785e9f4d37f19eef96a037e5e5142763bcb41e635d3a7"
+     },
+     "spec_sha256": "77d339c66d4a56d085d8e5396ab7100a056921baf83b5e9894a5e5868c7ca78e"
+    },
+    "rp_nqb": {
+     "seed": 61002,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v5_rp_nqb_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/nq_v5/results/replay_windows/rp_nqb_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/nq_deep/deepwin_rp_nqb_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "7203d600cd2bb7578e1c219d821a8db8ab4c5685c79de7daf684919ba079f685",
+      "deep_windows_sha256": "61a07625c60f9c088789a81e05c0fe96d990e51dde2ee2517e225659f994caf4"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/nq_v5/results/replay_windows/rp_nqb_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/nq_deep/deepwin_rp_nqb_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_nqb",
+       "name": "rp_nqb_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "1e2f7f89765c7197ffbc6ca4b9afc93da601fb34ca61731db561135ee9ae9d55",
+      "deep_windows_sha256": "8cdb1b80746a6dbfd73fdcb7b17f63737b0a63b264485c57d9b08df4c5976084"
+     },
+     "spec_sha256": "3ad2a8235e7807ee5809312577a546c7d95203119948228318e9898f6699ff88"
+    },
+    "rp_nqc": {
+     "seed": 61003,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v5_rp_nqc_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/nq_v5/results/replay_windows/rp_nqc_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/nq_deep/deepwin_rp_nqc_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "9351238ec71c399b02e4b624739c73f245b7efb84929e3208052e5e2231f706a",
+      "deep_windows_sha256": "5b2904e3bafab5e2c6b0d9e9bccb60c2abc5238dd487dfdb84c241b9c7e712bb"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/nq_v5/results/replay_windows/rp_nqc_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/nq_deep/deepwin_rp_nqc_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_nqc",
+       "name": "rp_nqc_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "2c8b5f2dbb9502b185d8c6174a41f4ade81c00f3fba67de1522f801739e7edda",
+      "deep_windows_sha256": "e4f974c3d4a19e9962adc7078f62ca85e1c515a9ac02f42b4beb63e53c595a46"
+     },
+     "spec_sha256": "0f75068ce1adbc8f9d19a451bd18572804e0309f6f40f1890c6436572649486f"
+    }
+   },
+   "deep_books": {
+    "AAPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_AAPL.npz",
+     "G1": {
+      "rows": 48019172,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 48019172,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_AAPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_AAPL.parquet",
+      "split": null,
+      "rows": 48019172,
+      "rows_checked": 48019172,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "f373e30a2d7752e2172156bb467c89f939c68101c32091d2026fcedda28f1474"
+    },
+    "AMD": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_AMD.npz",
+     "G1": {
+      "rows": 42632683,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 42632683,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_AMD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_AMD.parquet",
+      "split": null,
+      "rows": 42632683,
+      "rows_checked": 42632683,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "452f3d118c92c42ee8f660a4063415970dd49233120fe3cd56726b9a68deaa96"
+    },
+    "AMZN": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_AMZN.npz",
+     "G1": {
+      "rows": 44431704,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 44431704,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_AMZN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_AMZN.parquet",
+      "split": null,
+      "rows": 44431704,
+      "rows_checked": 44431704,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "981be6f0489a831c63b7142bd9c2ec7fcfc9362eceb0d350705b1d40433082d0"
+    },
+    "AVGO": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_AVGO.npz",
+     "G1": {
+      "rows": 18069124,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 18069124,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_AVGO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_AVGO.parquet",
+      "split": null,
+      "rows": 18069124,
+      "rows_checked": 18069124,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "16dbbf2de1552e2eedcb14740cad0c4dc4c57e1b0642a8e7c0c0c47e21d3e47a"
+    },
+    "CMCSA": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_CMCSA.npz",
+     "G1": {
+      "rows": 8211964,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 8211964,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_CMCSA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_CMCSA.parquet",
+      "split": null,
+      "rows": 8211964,
+      "rows_checked": 8211964,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "db3f3b0fd406cf1bb681577792591880a0049fd0abd0b477ef88d4ce1d19e42d"
+    },
+    "CSCO": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_CSCO.npz",
+     "G1": {
+      "rows": 20846897,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 20846897,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_CSCO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_CSCO.parquet",
+      "split": null,
+      "rows": 20846897,
+      "rows_checked": 20846897,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6ac60b766f81a2ab40b866e6e1104a531b0a66556d95fc4ec6749e708cd2a988"
+    },
+    "GOOG": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_GOOG.npz",
+     "G1": {
+      "rows": 53161552,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 53161552,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_GOOG.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_GOOG.parquet",
+      "split": null,
+      "rows": 53161552,
+      "rows_checked": 53161552,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "00dfdcdfe9e16ef9ac343bd5927ac2357cfb80a8d2d650c0f953540ab8d80d50"
+    },
+    "INTC": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_INTC.npz",
+     "G1": {
+      "rows": 46968770,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 46968770,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_INTC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_INTC.parquet",
+      "split": null,
+      "rows": 46968770,
+      "rows_checked": 46968770,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "cfcd1f5f749d8154b45746548f997d914fb9c4b2b6c85c8f73cb27892a07202c"
+    },
+    "FB": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_FB.npz",
+     "G1": {
+      "rows": 17923698,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 17923698,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_FB.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_FB.parquet",
+      "split": null,
+      "rows": 17923698,
+      "rows_checked": 17923698,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "250ff4d259d246cc26fb8c5bd8655c073b81e228e3781f25c007243eb91d1bc5"
+    },
+    "MSFT": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_MSFT.npz",
+     "G1": {
+      "rows": 33909169,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 33909169,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_MSFT.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_MSFT.parquet",
+      "split": null,
+      "rows": 33909169,
+      "rows_checked": 33909169,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "e3101dd0d119baedd1234ce682d91dd13c0de2195b434614fe26c62012875b95"
+    },
+    "NFLX": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_NFLX.npz",
+     "G1": {
+      "rows": 21462124,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 21462124,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_NFLX.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_NFLX.parquet",
+      "split": null,
+      "rows": 21462124,
+      "rows_checked": 21462124,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "b372349c12125b6bda00266237361a03040bd89a62914b8408a4f3f12c275ed6"
+    },
+    "NVDA": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_NVDA.npz",
+     "G1": {
+      "rows": 89470446,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 89470446,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_NVDA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_NVDA.parquet",
+      "split": null,
+      "rows": 89470446,
+      "rows_checked": 89470446,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true,
+      "note": "rebuilt under PLAN_V6 amendment 4 (built in roots/nq_deep_rb_NVDA by 191935 on n174, read back there; read back again from n178 by 192587; moved into place; the failing book is kept as deep_NVDA.bad.npz)"
+     },
+     "sha256": "ed878a53e7d4eac27fc2b6f171c1b577443f95f72cedf8363014c5654beef1cd"
+    },
+    "PEP": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_PEP.npz",
+     "G1": {
+      "rows": 9775984,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 9775984,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_PEP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_PEP.parquet",
+      "split": null,
+      "rows": 9775984,
+      "rows_checked": 9775984,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6ffa0ec4f33562dfdd63a7372a7fb34149eaa0fd897982116299dbf74df8ea03"
+    },
+    "PYPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_PYPL.npz",
+     "G1": {
+      "rows": 12125115,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 12125115,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_PYPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_PYPL.parquet",
+      "split": null,
+      "rows": 12125115,
+      "rows_checked": 12125115,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ca24f05503a5100ef5790900623f61d41eb9ef596236071d6e8e66515aea65eb"
+    },
+    "QCOM": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_QCOM.npz",
+     "G1": {
+      "rows": 10476855,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 10476855,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_QCOM.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_QCOM.parquet",
+      "split": null,
+      "rows": 10476855,
+      "rows_checked": 10476855,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "59e42f742a1b58ccfe6e0458e75b695c4914a54591c4b9c3ab3f0023261e66f4"
+    },
+    "TSLA": {
+     "file": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_TSLA.npz",
+     "G1": {
+      "rows": 59755995,
+      "days": 19,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 59755995,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/nq_deep/deep_TSLA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/nq_v5/markets/nqv5/data/processed/events_TSLA.parquet",
+      "split": null,
+      "rows": 59755995,
+      "rows_checked": 59755995,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true,
+      "note": "rebuilt under PLAN_V6 amendment 4 (built in roots/nq_deep_rb_TSLA by 191935 on n174, read back there; read back again from n178 by 192587; moved into place; the failing book is kept as deep_TSLA.bad.npz)"
+     },
+     "sha256": "6e33d719f7ec1b4212a476f9979bb882881b49ecc758c5c634cdb603abb1f114"
+    }
+   }
+  },
+  "NQ-HO40": {
+   "venue": "Nasdaq",
+   "assets": [
+    "ADI",
+    "AMAT",
+    "APLD",
+    "APP",
+    "BKR",
+    "CIFR",
+    "COIN",
+    "CORZ",
+    "CRWV",
+    "DKNG",
+    "DXCM",
+    "FISV",
+    "FTNT",
+    "GILD",
+    "HOOD",
+    "LRCX",
+    "LULU",
+    "LYFT",
+    "MCHP",
+    "MRNA",
+    "MRVL",
+    "MSTR",
+    "NTNX",
+    "ON",
+    "OPEN",
+    "ORLY",
+    "PANW",
+    "PLTR",
+    "RIVN",
+    "SHOP",
+    "SMCI",
+    "SNDK",
+    "SOFI",
+    "STNE",
+    "TMC",
+    "TXN",
+    "UPST",
+    "WBD",
+    "WDC",
+    "ZS"
+   ],
+   "n_days": 8,
+   "days": [
+    "2025-12-08",
+    "2025-12-09",
+    "2025-12-10",
+    "2025-12-11",
+    "2025-12-12",
+    "2026-05-15",
+    "2026-05-18",
+    "2026-06-12"
+   ],
+   "overlap": null,
+   "draws": {
+    "rp_ho": {
+     "seed": 71001,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_ho_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/ho40_v6/results/replay_windows/rp_ho_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/ho40_deep/deepwin_rp_ho_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "412ce971ecc6de25432d2c55c29e779805404c891d46de58cd9237bda588ceba",
+      "deep_windows_sha256": "e36d46bd6efeb14d16c0e58bac1b0c7be751db1e23bcc1647ad9c7f127c9b5a4"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/ho40_v6/results/replay_windows/rp_ho_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/ho40_deep/deepwin_rp_ho_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_ho",
+       "name": "rp_ho_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "d3d979d6e28325b0232aec39f26ea0e80116edc39b96d7d14423dda6488f6b44",
+      "deep_windows_sha256": "3e1de247ccbe6ea2588cf432ce893661e4c6323faa9327b27f9fd18dd4251d22"
+     },
+     "spec_sha256": "5aca5b70cdcbb7836cb510cfe7ebe03716935344d2b1b88b760346deb4882858"
+    },
+    "rp_hob": {
+     "seed": 71002,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_hob_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/ho40_v6/results/replay_windows/rp_hob_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/ho40_deep/deepwin_rp_hob_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "50257a6f70c911ccbe900df6063572757417bb84b9493e56acf0794671b06d59",
+      "deep_windows_sha256": "a3eb8cd43dddd54132238784f10d012c1e5bfa9d3a1bc6a5911339bf9e29e90d"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/ho40_v6/results/replay_windows/rp_hob_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/ho40_deep/deepwin_rp_hob_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_hob",
+       "name": "rp_hob_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "e65d84944b4d5245c86770b8b8ab6d1b3d13115d91bbed894e10ac8df00a72b0",
+      "deep_windows_sha256": "1f2a9b69910736798baf81984304a0cc037d05eaf2589a351e2e8b66861f237d"
+     },
+     "spec_sha256": "43d83d326df2d6241e8e73df0cf0b7ca6c11df764fe3c5549dc0204cdd7fb03f"
+    },
+    "rp_hoc": {
+     "seed": 71003,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_hoc_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/ho40_v6/results/replay_windows/rp_hoc_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/ho40_deep/deepwin_rp_hoc_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "ba094f1c8abc1bad1fcadcb05356610c889470e4b573ebbc55b38f0849445dc5",
+      "deep_windows_sha256": "a1b0c023424cd042fac27f4518d4be0ca0b02584890654f6562a762150a4c7cf"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/ho40_v6/results/replay_windows/rp_hoc_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/ho40_deep/deepwin_rp_hoc_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_hoc",
+       "name": "rp_hoc_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "96064812e2922b2a0e9df9ba085535b03ec73d9cd5d99aceeae7920dcd977280",
+      "deep_windows_sha256": "f67e5b284c8c5cad839c17535ecf92aec90c59abcb29770a4d6c418d08a6aab8"
+     },
+     "spec_sha256": "7fda58af7d8066898edacfa60a5f11f7ff1c0682fb2de273767f1a53dec9461d"
+    }
+   },
+   "deep_books": {
+    "ADI": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_ADI.npz",
+     "G1": {
+      "rows": 1928661,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1928661,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_ADI.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_ADI.parquet",
+      "split": null,
+      "rows": 1928661,
+      "rows_checked": 1928661,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "bce27a132d9364fa19422092cf646c30fea232262a5713d3a4abda7ff9cf40d0"
+    },
+    "AMAT": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_AMAT.npz",
+     "G1": {
+      "rows": 3993625,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 3993625,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_AMAT.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_AMAT.parquet",
+      "split": null,
+      "rows": 3993625,
+      "rows_checked": 3993625,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "8f09e79325fd44c2ff6a41ff39aa538ed3ac190d2753d9476c93ec84c544dc1f"
+    },
+    "APLD": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_APLD.npz",
+     "G1": {
+      "rows": 11836048,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 11836048,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_APLD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_APLD.parquet",
+      "split": null,
+      "rows": 11836048,
+      "rows_checked": 11836048,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "d678fb7bedc855d1c6372054755230409d89dcc6ab4485b0793415c3db51e3b2"
+    },
+    "APP": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_APP.npz",
+     "G1": {
+      "rows": 2121157,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2121157,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_APP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_APP.parquet",
+      "split": null,
+      "rows": 2121157,
+      "rows_checked": 2121157,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "27e52b46fc1112530066c45b2ddd6b37c316bb7c9188f98b5f50df6be0f61125"
+    },
+    "BKR": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_BKR.npz",
+     "G1": {
+      "rows": 4224011,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 4224011,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_BKR.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_BKR.parquet",
+      "split": null,
+      "rows": 4224011,
+      "rows_checked": 4224011,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "2aca0d8f5ce8646a7c5b83c4ee2c8ef762f8ddfae700cf8cb47016991f66b882"
+    },
+    "CIFR": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_CIFR.npz",
+     "G1": {
+      "rows": 9706892,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 9706892,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_CIFR.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_CIFR.parquet",
+      "split": null,
+      "rows": 9706892,
+      "rows_checked": 9706892,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "b23359e3607a3a4f27391efff747e9d2e8f5f624d078431cd6bd15099095853a"
+    },
+    "COIN": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_COIN.npz",
+     "G1": {
+      "rows": 4221537,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 4221537,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_COIN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_COIN.parquet",
+      "split": null,
+      "rows": 4221537,
+      "rows_checked": 4221537,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "7f614a94cc8f9c54f7fdf3f68d8fbdda776a3dc939fb551526a22b688a1ab215"
+    },
+    "CORZ": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_CORZ.npz",
+     "G1": {
+      "rows": 5542772,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 5542772,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_CORZ.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_CORZ.parquet",
+      "split": null,
+      "rows": 5542772,
+      "rows_checked": 5542772,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "649bc1a89401b04300e606ab1843405f31467889f5b70aa86dcf1de33c4e4b61"
+    },
+    "CRWV": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_CRWV.npz",
+     "G1": {
+      "rows": 12870576,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 12870576,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_CRWV.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_CRWV.parquet",
+      "split": null,
+      "rows": 12870576,
+      "rows_checked": 12870576,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "afc8d7425d1b99105ec736ef7439c0070b17d64866e99973b3384d4b2d659a4d"
+    },
+    "DKNG": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_DKNG.npz",
+     "G1": {
+      "rows": 2952729,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2952729,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_DKNG.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_DKNG.parquet",
+      "split": null,
+      "rows": 2952729,
+      "rows_checked": 2952729,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "08c9fe50f9da9edbb173c029ec1036fbb1cf770a7989d5ffbfce473fb30c88d0"
+    },
+    "DXCM": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_DXCM.npz",
+     "G1": {
+      "rows": 4510606,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 4510606,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_DXCM.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_DXCM.parquet",
+      "split": null,
+      "rows": 4510606,
+      "rows_checked": 4510606,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "9c2fbd02bf5e84a1241fc69eddfd7e65677db3b77c2c61c23727552a21eba8e9"
+    },
+    "FISV": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_FISV.npz",
+     "G1": {
+      "rows": 3844828,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 3844828,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_FISV.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_FISV.parquet",
+      "split": null,
+      "rows": 3844828,
+      "rows_checked": 3844828,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "f22bf4d7af7f7dee6f9688afcfbd2180e11508404ccbdbe0a083eab4b2d531f7"
+    },
+    "FTNT": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_FTNT.npz",
+     "G1": {
+      "rows": 7471674,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 7471674,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_FTNT.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_FTNT.parquet",
+      "split": null,
+      "rows": 7471674,
+      "rows_checked": 7471674,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "bc5ddf49538e741747aafa757c9bb39d9b95796b26c9b77cda1c6a1024dbeb04"
+    },
+    "GILD": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_GILD.npz",
+     "G1": {
+      "rows": 3694179,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 3694179,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_GILD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_GILD.parquet",
+      "split": null,
+      "rows": 3694179,
+      "rows_checked": 3694179,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "cbaa6c5f9eac064b3a4ef32dddeb1a38809e95b633e719d35088d7aadf707405"
+    },
+    "HOOD": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_HOOD.npz",
+     "G1": {
+      "rows": 14757095,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 14757095,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_HOOD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_HOOD.parquet",
+      "split": null,
+      "rows": 14757095,
+      "rows_checked": 14757095,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "fe8d3a79e7a082c7f4cb122a530c7cf9bc0b87cdcb6ba87dbbaa336572572053"
+    },
+    "LRCX": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_LRCX.npz",
+     "G1": {
+      "rows": 7151159,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 7151159,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_LRCX.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_LRCX.parquet",
+      "split": null,
+      "rows": 7151159,
+      "rows_checked": 7151159,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "b639cfee8c8de213f0220d7cac400350a6d3a0ab628edaa0e29bf9d142771f96"
+    },
+    "LULU": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_LULU.npz",
+     "G1": {
+      "rows": 2574881,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2574881,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_LULU.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_LULU.parquet",
+      "split": null,
+      "rows": 2574881,
+      "rows_checked": 2574881,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "310466c4db3ccddf94d667a8414ce4b1630da5c7a2e04a4848bcbace9f99d7f9"
+    },
+    "LYFT": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_LYFT.npz",
+     "G1": {
+      "rows": 2194798,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2194798,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_LYFT.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_LYFT.parquet",
+      "split": null,
+      "rows": 2194798,
+      "rows_checked": 2194798,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "8b14e7c5baa3de6243331b67a887d17d2967670eda1950006161739540c8dc77"
+    },
+    "MCHP": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_MCHP.npz",
+     "G1": {
+      "rows": 11162980,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 11162980,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_MCHP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_MCHP.parquet",
+      "split": null,
+      "rows": 11162980,
+      "rows_checked": 11162980,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6ec0a945f6cca39f2260f1dba846659f52da0c2cf2b81d8594646ae4434bcd8f"
+    },
+    "MRNA": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_MRNA.npz",
+     "G1": {
+      "rows": 3795064,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 3795064,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_MRNA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_MRNA.parquet",
+      "split": null,
+      "rows": 3795064,
+      "rows_checked": 3795064,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "48c1239f85d832a94f5cf88430832421aadb2e8c184d821edb0d26f037d10d4f"
+    },
+    "MRVL": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_MRVL.npz",
+     "G1": {
+      "rows": 12268687,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 12268687,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_MRVL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_MRVL.parquet",
+      "split": null,
+      "rows": 12268687,
+      "rows_checked": 12268687,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "d02a89c24a812eace853b1121d86d736434d86ad95e6788c1de842bb95ed1230"
+    },
+    "MSTR": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_MSTR.npz",
+     "G1": {
+      "rows": 12055564,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 12055564,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_MSTR.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_MSTR.parquet",
+      "split": null,
+      "rows": 12055564,
+      "rows_checked": 12055564,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ae6260e5df338a98b95ccc5cb3b601ab621bd2dcce55ea75107a2eab08649bee"
+    },
+    "NTNX": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_NTNX.npz",
+     "G1": {
+      "rows": 2278567,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2278567,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_NTNX.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_NTNX.parquet",
+      "split": null,
+      "rows": 2278567,
+      "rows_checked": 2278567,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "e5828d9e3cf22c5e7f312e901b3131a6ec0b0bbd9f45134c9385ed2b21860f4b"
+    },
+    "ON": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_ON.npz",
+     "G1": {
+      "rows": 8558846,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 8558846,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_ON.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_ON.parquet",
+      "split": null,
+      "rows": 8558846,
+      "rows_checked": 8558846,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6165e60de810f29f2c6b284976cbc0493533e1e46068a0abfb40f4efb7ad8f36"
+    },
+    "OPEN": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_OPEN.npz",
+     "G1": {
+      "rows": 1145199,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1145199,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_OPEN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_OPEN.parquet",
+      "split": null,
+      "rows": 1145199,
+      "rows_checked": 1145199,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "cf2e087cbc17d0f3e880406f43494cb11f5c66bbdd7ecb76ade062b67f3ec92d"
+    },
+    "ORLY": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_ORLY.npz",
+     "G1": {
+      "rows": 6973157,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 6973157,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_ORLY.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_ORLY.parquet",
+      "split": null,
+      "rows": 6973157,
+      "rows_checked": 6973157,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "5dee4a27436b725d2628b6d16eb82f72e0fa968f1f6668a5a3d8f190a1543293"
+    },
+    "PANW": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_PANW.npz",
+     "G1": {
+      "rows": 3577246,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 3577246,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_PANW.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_PANW.parquet",
+      "split": null,
+      "rows": 3577246,
+      "rows_checked": 3577246,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "f9f66b157b8ff0af32c2e1d596bb001068d6c8968f17804052d299b07a11f762"
+    },
+    "PLTR": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_PLTR.npz",
+     "G1": {
+      "rows": 33851943,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 33851943,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_PLTR.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_PLTR.parquet",
+      "split": null,
+      "rows": 33851943,
+      "rows_checked": 33851943,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "d756683f9e3f21b5f104fd063b0251b8f0e64dab46003cde7d712b5703a9429d"
+    },
+    "RIVN": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_RIVN.npz",
+     "G1": {
+      "rows": 4383471,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 4383471,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_RIVN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_RIVN.parquet",
+      "split": null,
+      "rows": 4383471,
+      "rows_checked": 4383471,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "37d36529a89bce90b9bfe50452526f13d302573a1bd74dc80625232ea7ec20f9"
+    },
+    "SHOP": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_SHOP.npz",
+     "G1": {
+      "rows": 4039608,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 4039608,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_SHOP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_SHOP.parquet",
+      "split": null,
+      "rows": 4039608,
+      "rows_checked": 4039608,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "07d384d9a172511cc4f62ecb80922b058986dcc82e247357fcf5a4bdd36503d4"
+    },
+    "SMCI": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_SMCI.npz",
+     "G1": {
+      "rows": 9998917,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 9998917,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_SMCI.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_SMCI.parquet",
+      "split": null,
+      "rows": 9998917,
+      "rows_checked": 9998917,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "941399943a3f7c41d129a0f6bc7cbba9e479595fd22e63058ff83eb59e5b47fc"
+    },
+    "SNDK": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_SNDK.npz",
+     "G1": {
+      "rows": 5276844,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 5276844,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_SNDK.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_SNDK.parquet",
+      "split": null,
+      "rows": 5276844,
+      "rows_checked": 5276844,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ede6755775acdd168b62c6b0e81014108277830c4a9dcd1530973d5c3394070d"
+    },
+    "SOFI": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_SOFI.npz",
+     "G1": {
+      "rows": 6088209,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 6088209,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_SOFI.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_SOFI.parquet",
+      "split": null,
+      "rows": 6088209,
+      "rows_checked": 6088209,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "440dced2cb5bbe8928615886b5c923baf19e6d41e30668684294ba309d39eb97"
+    },
+    "STNE": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_STNE.npz",
+     "G1": {
+      "rows": 1217699,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1217699,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_STNE.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_STNE.parquet",
+      "split": null,
+      "rows": 1217699,
+      "rows_checked": 1217699,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "96c01218934a1ca59d7c39dacb0bcb1e7787280fab24cca8281bf55b760ba35b"
+    },
+    "TMC": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_TMC.npz",
+     "G1": {
+      "rows": 661875,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 661875,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_TMC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_TMC.parquet",
+      "split": null,
+      "rows": 661875,
+      "rows_checked": 661875,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "2359b74756e621e17fb44170c7a20a7f147d922119743255422d9c2e2a6788ad"
+    },
+    "TXN": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_TXN.npz",
+     "G1": {
+      "rows": 3942621,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 3942621,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_TXN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_TXN.parquet",
+      "split": null,
+      "rows": 3942621,
+      "rows_checked": 3942621,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "a4981237aab088abb5451148daa9db41e106744695bca149c409c6459f7b8d1f"
+    },
+    "UPST": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_UPST.npz",
+     "G1": {
+      "rows": 2462987,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2462987,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_UPST.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_UPST.parquet",
+      "split": null,
+      "rows": 2462987,
+      "rows_checked": 2462987,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "c6f43dab452e544abb1e562e48803594dcc706b3ddfee7afa2494b3eeefea6ca"
+    },
+    "WBD": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_WBD.npz",
+     "G1": {
+      "rows": 2194046,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2194046,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_WBD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_WBD.parquet",
+      "split": null,
+      "rows": 2194046,
+      "rows_checked": 2194046,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "4355c01768a590b0060d92090e44ded1c88fb457ad6fa0028d601991d5f58b50"
+    },
+    "WDC": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_WDC.npz",
+     "G1": {
+      "rows": 3385385,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 3385385,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_WDC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_WDC.parquet",
+      "split": null,
+      "rows": 3385385,
+      "rows_checked": 3385385,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ba375127b8787c720d5ca72945b501b55588a63d883c6c55af951168edfe0af8"
+    },
+    "ZS": {
+     "file": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_ZS.npz",
+     "G1": {
+      "rows": 1380051,
+      "days": 8,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1380051,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/ho40_deep/deep_ZS.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/ho40_v6/markets/ho40v6/data/processed/events_ZS.parquet",
+      "split": null,
+      "rows": 1380051,
+      "rows_checked": 1380051,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "fd4670bf352efa4fe2c9f716828658d22348cf17cb9d0f44e3696370b37f6b6f"
+    }
+   }
+  },
+  "BX": {
+   "venue": "Nasdaq BX",
+   "assets": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CMCSA",
+    "CSCO",
+    "GOOG",
+    "INTC",
+    "FB",
+    "MSFT",
+    "NFLX",
+    "NVDA",
+    "PEP",
+    "PYPL",
+    "QCOM",
+    "TSLA"
+   ],
+   "n_days": 9,
+   "days": [
+    "2018-12-28",
+    "2019-01-30",
+    "2019-03-27",
+    "2019-05-30",
+    "2019-07-30",
+    "2019-08-30",
+    "2019-10-30",
+    "2019-12-30",
+    "2020-01-30"
+   ],
+   "overlap": "same dates as main-study Nasdaq training days",
+   "draws": {
+    "rp_bx": {
+     "seed": 72001,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_bx_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/bx_v6/results/replay_windows/rp_bx_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/bx_deep/deepwin_rp_bx_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "ab2f4cbb1ccdd4a702ddb1921e55848738e8f2a0cf47480b7ccef003150b7a8d",
+      "deep_windows_sha256": "cea3b622815e89dd0dca2a032413d15b4294f6977bdf8ba4c2704a62d3e6c6c1"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/bx_v6/results/replay_windows/rp_bx_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/bx_deep/deepwin_rp_bx_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_bx",
+       "name": "rp_bx_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "d5fbf77440fda38605ae6e34dd92bfd271a9fcfab914480dd8f8f40876c24282",
+      "deep_windows_sha256": "3eee3b8f20ce2cbf94d08de353ba479a22afb3f0e0ca6793fee2f8ee1f9196a1"
+     },
+     "spec_sha256": "3fd54ff63d4645fac0989e01e56b054f3a3f91d4ff0b5cb51b7844fbc2e70289"
+    },
+    "rp_bxb": {
+     "seed": 72002,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_bxb_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/bx_v6/results/replay_windows/rp_bxb_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/bx_deep/deepwin_rp_bxb_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "44bc8e9549056cab1f2c0132599badee1aa260f146094423e2180a549c3e7528",
+      "deep_windows_sha256": "e063ade8ef4e694422ce18d64dfb89de7f041af05f05648172822b4198f382c6"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/bx_v6/results/replay_windows/rp_bxb_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/bx_deep/deepwin_rp_bxb_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_bxb",
+       "name": "rp_bxb_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "513f9880fcf510390a835c9e96d5bd161129a52d4744a6eef91454429301acfd",
+      "deep_windows_sha256": "c109b9ead972d9a0ff023c37ea42e0a34832dc50cd3d57ba88f5a9522a5afadf"
+     },
+     "spec_sha256": "79205ef18f9b65e3864607cb0531d17be4e73573fd4811e2efa298cd8a5f0ae3"
+    },
+    "rp_bxc": {
+     "seed": 72003,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_bxc_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/bx_v6/results/replay_windows/rp_bxc_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/bx_deep/deepwin_rp_bxc_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "41dbc932582098c576db5e0f78be346a5530a6f1eae4fab1e5107a94079abb69",
+      "deep_windows_sha256": "b2d2549484e133d628cc2d2eaf2bac95eada19d34b44eb7cc7acfb31c14c07e2"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/bx_v6/results/replay_windows/rp_bxc_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/bx_deep/deepwin_rp_bxc_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_bxc",
+       "name": "rp_bxc_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "c184472d1fcafb567e75aa4612d25f05ace2c6404c803d1fba5079026184d9d5",
+      "deep_windows_sha256": "6b4ac0df4f340ca74e44efccb709dbb1425702c99c65f5638e888b3346155e35"
+     },
+     "spec_sha256": "39d33917c290f8cdd82e5091dfdebcb9634c07958a564ce2b407d05bd205d1e1"
+    }
+   },
+   "deep_books": {
+    "AAPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_AAPL.npz",
+     "G1": {
+      "rows": 972141,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 972141,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_AAPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_AAPL.parquet",
+      "split": null,
+      "rows": 972141,
+      "rows_checked": 972141,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "d7d95a8a0212150ad3840e8df55eefc7db17effe5f260724c04452e30c6a4b63"
+    },
+    "AMD": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_AMD.npz",
+     "G1": {
+      "rows": 974900,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 974900,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_AMD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_AMD.parquet",
+      "split": null,
+      "rows": 974900,
+      "rows_checked": 974900,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "95ce3f0a5e06d3a6eff1621149de0cae858b045d90311ed8c3bc350861816b0a"
+    },
+    "AMZN": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_AMZN.npz",
+     "G1": {
+      "rows": 176058,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 176058,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_AMZN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_AMZN.parquet",
+      "split": null,
+      "rows": 176058,
+      "rows_checked": 176058,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "f1b8b213a2926892f1e09a8827d4ce2863d9bea07bea3f3dd725020e7de39daa"
+    },
+    "AVGO": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_AVGO.npz",
+     "G1": {
+      "rows": 48170,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 48170,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_AVGO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_AVGO.parquet",
+      "split": null,
+      "rows": 48170,
+      "rows_checked": 48170,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "14c01196448e2cd7e389db6bf793170d555058dbc4f67faa586597160ec0e179"
+    },
+    "CMCSA": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_CMCSA.npz",
+     "G1": {
+      "rows": 589689,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 589689,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_CMCSA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_CMCSA.parquet",
+      "split": null,
+      "rows": 589689,
+      "rows_checked": 589689,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "75797da1bd1b61b61f382b21edd7d348dcef787ea7cbcfb181bbabee8a7ee4d5"
+    },
+    "CSCO": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_CSCO.npz",
+     "G1": {
+      "rows": 899360,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 899360,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_CSCO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_CSCO.parquet",
+      "split": null,
+      "rows": 899360,
+      "rows_checked": 899360,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "a5311f73aad6932e73a93f637aec88354b1c1935b2560883504f906243edfa89"
+    },
+    "GOOG": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_GOOG.npz",
+     "G1": {
+      "rows": 36673,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 36673,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_GOOG.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_GOOG.parquet",
+      "split": null,
+      "rows": 36673,
+      "rows_checked": 36673,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "e71d3803f300e9a954949a458f83eefb0031306db0dd29416f1f214324c2f4b0"
+    },
+    "INTC": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_INTC.npz",
+     "G1": {
+      "rows": 988891,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 988891,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_INTC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_INTC.parquet",
+      "split": null,
+      "rows": 988891,
+      "rows_checked": 988891,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "7fe032d8b78b2b62f8fa97723af36d4ceadd1fd58a78aa800338da2d43587f79"
+    },
+    "FB": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_FB.npz",
+     "G1": {
+      "rows": 891114,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 891114,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_FB.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_FB.parquet",
+      "split": null,
+      "rows": 891114,
+      "rows_checked": 891114,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "05c206b3d0a2c3f7dee67730b40e62209b7154bcd70c4afe7dc66b74a560d7bc"
+    },
+    "MSFT": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_MSFT.npz",
+     "G1": {
+      "rows": 1203655,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1203655,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_MSFT.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_MSFT.parquet",
+      "split": null,
+      "rows": 1203655,
+      "rows_checked": 1203655,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "389578de4e1e8938f219f2d960d25c9b3cc68df7e47d2b7426386ce5e28d8c7e"
+    },
+    "NFLX": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_NFLX.npz",
+     "G1": {
+      "rows": 189220,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 189220,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_NFLX.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_NFLX.parquet",
+      "split": null,
+      "rows": 189220,
+      "rows_checked": 189220,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "68949c80b76002ec9849b3855955df5e3dbdfea5be99dba14b2cac2c481ed4e3"
+    },
+    "NVDA": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_NVDA.npz",
+     "G1": {
+      "rows": 331841,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 331841,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_NVDA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_NVDA.parquet",
+      "split": null,
+      "rows": 331841,
+      "rows_checked": 331841,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "3861e057b4f43cd3dce36decc578485f3980a9cb3e1c589ce16ccabff5f93098"
+    },
+    "PEP": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_PEP.npz",
+     "G1": {
+      "rows": 184037,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 184037,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_PEP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_PEP.parquet",
+      "split": null,
+      "rows": 184037,
+      "rows_checked": 184037,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "8955661ad1a59122fc4a9bfe986446d39892b45d542edaaf7a7c1d10221bba67"
+    },
+    "PYPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_PYPL.npz",
+     "G1": {
+      "rows": 286420,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 286420,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_PYPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_PYPL.parquet",
+      "split": null,
+      "rows": 286420,
+      "rows_checked": 286420,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "7f721fd60f2e055ca1eb85fb3f458a0aca82c36d64304acbb3f22bea0d9c22aa"
+    },
+    "QCOM": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_QCOM.npz",
+     "G1": {
+      "rows": 508269,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 508269,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_QCOM.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_QCOM.parquet",
+      "split": null,
+      "rows": 508269,
+      "rows_checked": 508269,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6755c9d87e4ff3bb2c8806ce0f97b456b2e8a2722049511706c848131a1030a7"
+    },
+    "TSLA": {
+     "file": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_TSLA.npz",
+     "G1": {
+      "rows": 79312,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 79312,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/bx_deep/deep_TSLA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/bx_v6/markets/bxv6/data/processed/events_TSLA.parquet",
+      "split": null,
+      "rows": 79312,
+      "rows_checked": 79312,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "f3b95c98d51507e6682e03d8f01e04a9fdab9b9ece20267a3f4c2d1e0abc2005"
+    }
+   }
+  },
+  "PSX": {
+   "venue": "Nasdaq PSX",
+   "assets": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "AVGO",
+    "CMCSA",
+    "CSCO",
+    "GOOG",
+    "INTC",
+    "FB",
+    "MSFT",
+    "NFLX",
+    "NVDA",
+    "PEP",
+    "PYPL",
+    "QCOM",
+    "TSLA"
+   ],
+   "n_days": 9,
+   "days": [
+    "2018-12-28",
+    "2019-01-30",
+    "2019-03-27",
+    "2019-05-30",
+    "2019-07-30",
+    "2019-08-30",
+    "2019-10-30",
+    "2019-12-30",
+    "2020-01-30"
+   ],
+   "overlap": "same dates as main-study Nasdaq training days",
+   "draws": {
+    "rp_psx": {
+     "seed": 73001,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_psx_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/psx_v6/results/replay_windows/rp_psx_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/psx_deep/deepwin_rp_psx_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "65ec4df24ccfb23232cb00002880ec4bf8f8ca03b4542f8076050b4db2b62f9f",
+      "deep_windows_sha256": "52cac293b68cfce4f11d1cfb3f68a156588aa79e826297aa973b4adb7fcf1d91"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/psx_v6/results/replay_windows/rp_psx_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/psx_deep/deepwin_rp_psx_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_psx",
+       "name": "rp_psx_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "9404da773c53d079ae7a3abd72300664f40caa3933fe651e979e4e9f68e623ef",
+      "deep_windows_sha256": "3fa4da2cdedef46f651964f4fc18c85d5c890aeb5ddefc385a2777fdace703d4"
+     },
+     "spec_sha256": "e8440319f5590a9e5de031358d926b6d9a06fded3a95b8912fad03eb528d0e7c"
+    },
+    "rp_psxb": {
+     "seed": 73002,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_psxb_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/psx_v6/results/replay_windows/rp_psxb_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/psx_deep/deepwin_rp_psxb_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "8b0e56faf24927df8dc642daa74a22bd6e95e3e80e428ccccbded6b53760aa8e",
+      "deep_windows_sha256": "1a6157e9043ae7bfc0031550ecdf1e32a818447fa782f63fc69329d843766dbe"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/psx_v6/results/replay_windows/rp_psxb_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/psx_deep/deepwin_rp_psxb_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_psxb",
+       "name": "rp_psxb_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "e9777b3064cbb3e87f467303a7469d138c21ddef574de1569621eb38aed40609",
+      "deep_windows_sha256": "9fd336d67efd6529303d7c3e41bdce81789f37d2c6a0f5a008dc30f45dd534bf"
+     },
+     "spec_sha256": "ab93ceaae1c1b99692538ec745ebfa63cdcd96106db100ec0601c4f4290deca5"
+    },
+    "rp_psxc": {
+     "seed": 73003,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_psxc_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/psx_v6/results/replay_windows/rp_psxc_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/psx_deep/deepwin_rp_psxc_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "ac1f9f18c2e2ec3ba444b03d4120c8ed61d5d323145bc639fac02c152deda634",
+      "deep_windows_sha256": "968294b98f49cbc80254985e800629204ac7309d3e717ab9b93e73541435f696"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/psx_v6/results/replay_windows/rp_psxc_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/psx_deep/deepwin_rp_psxc_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_psxc",
+       "name": "rp_psxc_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "dcbeaa615f03e707d5d9865f1ba74f949fc38488225914ee2754df102da3745d",
+      "deep_windows_sha256": "b105b205077c0e64a73381e29e26f716ff3ba1464582851bf1a372718f94fd7a"
+     },
+     "spec_sha256": "511174e908ae49a6ec0641f369dbd2516aa2a060d371a81031d314e033f74918"
+    }
+   },
+   "deep_books": {
+    "AAPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_AAPL.npz",
+     "G1": {
+      "rows": 2062472,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2062472,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_AAPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_AAPL.parquet",
+      "split": null,
+      "rows": 2062472,
+      "rows_checked": 2062472,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "523a8b294a725de880d1161ed35ad0334d76e1815486996701ef2043c4725b3e"
+    },
+    "AMD": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_AMD.npz",
+     "G1": {
+      "rows": 1884346,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1884346,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_AMD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_AMD.parquet",
+      "split": null,
+      "rows": 1884346,
+      "rows_checked": 1884346,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "c9ed9ada2d22544c88196b65a60a6f3fb018024b63f214e48300ad07b8d30976"
+    },
+    "AMZN": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_AMZN.npz",
+     "G1": {
+      "rows": 534347,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 534347,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_AMZN.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_AMZN.parquet",
+      "split": null,
+      "rows": 534347,
+      "rows_checked": 534347,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6b146412ff8ad3bb8afc8a1d208157a716a54954b5da39c2fb7c03ad9f87365d"
+    },
+    "AVGO": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_AVGO.npz",
+     "G1": {
+      "rows": 111327,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 111327,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_AVGO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_AVGO.parquet",
+      "split": null,
+      "rows": 111327,
+      "rows_checked": 111327,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "7232ef9b937e56e9d7048a2b2c662af9825bc844044c34053dc0f5c6a7f66d36"
+    },
+    "CMCSA": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_CMCSA.npz",
+     "G1": {
+      "rows": 741242,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 741242,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_CMCSA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_CMCSA.parquet",
+      "split": null,
+      "rows": 741242,
+      "rows_checked": 741242,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "f81b754b1b260bcfb2a3af4d8576fcb39c5a818ba134684094f863a902530ce8"
+    },
+    "CSCO": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_CSCO.npz",
+     "G1": {
+      "rows": 1232003,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1232003,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_CSCO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_CSCO.parquet",
+      "split": null,
+      "rows": 1232003,
+      "rows_checked": 1232003,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "b30ba263c8c64538d4c5259b604f3a106ef80cb10c3eab5758bf8eab98658753"
+    },
+    "GOOG": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_GOOG.npz",
+     "G1": {
+      "rows": 140292,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 140292,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_GOOG.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_GOOG.parquet",
+      "split": null,
+      "rows": 140292,
+      "rows_checked": 140292,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "5673801435534d47b544845540898080c6dbed9b3e1698aed757acd051d5c761"
+    },
+    "INTC": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_INTC.npz",
+     "G1": {
+      "rows": 1596260,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1596260,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_INTC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_INTC.parquet",
+      "split": null,
+      "rows": 1596260,
+      "rows_checked": 1596260,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "0706c7d8afc7e30d36a2b13a38fb00a59df53e3142d9148272c6ad1677360b2d"
+    },
+    "FB": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_FB.npz",
+     "G1": {
+      "rows": 1309019,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 1309019,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_FB.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_FB.parquet",
+      "split": null,
+      "rows": 1309019,
+      "rows_checked": 1309019,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "2ac3ff64780704c9b4d91030c2d17d0ccd40f814f8dd0442f195cdc965827958"
+    },
+    "MSFT": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_MSFT.npz",
+     "G1": {
+      "rows": 2321943,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 2321943,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_MSFT.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_MSFT.parquet",
+      "split": null,
+      "rows": 2321943,
+      "rows_checked": 2321943,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true,
+      "note": "rebuilt under PLAN_V6 amendment 4 (built in roots/psx_deep_rb, moved into place)"
+     },
+     "sha256": "1d2b3059ed27bf1a0628c267891fa7c70d789d8cadd611eea46d0faf62a5e49a"
+    },
+    "NFLX": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_NFLX.npz",
+     "G1": {
+      "rows": 384115,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 384115,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_NFLX.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_NFLX.parquet",
+      "split": null,
+      "rows": 384115,
+      "rows_checked": 384115,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6dc3d42086af286227a7408a82e24e5fccebd723f6b1b5334f6f27f711896250"
+    },
+    "NVDA": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_NVDA.npz",
+     "G1": {
+      "rows": 610121,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 610121,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_NVDA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_NVDA.parquet",
+      "split": null,
+      "rows": 610121,
+      "rows_checked": 610121,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "4d773c7cc7cc6a3d8eb3cc8175679ba6b67eacecbf9b1a8a1d80814b5c359cd1"
+    },
+    "PEP": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_PEP.npz",
+     "G1": {
+      "rows": 128673,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 128673,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_PEP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_PEP.parquet",
+      "split": null,
+      "rows": 128673,
+      "rows_checked": 128673,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "179cbe50fe261420a1410963e8681db051c9305a4c85deb3f267cd07bfd9e219"
+    },
+    "PYPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_PYPL.npz",
+     "G1": {
+      "rows": 226061,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 226061,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_PYPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_PYPL.parquet",
+      "split": null,
+      "rows": 226061,
+      "rows_checked": 226061,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "af55cc63d13dcae00eb01a4d25c4674e569766710ec059fb2dd138c48f281de9"
+    },
+    "QCOM": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_QCOM.npz",
+     "G1": {
+      "rows": 431805,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 431805,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_QCOM.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_QCOM.parquet",
+      "split": null,
+      "rows": 431805,
+      "rows_checked": 431805,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "5db1281c6aac9137130093c03102466212fd18b96a02db4ca17d0c96d3f89778"
+    },
+    "TSLA": {
+     "file": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_TSLA.npz",
+     "G1": {
+      "rows": 346962,
+      "days": 9,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 2.9103830456733704e-11,
+      "builder": "lowmem",
+      "rows_done": 346962,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/psx_deep/deep_TSLA.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/psx_v6/markets/psxv6/data/processed/events_TSLA.parquet",
+      "split": null,
+      "rows": 346962,
+      "rows_checked": 346962,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "0faafe70ef1affd344e45efacba52b96c81fc47ee51ce4d1c3dd8ce8bf8c559e"
+    }
+   }
+  },
+  "CHIX": {
+   "venue": "CHI-X Canada",
+   "assets": [
+    "ABX",
+    "BAM-A",
+    "BCE",
+    "BMO",
+    "BNS",
+    "CM",
+    "CNQ",
+    "CNR",
+    "CP",
+    "ENB",
+    "FTS",
+    "MFC",
+    "PPL",
+    "RY",
+    "SHOP",
+    "SLF",
+    "SU",
+    "T",
+    "TD",
+    "TRP",
+    "XIU"
+   ],
+   "n_days": 22,
+   "days": [
+    "2020-08-31",
+    "2020-09-01",
+    "2020-09-02",
+    "2020-09-03",
+    "2020-09-04",
+    "2020-09-08",
+    "2020-09-09",
+    "2020-09-10",
+    "2020-09-11",
+    "2020-09-14",
+    "2020-09-15",
+    "2020-09-16",
+    "2020-09-17",
+    "2020-09-18",
+    "2020-09-21",
+    "2020-09-22",
+    "2020-09-23",
+    "2020-09-24",
+    "2020-09-25",
+    "2020-09-28",
+    "2020-09-29",
+    "2020-09-30"
+   ],
+   "overlap": null,
+   "draws": {
+    "rp_cx": {
+     "seed": 74001,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_cx_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/chix_v6/results/replay_windows/rp_cx_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/chix_deep/deepwin_rp_cx_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "7f67a4d27562b7095eebd6c5cf1614f48e1deaf84217a814e3130f58179dc798",
+      "deep_windows_sha256": "ae0d3324b7f578586da7065e9873e60a1034b1b1bc65b8b33b7ce05fe95371af"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/chix_v6/results/replay_windows/rp_cx_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/chix_deep/deepwin_rp_cx_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_cx",
+       "name": "rp_cx_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "2a040a774cfc5fd9d0bc9e122fb6bc808a8176992ebc40e04f7e42518c4ad503",
+      "deep_windows_sha256": "79c1072ae54173b9a495a11c0aba4590b68c4ddc2f3e994be51568a67c8f10f3"
+     },
+     "spec_sha256": "4f59b4dc8c239e6bb59e4ce18dd75c715f69751628daf06fde6a330915e0f7b3"
+    },
+    "rp_cxb": {
+     "seed": 74002,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_cxb_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/chix_v6/results/replay_windows/rp_cxb_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/chix_deep/deepwin_rp_cxb_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "3a8028f83e093ea8e4330d0376424f16280f67ee5a5e542aac0c79ae3a4939ac",
+      "deep_windows_sha256": "198720b2b0450404ca68846762bc0ada2e9f1a565ae44ce2a73821d4aa273c30"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/chix_v6/results/replay_windows/rp_cxb_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/chix_deep/deepwin_rp_cxb_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_cxb",
+       "name": "rp_cxb_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "5862e211b8e3f9452973e806b0d4e2332dd8ed7eae35c53981fd207df4555204",
+      "deep_windows_sha256": "a7f9e5186e9000edced110c7e5b276939af03b137907be34eb7233e34771811b"
+     },
+     "spec_sha256": "404d4d31a86077194f0ae745098d32a12255a042362ce27f32ba31f4e4160ab3"
+    },
+    "rp_cxc": {
+     "seed": 74003,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_cxc_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/chix_v6/results/replay_windows/rp_cxc_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/chix_deep/deepwin_rp_cxc_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "d375446a4cf9ab75771ab89e7021f43d6001107e60bf26de65b74a9162ef57f3",
+      "deep_windows_sha256": "caaa6aeeea024b4557778f8de251bee3903a5bca9b83503e8e11b37efb7d94e2"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/chix_v6/results/replay_windows/rp_cxc_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/chix_deep/deepwin_rp_cxc_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_cxc",
+       "name": "rp_cxc_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "e5d5db2ffa62a25ae0534cd6d1a1a7c314f40287f1186ecac1820436075de764",
+      "deep_windows_sha256": "6a9b98d96ac90903887e248a59ead79d08c21e87d58d2e32b79388a2e5cc68fd"
+     },
+     "spec_sha256": "093980b7045aa59a5e61509c85ca0806eb50668bf215e76be3d72550066eadd5"
+    }
+   },
+   "deep_books": {
+    "ABX": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_ABX.npz",
+     "G1": {
+      "rows": 23456617,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 23456617,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_ABX.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_ABX.parquet",
+      "split": null,
+      "rows": 23456617,
+      "rows_checked": 23456617,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "de68cd36ab736ab44b4533c3b41bc28f9c8fc3f84392c7745d1d52aec1644fb2"
+    },
+    "BAM-A": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_BAM-A.npz",
+     "G1": {
+      "rows": 7482381,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 7482381,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_BAM-A.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_BAM-A.parquet",
+      "split": null,
+      "rows": 7482381,
+      "rows_checked": 7482381,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "259ff1594db77e85436ee4e3bf47c82bfc644d8fc12a742be7c173c3ca09f95f"
+    },
+    "BCE": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_BCE.npz",
+     "G1": {
+      "rows": 6445963,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 6445963,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_BCE.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_BCE.parquet",
+      "split": null,
+      "rows": 6445963,
+      "rows_checked": 6445963,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "75faee1d37b5c765da86163e322ee817a94a74e9045f621525fd58339b0d792d"
+    },
+    "BMO": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_BMO.npz",
+     "G1": {
+      "rows": 7248599,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 7248599,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_BMO.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_BMO.parquet",
+      "split": null,
+      "rows": 7248599,
+      "rows_checked": 7248599,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "c8086b2547541394db3579381a77d7560ba13093894428665e6b2a702f289028"
+    },
+    "BNS": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_BNS.npz",
+     "G1": {
+      "rows": 7787056,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 7787056,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_BNS.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_BNS.parquet",
+      "split": null,
+      "rows": 7787056,
+      "rows_checked": 7787056,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "9b35319548b9edcbc1612f3d52f13c75f947e291c8d061561479cd2a78e5ffd6"
+    },
+    "CM": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_CM.npz",
+     "G1": {
+      "rows": 3081713,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 3081713,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_CM.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_CM.parquet",
+      "split": null,
+      "rows": 3081713,
+      "rows_checked": 3081713,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "97a26d46b0e77ed7755c4723af5de826137ee65f90c356246f80c4bba8b8641e"
+    },
+    "CNQ": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_CNQ.npz",
+     "G1": {
+      "rows": 9657251,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 9657251,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_CNQ.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_CNQ.parquet",
+      "split": null,
+      "rows": 9657251,
+      "rows_checked": 9657251,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "6ceaae846b230ee4d9a596700226d656f732378c35905bd0a8a857c0e5c43aa5"
+    },
+    "CNR": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_CNR.npz",
+     "G1": {
+      "rows": 5228259,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 5228259,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_CNR.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_CNR.parquet",
+      "split": null,
+      "rows": 5228259,
+      "rows_checked": 5228259,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "5315433be2fd8067c85cca418e4363db717c93f69eaf4969e43acdff60cc5375"
+    },
+    "CP": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_CP.npz",
+     "G1": {
+      "rows": 3267166,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 3267166,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_CP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_CP.parquet",
+      "split": null,
+      "rows": 3267166,
+      "rows_checked": 3267166,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "4b31df66c5a9058d897586928a4e81cf6e6235dab7ba8afd01f8de4df660fefc"
+    },
+    "ENB": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_ENB.npz",
+     "G1": {
+      "rows": 11366880,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 11366880,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_ENB.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_ENB.parquet",
+      "split": null,
+      "rows": 11366880,
+      "rows_checked": 11366880,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "7210bfa9da115ee77efe30946847b7371397c2dbac65226bdb3985b480337039"
+    },
+    "FTS": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_FTS.npz",
+     "G1": {
+      "rows": 5082611,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 5082611,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_FTS.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_FTS.parquet",
+      "split": null,
+      "rows": 5082611,
+      "rows_checked": 5082611,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ed7a4615f9509afe29f312500a42ceb96f0143e4ab44b4231ae5f6c955ef22bd"
+    },
+    "MFC": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_MFC.npz",
+     "G1": {
+      "rows": 6757157,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 6757157,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_MFC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_MFC.parquet",
+      "split": null,
+      "rows": 6757157,
+      "rows_checked": 6757157,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "55f356d77810d09ae10586cd1444dc6b5c853b78e7c5887f42f412411ae652ec"
+    },
+    "PPL": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_PPL.npz",
+     "G1": {
+      "rows": 6537339,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 6537339,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_PPL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_PPL.parquet",
+      "split": null,
+      "rows": 6537339,
+      "rows_checked": 6537339,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "266b506643227ddb56b4e1033385cb95908a64a0fda80c09502ceb7ee2419a7d"
+    },
+    "RY": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_RY.npz",
+     "G1": {
+      "rows": 8109430,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 8109430,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_RY.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_RY.parquet",
+      "split": null,
+      "rows": 8109430,
+      "rows_checked": 8109430,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "3ba14c318adaa9a478b4c7c1e58a4b96923829507769fc52c148020e43e09b92"
+    },
+    "SHOP": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_SHOP.npz",
+     "G1": {
+      "rows": 5457684,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 5457684,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_SHOP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_SHOP.parquet",
+      "split": null,
+      "rows": 5457684,
+      "rows_checked": 5457684,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "ec2efd878605a29d68bc2777c590420dc4ef24c14673c56a873b61bc2ff52ee9"
+    },
+    "SLF": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_SLF.npz",
+     "G1": {
+      "rows": 6498077,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 6498077,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_SLF.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_SLF.parquet",
+      "split": null,
+      "rows": 6498077,
+      "rows_checked": 6498077,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "dac82d9bc4770df833a2899eeafeb3679e5b0c6ee0ba7193c5d09bb52e54acdc"
+    },
+    "SU": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_SU.npz",
+     "G1": {
+      "rows": 9687625,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 9687625,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_SU.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_SU.parquet",
+      "split": null,
+      "rows": 9687625,
+      "rows_checked": 9687625,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "efcf030c4d7406e105011aa2fe2c72caf7d0aee668473cc6b4ca5a63949b626d"
+    },
+    "T": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_T.npz",
+     "G1": {
+      "rows": 4539397,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 4539397,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_T.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_T.parquet",
+      "split": null,
+      "rows": 4539397,
+      "rows_checked": 4539397,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "3e2d207218ae4e838a0be57be24d6b9ae6c713d7d2da156c22653d7218527541"
+    },
+    "TD": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_TD.npz",
+     "G1": {
+      "rows": 9827941,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 9827941,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_TD.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_TD.parquet",
+      "split": null,
+      "rows": 9827941,
+      "rows_checked": 9827941,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "0217da8647b634e945dcd047da8e3547db06218dabaeebc9d7c13e7a0ea3e94a"
+    },
+    "TRP": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_TRP.npz",
+     "G1": {
+      "rows": 5852053,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 5852053,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_TRP.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_TRP.parquet",
+      "split": null,
+      "rows": 5852053,
+      "rows_checked": 5852053,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "3f533ee81cbd8c10af7dc62619778ba1defefcbe5e8de2f903b2002e478b3221"
+    },
+    "XIU": {
+     "file": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_XIU.npz",
+     "G1": {
+      "rows": 8439692,
+      "days": 22,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 5.820766091346741e-11,
+      "builder": "lowmem",
+      "rows_done": 8439692,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/chix_deep/deep_XIU.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/chix_v6/markets/chixv6/data/processed/events_XIU.parquet",
+      "split": null,
+      "rows": 8439692,
+      "rows_checked": 8439692,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "fdd7c3818c846532ade4854f6ca9d8f9f393169d445b31ab6fe06244be0e9273"
+    }
+   }
+  },
+  "CRYPTO": {
+   "venue": "crypto (Binance spot, Binance futures, Deribit)",
+   "assets": [
+    "BF-BTC",
+    "BF-ETH",
+    "BF-SOL",
+    "BN-BTC",
+    "BN-ETH",
+    "BN-SOL",
+    "DB-BTC",
+    "DB-ETH"
+   ],
+   "n_days": 6,
+   "days": [
+    "2026-06-01",
+    "2026-07-01",
+    "2026-08-01",
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
+   ],
+   "overlap": null,
+   "draws": {
+    "rp_cr": {
+     "seed": 75001,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_cr_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/crypto_v6/results/replay_windows/rp_cr_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/crypto_deep/deepwin_rp_cr_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "d1a205be3d29febe4008f613627f33a9839a4f0844c6653913089d326d2fced3",
+      "deep_windows_sha256": "ad4e95b90e38deb7e150c475cae6d60a53cd3ab08c825929f6ee02f6a69ddd87"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/crypto_v6/results/replay_windows/rp_cr_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/crypto_deep/deepwin_rp_cr_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_cr",
+       "name": "rp_cr_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0001220703125,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0001220703125,
+       "sell_levels123_max_rel_diff": 1.1920916165322603e-07,
+       "buy_levels123_max_rel_diff": 1.1920916165322603e-07,
+       "pass": true
+      },
+      "windows_sha256": "3507c804778616c83643a2d2dc76e98dceb4f219579b8958e6378e4f0b201bbb",
+      "deep_windows_sha256": "2c07b81436c077fd012cf3e8b18aa76f41bb6de80262add5ea2f4ca8f44bfddb"
+     },
+     "spec_sha256": "e10dc5eb74c163bcb3bd36831bf061d801240d89bf363eb1a6cbf848090a585e"
+    },
+    "rp_crb": {
+     "seed": 75002,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_crb_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/crypto_v6/results/replay_windows/rp_crb_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/crypto_deep/deepwin_rp_crb_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "1e6ba446268a9d71c555a1a08433a19131aa61bf493a8f704ce03feca7f5a261",
+      "deep_windows_sha256": "3dd9d59c8321e395bb901f820002d9d39f1913307870fd0b56501b380fce86ec"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/crypto_v6/results/replay_windows/rp_crb_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/crypto_deep/deepwin_rp_crb_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_crb",
+       "name": "rp_crb_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 0.0001220703125,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 0.0001220703125,
+       "sell_levels123_max_rel_diff": 1.1920928955078125e-07,
+       "buy_levels123_max_rel_diff": 1.1920928955078125e-07,
+       "pass": true
+      },
+      "windows_sha256": "4769cfc6a312585fe75cc017f8a72d60e2798478ad93f5a40cf41e903546ef49",
+      "deep_windows_sha256": "0a79ae1ad706aec1033e3b2718d76fca7252290751990a55d1137afbeffc6f10"
+     },
+     "spec_sha256": "a7f609840b3d14f88bd1ba304eba617d23ba0357e39056f7b33b2eb3e437001a"
+    },
+    "rp_crc": {
+     "seed": 75003,
+     "spec": "/wd/users/s24124/brace_v3/tasks/v6_rp_crc_spec.json",
+     "sell": {
+      "windows": "/wd/users/s24124/brace_v3/roots/crypto_v6/results/replay_windows/rp_crc_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/crypto_deep/deepwin_rp_crc_4096.npz",
+      "gate": {
+       "max_abs_diff_q": 0.0,
+       "max_abs_diff_t": 0.0,
+       "pass": true
+      },
+      "windows_sha256": "063e441038793e599c434448bad4c5eef5fb23980cfb7478cbc7c7d2733c3d31",
+      "deep_windows_sha256": "f73b221f81204bd337914d53f28b6e2180f6fe78dd793989db69f27651453a9e"
+     },
+     "buy": {
+      "windows": "/wd/users/s24124/brace_v3/roots/crypto_v6/results/replay_windows/rp_crc_mbuy_4096.npz",
+      "deep_windows": "/wd/users/s24124/brace_v3/roots/crypto_deep/deepwin_rp_crc_mbuy_4096.npz",
+      "gate": {
+       "draw": "rp_crc",
+       "name": "rp_crc_mbuy",
+       "involution_windows": true,
+       "written_windows_equal": true,
+       "sell_levels123_max_abs_diff": 6.103515625e-05,
+       "involution_deep": true,
+       "buy_levels123_max_abs_diff": 6.103515625e-05,
+       "sell_levels123_max_rel_diff": 1.1920916165322603e-07,
+       "buy_levels123_max_rel_diff": 1.1920916165322603e-07,
+       "pass": true
+      },
+      "windows_sha256": "a49e87d3376d4cc78c6bbacb8e74a90660c219ac64d8ea7134a94e5a9df72749",
+      "deep_windows_sha256": "fbd95544590cf3db261acf34169b458dd0834794298ef3b7c5aa6d52e725262f"
+     },
+     "spec_sha256": "e5beb267d4a8b15c699f87a9d4e54a5c9d367e51ec39837ed47e2a90a85597e1"
+    }
+   },
+   "deep_books": {
+    "BF-BTC": {
+     "file": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BF-BTC.npz",
+     "G1": {
+      "rows": 42824563,
+      "test_rows": 33633571,
+      "days": 6,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 0.0,
+      "builder": "tardis_v2 K=10",
+      "test_rows_done": 33633571,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BF-BTC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/crypto_v6/markets/cryptov6/data/processed/events_BF-BTC.parquet",
+      "split": "test",
+      "rows": 42824563,
+      "rows_checked": 33633571,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "29c17aa7cee83f8e8b9029d4c3b27894993313730661a6960e7dfdd3070b9c2c"
+    },
+    "BF-ETH": {
+     "file": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BF-ETH.npz",
+     "G1": {
+      "rows": 78477657,
+      "test_rows": 59334288,
+      "days": 6,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 0.0,
+      "builder": "tardis_v2 K=10",
+      "test_rows_done": 59334288,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BF-ETH.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/crypto_v6/markets/cryptov6/data/processed/events_BF-ETH.parquet",
+      "split": "test",
+      "rows": 78477657,
+      "rows_checked": 59334288,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "284e5357cf4c282c5a245b6791244a0d20c627e03055575c969011bff74f858a"
+    },
+    "BF-SOL": {
+     "file": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BF-SOL.npz",
+     "G1": {
+      "rows": 47218738,
+      "test_rows": 34957701,
+      "days": 6,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 0.0,
+      "builder": "tardis_v2 K=10",
+      "test_rows_done": 34957701,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BF-SOL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/crypto_v6/markets/cryptov6/data/processed/events_BF-SOL.parquet",
+      "split": "test",
+      "rows": 47218738,
+      "rows_checked": 34957701,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "91f757d6fc34e3afad7a153b28c8018e69d6e6ef47de64cabbeaf50c534211b4"
+    },
+    "BN-BTC": {
+     "file": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BN-BTC.npz",
+     "G1": {
+      "rows": 4540410,
+      "test_rows": 3239317,
+      "days": 6,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 0.0,
+      "builder": "tardis_v2 K=10",
+      "test_rows_done": 3239317,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BN-BTC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/crypto_v6/markets/cryptov6/data/processed/events_BN-BTC.parquet",
+      "split": "test",
+      "rows": 4540410,
+      "rows_checked": 3239317,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "e30c2c2e1820caf3f84819da48c7e3d8c3d2214739d0b6308da680693b6cb1d3"
+    },
+    "BN-ETH": {
+     "file": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BN-ETH.npz",
+     "G1": {
+      "rows": 21924541,
+      "test_rows": 15324552,
+      "days": 6,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 0.0,
+      "builder": "tardis_v2 K=10",
+      "test_rows_done": 15324552,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BN-ETH.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/crypto_v6/markets/cryptov6/data/processed/events_BN-ETH.parquet",
+      "split": "test",
+      "rows": 21924541,
+      "rows_checked": 15324552,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "b3dee18629ac3e1a6d47d37e0642f01fdb325d08196c020882fb536927b13313"
+    },
+    "BN-SOL": {
+     "file": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BN-SOL.npz",
+     "G1": {
+      "rows": 8644972,
+      "test_rows": 6433494,
+      "days": 6,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 0.0,
+      "builder": "tardis_v2 K=10",
+      "test_rows_done": 6433494,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_BN-SOL.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/crypto_v6/markets/cryptov6/data/processed/events_BN-SOL.parquet",
+      "split": "test",
+      "rows": 8644972,
+      "rows_checked": 6433494,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "5df3c9dc71bf6bf865fc23ee72711e78a08565cb696443b86af2ec16138cbb9d"
+    },
+    "DB-BTC": {
+     "file": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_DB-BTC.npz",
+     "G1": {
+      "rows": 53030821,
+      "test_rows": 35182347,
+      "days": 6,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 0.0,
+      "builder": "tardis_v2 K=10",
+      "test_rows_done": 35182347,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_DB-BTC.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/crypto_v6/markets/cryptov6/data/processed/events_DB-BTC.parquet",
+      "split": "test",
+      "rows": 53030821,
+      "rows_checked": 35182347,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "f096a28cc616fdb4d8baceed18d7b1fc3df6d6cbc1c336fe244d66bb4782c2f8"
+    },
+    "DB-ETH": {
+     "file": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_DB-ETH.npz",
+     "G1": {
+      "rows": 37042766,
+      "test_rows": 25793081,
+      "days": 6,
+      "max_abs_diff_shares": 0.0,
+      "t_offset_spread": 0.0,
+      "builder": "tardis_v2 K=10",
+      "test_rows_done": 25793081,
+      "pass": true
+     },
+     "readback": {
+      "deep": "/wd/users/s24124/brace_v3/roots/crypto_deep/deep_DB-ETH.npz",
+      "events": "/wd/users/s24124/brace_v3/roots/crypto_v6/markets/cryptov6/data/processed/events_DB-ETH.parquet",
+      "split": "test",
+      "rows": 37042766,
+      "rows_checked": 25793081,
+      "max_abs_diff_f32": 0.0,
+      "rows_bad": 0,
+      "pass": true
+     },
+     "sha256": "9c487f304c28c5ad92310ca9acb05f7b7b1b805c1d4a252492ef5b027df1da24"
+    }
+   }
+  }
+ },
+ "plan_sha256": "05e9e579edc3bfd4533cf4767169043481cda86c886bbaeecbf83f945927bdcd",
+ "amendments_note": "amendments 1-7 in order (digests of registration/followup/PLAN_V6_amend<k>.sha256; list patched 25 Dec after the manifest run had read amendment 6 twice and missed amendment 7, whose file is on the NFS fallback disk)"
+}

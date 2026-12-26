@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Day-level analysis: interquartile mean of the normalised cost (cost minus Almgren-Chriss, over TWAP; lower is better) over 16 tasks (8 test and later-test days x training / held-out stocks), stratified bootstrap over seeds (Agarwal et al. 2021).}
+\label{tab:T6_day_level_iqm}
+\begin{tabular}{lllll}
+\toprule
+Method & Seeds & Tasks & IQM normalised cost [95\% CI] & Mean cost (hs) \\
+\midrule
+Almgren-Chriss (AC) & 1 & 16 & +0.000 [+0.000, +0.000] & 17.89 \\
+AC, passive child orders & 1 & 16 & -0.106 [-0.106, -0.106] & 15.51 \\
+AC, passive + imbalance gate & 1 & 16 & -0.051 [-0.051, -0.051] & 16.87 \\
+Budget-aware AC & 1 & 16 & +0.000 [+0.000, +0.000] & 17.89 \\
+TWAP & 1 & 16 & +0.025 [+0.025, +0.025] & 18.39 \\
+TWAP with limit orders & 1 & 16 & +0.129 [+0.129, +0.129] & 20.24 \\
+VWAP & 1 & 16 & +0.025 [+0.025, +0.025] & 18.39 \\
+Best single expert & 1 & 16 & +0.000 [+0.000, +0.000] & 17.89 \\
+PPO & 10 & 16 & -0.098 [-0.107, -0.090] & 15.76 \\
+PPO, day-randomised & 10 & 16 & -0.098 [-0.107, -0.089] & 15.85 \\
+Evolution strategies & 5 & 16 & -0.136 [-0.150, -0.113] & 15.47 \\
+PPO then ES (hybrid) & 5 & 16 & -0.164 [-0.165, -0.163] & 14.64 \\
+AC + CEM correction & 5 & 16 & -0.170 [-0.171, -0.169] & 14.51 \\
+Double DQN (placement) & 5 & 16 & -0.060 [-0.068, -0.053] & 16.49 \\
+Cross-simulator ensemble & 5 & 16 & -0.103 [-0.116, -0.091] & 15.65 \\
+BRACE (constrained adversary) & 5 & 16 & -0.051 [-0.072, -0.028] & 16.99 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,11 @@
+Method,Set,Seeds,NVDA,TSLA,AMD,AVGO,NFLX,INTC,AAPL,GOOG,Average of stocks (bps),Limit orders per order
+Almgren-Chriss,fresh stocks,1,8.12,6.13,13.58,8.82,21.24,,,,11.58,0.00
+TWAP,fresh stocks,1,6.56,7.24,13.32,6.94,32.49,,,,13.31,0.00
+TWAP with limit orders,fresh stocks,1,−7.11,−0.15,15.71,4.26,16.45,,,,5.83,10.00
+Double DQN (order placement),fresh stocks,5,0.62,2.49,13.41,6.61,20.03,,,,8.63,2.33
+PPO,fresh stocks,10,8.18,6.44,13.66,8.28,22.85,,,,11.88,0.01
+Almgren-Chriss,original test day (training stocks),1,,,,,,10.34,5.64,6.43,7.47,0.00
+TWAP,original test day (training stocks),1,,,,,,11.98,8.59,10.22,10.26,0.00
+TWAP with limit orders,original test day (training stocks),1,,,,,,25.98,9.12,17.54,17.54,10.00
+Double DQN (order placement),original test day (training stocks),5,,,,,,12.01,8.00,10.93,10.31,2.68
+PPO,original test day (training stocks),10,,,,,,10.53,6.18,6.68,7.80,0.00

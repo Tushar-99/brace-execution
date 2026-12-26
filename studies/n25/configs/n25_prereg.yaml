@@ -1,0 +1,90 @@
+# Nasdaq 2025 study: test rules, written on 2026-11-12 before any policy was trained or evaluated on the new data.
+# The method settings below were chosen on the ORIGINAL (2012) data only: training simulator, development seed 100
+# (results/followup2/es_dev_tune_*.json in ../BRACE). Nothing here was tuned on the Nasdaq 2025 data.
+
+data:
+  source: Nasdaq TotalView-ITCH public sample days, order books rebuilt by tools/itch_to_lobster.py
+  stocks: {train: [INTC, AAPL, GOOG], held_out: [MSFT, AMZN]}
+  days: {train: [2025-12-08, 2025-12-09, 2025-12-10], validation: [2025-12-11], test: [2025-12-12],
+         out_of_time: [2026-05-15, 2026-05-18, 2026-06-12]}
+  calibration_scaling: >
+    Same procedure as the original study. Because a 2025 day holds several times more events than the 2012 day, the
+    residual model is fitted for 2 epochs (15 before) and each bootstrap refit for 1 (5 before); the KNN simulator
+    uses the first 400,000 training events per stock. Fixed before calibration ran.
+
+methods:
+  hybrid: >
+    ppo_es@qr. The PPO policy stack@qr of the same seed (20 iterations, as in the original study), then a bounded
+    linear correction on top of its frozen actor, searched by evolution strategies (OpenAI-ES, population 32,
+    sigma 0.05, Adam step 0.01, 400,000 simulated episodes, risk budget in the score with weight 10, ranks taken
+    inside each of 4 risk-budget bins, correction allowed to depend on the budget, bound 2.0). The snapshot with the
+    best score on the validation-day simulator is kept (5 snapshots, the final point and "no correction").
+  components:
+    ppo: stack@qr, 20 PPO iterations (the best policy of the original study)
+    es: es@qr, the same evolution settings on top of the behaviour prior instead of the PPO policy
+  compute_control: stack@qr with 400 PPO iterations (about the hybrid's number of simulated episodes), 5 seeds
+  others: [stack@qrr, brace@qrr, a4@qrr (cross-simulator ensemble), lnac@qrr, schedules twap, twap_l1, vwap, ac_cal, best_expert]
+  seeds: {hybrid: 10, ppo: 10, es: 10, compute_control: 5, others: 5, schedules: 1}
+
+evaluation:
+  unit_of_inference: training seed (per-seed mean cost and per-seed CVaR at 95 % over that seed's episodes)
+  primary_sets:
+    test_day: e4 (training stocks, simulator calibrated on 12 Dec 2025)
+    out_of_time: n25_oot (training stocks, simulator calibrated on the three 2026 days)
+    held_out_stocks: n25_heldout_test and n25_heldout_oot pooled (MSFT, AMZN)
+  episodes_per_policy: 2048 per primary set, common random numbers within a set, risk budget at its reference value
+  statistics: >
+    Difference of group means over seeds with a percentile bootstrap 95 % interval (5000 resamples, independent
+    resampling of the two groups); Welch t-test on seed values; Holm adjustment over the 6 primary comparisons.
+
+primary:
+  comparisons: hybrid minus ppo, for mean cost and for CVaR, on test_day, out_of_time and held_out_stocks (6 in total)
+  better: difference < 0, interval below 0 and Holm-adjusted p < 0.05
+  not_worse: the interval's upper end is below +0.10 hs (the practical threshold of the original study)
+  headline_claim: >
+    "The hybrid improves on PPO from several angles" is supported only if it is better on at least 3 of the 6 primary
+    comparisons and not worse on the other ones. Anything less is reported as it is, measure by measure.
+
+secondary:
+  - hybrid minus es, same 6 comparisons (is the combination better than evolution alone?)
+  - hybrid minus compute_control, same 6 comparisons (is the gain more than extra compute?)
+  - risk-budget grid (e8, 10 budget levels, seeds 0-4) for hybrid, ppo, es and compute_control - share of levels where the 95 % upper
+    bound of CVaR is within the budget; criterion 90 % as in the original study
+  - every method on the primary sets, on the unseen simulators (knn, abm, gen; cost relative to TWAP in the same
+    simulator), under the shifts (high volatility, longer horizon, larger size) and under perturbations (headline methods)
+  - compute per method (simulated episodes, GPU seconds)
+
+reporting: >
+  Every comparison above is reported, favourable or not. Deviations from this file, if any, are listed with the
+  results. The original study's verdicts (../BRACE/research_paper) are unchanged.
+
+amendments:
+  - date: 2026-11-12 01:40 (data step finished for INTC, AAPL, AMZN; no calibration, training or evaluation had run)
+    text: >
+      INTC traded near 40 USD on the training days and near 107-125 USD on the out-of-time days, with about twice
+      the daily volatility; AAPL and AMZN moved by less than 15 %. The asset constants (coarse tick, average event
+      size, price scale) are estimated on the training days, as registered, so the out-of-time simulator is a poorer
+      description of INTC. The out-of-time comparisons stay pooled over the three training stocks as registered and
+      are also reported per stock.
+  - date: 2026-11-12 05:45 (calibration steps done; no policy trained or evaluated)
+    text: >
+      The likelihood budget of the adversary (used only by brace@qrr) comes from 4 bootstrap refits instead of 8: each
+      refit took about 38 minutes on this data. The Hawkes simulators are validated on the first 150,000 validation
+      events (the cap already used for their training events), because a full day did not fit in GPU memory.
+  - date: 2026-11-12 06:30 (calibration finished; first PPO runs training, nothing evaluated)
+    text: >
+      Calibration quality (price-move fit loss; lower is better): training, validation, test and high-volatility
+      simulators 0.04-0.99; out-of-time simulators 0.15 for AAPL but 1.7-2.8 for INTC, MSFT, AMZN and GOOG, with the
+      price-move parameter at the edge of its grid. The out-of-time simulators therefore do not reproduce the 2026
+      days for four of the five stocks (asset constants come from December 2025, and three days months apart are
+      pooled). The out-of-time comparisons are kept as registered but will be presented as a stress test under a
+      shifted, poorly calibrated market, not as a faithful replay of 2026; AAPL is the only well-calibrated
+      out-of-time stock and is also reported separately. Costs are several times higher in half-spread units than in
+      the 2012 study (TWAP about 11 hs), because 2025 Nasdaq queues are small relative to the order sizes; cost levels
+      are not comparable between the two studies.
+  - date: 2026-11-12 06:55 (7 of 10 PPO base runs trained; no evolution run started, nothing evaluated)
+    text: >
+      The 2025 simulators are 5-6 times slower than the 2012 ones (a 20-iteration PPO run takes about 27 minutes with
+      three runs per GPU). To finish in time, the evolution budget of the hybrid and of evolution alone is halved to
+      200,000 simulated episodes, and the compute control becomes PPO with 200 iterations (about 205,000 episodes,
+      matching that budget) in place of 400. All other settings are unchanged.

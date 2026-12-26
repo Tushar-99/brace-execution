@@ -1,0 +1,5320 @@
+{
+ "summary": {
+  "runs": 188,
+  "reproduce": 170,
+  "reproduce_float32_only": [
+   "CRYPTO/a14/rp_cr/cloneG:brace@qrr_s4.parquet",
+   "CRYPTO/a14/rp_cr/cloneG:ddqn_place@qr_s0.parquet",
+   "CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s5.parquet",
+   "CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s9.parquet",
+   "CRYPTO/a14/rp_cr/cloneG:w1c_ft_s2_it150.parquet",
+   "CRYPTO/a14/rp_cr/run:snes@qr_s2.parquet",
+   "CRYPTO/a14/rp_cr/run:stack@qr_s1.parquet",
+   "CRYPTO/a14/rp_cr/run:vwap@qrr_s0.parquet",
+   "CRYPTO/a14/rp_cr/trun:w1c_ft_s0_it150.parquet",
+   "CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s4.parquet",
+   "CRYPTO/a14/rp_crc/run:a2c@qr_s0.parquet",
+   "CRYPTO/a14/rp_crc/run:ac_ga@qr_s0.parquet",
+   "CRYPTO/a14/rp_crc/run:ac_ga@qr_s3.parquet",
+   "CRYPTO/a14/rp_crc/run:brace_es@qrr_s4.parquet",
+   "CRYPTO/a14/rp_crc/run:cma@qr_s2.parquet",
+   "CRYPTO/a14/rp_crc/run:dqn_es@qr_s2.parquet",
+   "CRYPTO/a14/rp_crc/run:ga@qr_s3.parquet",
+   "CRYPTO/a14/rp_crc/trun:w1c_ft_s3_it150.parquet"
+  ],
+  "exact": 127,
+  "differ": [],
+  "missing": [],
+  "applied": true
+ },
+ "runs": {
+  "CRYPTO/a14/rp_cr/cloneG:brace@qrr_s4.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:brace@qrr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:brace@qrr_s4.parquet",
+     "mean_is_hs": -76.84791564941406,
+     "max_abs_cost_diff_hs": 0.001953125,
+     "orders_diff_gt_1e-3": 1
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/cloneG:brace@qrr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.001953125,
+   "orders_diff_gt_1e-3": 1,
+   "max_abs_cost_hs": 27959.80078125,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -76.84791564941406,
+    -76.84791564941406
+   ],
+   "cvar95_is_hs": [
+    4542.3173828125,
+    4542.3173828125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/cloneG:brace@qrr_s4.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/cloneG:ddqn_place@qr_s0.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:ddqn_place@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:ddqn_place@qr_s0.parquet",
+     "mean_is_hs": -86.93109130859375,
+     "max_abs_cost_diff_hs": 0.001953125,
+     "orders_diff_gt_1e-3": 1
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/cloneG:ddqn_place@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.001953125,
+   "orders_diff_gt_1e-3": 1,
+   "max_abs_cost_hs": 29181.44921875,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -86.93109130859375,
+    -86.93109130859375
+   ],
+   "cvar95_is_hs": [
+    5322.2021484375,
+    5322.2021484375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/cloneG:ddqn_place@qr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/cloneG:ov_twap_snes_s6.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:ov_twap_snes_s6.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:ov_twap_snes_s6.parquet",
+     "mean_is_hs": -106.69688415527344,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/cloneG:ov_twap_snes_s6.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 33609.75390625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -106.69688415527344,
+    -106.69688415527344
+   ],
+   "cvar95_is_hs": [
+    6743.6201171875,
+    6743.6201171875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/cloneG:ov_twap_snes_s6.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s5.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s5.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s5.parquet",
+     "mean_is_hs": -83.24688720703125,
+     "max_abs_cost_diff_hs": 0.001953125,
+     "orders_diff_gt_1e-3": 1
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s5.parquet",
+   "max_abs_cost_diff_hs": 0.001953125,
+   "orders_diff_gt_1e-3": 1,
+   "max_abs_cost_hs": 29637.076171875,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -83.24688720703125,
+    -83.24688720703125
+   ],
+   "cvar95_is_hs": [
+    5288.74560546875,
+    5288.74560546875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s5.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s9.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s9.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s9.parquet",
+     "mean_is_hs": -78.30880737304688,
+     "max_abs_cost_diff_hs": 0.001953125,
+     "orders_diff_gt_1e-3": 2
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s9.parquet",
+   "max_abs_cost_diff_hs": 0.001953125,
+   "orders_diff_gt_1e-3": 2,
+   "max_abs_cost_hs": 28234.37890625,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -78.30880737304688,
+    -78.30880737304688
+   ],
+   "cvar95_is_hs": [
+    4870.85791015625,
+    4870.85791015625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/cloneG:stack_dr@qr_s9.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/cloneG:w1c_ft_s2_it150.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:w1c_ft_s2_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/cloneG:w1c_ft_s2_it150.parquet",
+     "mean_is_hs": -102.71790313720703,
+     "max_abs_cost_diff_hs": 0.001953125,
+     "orders_diff_gt_1e-3": 1
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/cloneG:w1c_ft_s2_it150.parquet",
+   "max_abs_cost_diff_hs": 0.001953125,
+   "orders_diff_gt_1e-3": 1,
+   "max_abs_cost_hs": 37829.61328125,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -102.71790313720703,
+    -102.71790313720703
+   ],
+   "cvar95_is_hs": [
+    6936.06396484375,
+    6936.06396484375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/cloneG:w1c_ft_s2_it150.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/run:brace@qrr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/run:brace@qrr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/run:brace@qrr_s4.parquet",
+     "mean_is_hs": -45.52827835083008,
+     "max_abs_cost_diff_hs": 0.0009765625,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/run:brace@qrr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0009765625,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 42410.69140625,
+   "max_abs_hold_diff": 1.2479722499847412e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -45.52827835083008,
+    -45.52827835083008
+   ],
+   "cvar95_is_hs": [
+    4896.751953125,
+    4896.751953125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/run:brace@qrr_s4.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/run:snes@qr_s2.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/run:snes@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/run:snes@qr_s2.parquet",
+     "mean_is_hs": -72.96123504638672,
+     "max_abs_cost_diff_hs": 0.00390625,
+     "orders_diff_gt_1e-3": 2
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/run:snes@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.00390625,
+   "orders_diff_gt_1e-3": 2,
+   "max_abs_cost_hs": 33986.546875,
+   "max_abs_hold_diff": 1.7881393432617188e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -72.96123504638672,
+    -72.96124267578125
+   ],
+   "cvar95_is_hs": [
+    5164.17138671875,
+    5164.17138671875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/run:snes@qr_s2.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/run:stack@qr_s1.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/run:stack@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/run:stack@qr_s1.parquet",
+     "mean_is_hs": -63.90279006958008,
+     "max_abs_cost_diff_hs": 0.00390625,
+     "orders_diff_gt_1e-3": 2
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/run:stack@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.00390625,
+   "orders_diff_gt_1e-3": 2,
+   "max_abs_cost_hs": 51832.8984375,
+   "max_abs_hold_diff": 2.384185791015625e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -63.90279006958008,
+    -63.902793884277344
+   ],
+   "cvar95_is_hs": [
+    7863.63916015625,
+    7863.63916015625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/run:stack@qr_s1.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/run:vwap@qrr_s0.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/run:vwap@qrr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/run:vwap@qrr_s0.parquet",
+     "mean_is_hs": -106.6967544555664,
+     "max_abs_cost_diff_hs": 0.00390625,
+     "orders_diff_gt_1e-3": 4
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/run:vwap@qrr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.00390625,
+   "orders_diff_gt_1e-3": 4,
+   "max_abs_cost_hs": 33609.3984375,
+   "max_abs_hold_diff": 2.384185791015625e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -106.6967544555664,
+    -106.6967544555664
+   ],
+   "cvar95_is_hs": [
+    6743.5888671875,
+    6743.5888671875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/run:vwap@qrr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_cr/trun:w1c_ft_s0_it150.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/trun:w1c_ft_s0_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_cr/trun:w1c_ft_s0_it150.parquet",
+     "mean_is_hs": -72.2870864868164,
+     "max_abs_cost_diff_hs": 0.00390625,
+     "orders_diff_gt_1e-3": 4
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_cr/trun:w1c_ft_s0_it150.parquet",
+   "max_abs_cost_diff_hs": 0.00390625,
+   "orders_diff_gt_1e-3": 4,
+   "max_abs_cost_hs": 61152.8828125,
+   "max_abs_hold_diff": 2.384185791015625e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -72.2870864868164,
+    -72.2870864868164
+   ],
+   "cvar95_is_hs": [
+    7150.9130859375,
+    7150.9130859375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_cr/trun:w1c_ft_s0_it150.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/cloneG:brace@qrr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:brace@qrr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:brace@qrr_s1.parquet",
+     "mean_is_hs": -1.5089225769042969,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/cloneG:brace@qrr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 34270.58984375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -1.5089225769042969,
+    -1.5089225769042969
+   ],
+   "cvar95_is_hs": [
+    5631.02685546875,
+    5631.02685546875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/cloneG:brace@qrr_s1.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/cloneG:stack@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:stack@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:stack@qr_s0.parquet",
+     "mean_is_hs": 3.5892868041992188,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/cloneG:stack@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 31521.52734375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.5892868041992188,
+    3.5892868041992188
+   ],
+   "cvar95_is_hs": [
+    5420.45703125,
+    5420.45703125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/cloneG:stack@qr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/cloneG:stack@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:stack@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:stack@qr_s3.parquet",
+     "mean_is_hs": -14.686090469360352,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/cloneG:stack@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 48863.59375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -14.686090469360352,
+    -14.686090469360352
+   ],
+   "cvar95_is_hs": [
+    7347.19482421875,
+    7347.19482421875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/cloneG:stack@qr_s3.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/cloneG:stack@qr_s6.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:stack@qr_s6.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:stack@qr_s6.parquet",
+     "mean_is_hs": -14.619522094726562,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/cloneG:stack@qr_s6.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 47889.03515625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -14.619522094726562,
+    -14.619522094726562
+   ],
+   "cvar95_is_hs": [
+    7180.56787109375,
+    7180.56787109375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/cloneG:stack@qr_s6.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/cloneG:stack_dr@qr_s8.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:stack_dr@qr_s8.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:stack_dr@qr_s8.parquet",
+     "mean_is_hs": -24.957839965820312,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/cloneG:stack_dr@qr_s8.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 55495.171875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -24.957839965820312,
+    -24.957839965820312
+   ],
+   "cvar95_is_hs": [
+    7976.09912109375,
+    7976.09912109375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/cloneG:stack_dr@qr_s8.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/cloneG:w1c_ft_s0_it150.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:w1c_ft_s0_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/cloneG:w1c_ft_s0_it150.parquet",
+     "mean_is_hs": -17.65947914123535,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/cloneG:w1c_ft_s0_it150.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 52786.59375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -17.65947914123535,
+    -17.65947914123535
+   ],
+   "cvar95_is_hs": [
+    7878.92041015625,
+    7878.92041015625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/cloneG:w1c_ft_s0_it150.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/run:ac_lo_imb@qrr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/run:ac_lo_imb@qrr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/run:ac_lo_imb@qrr_s0.parquet",
+     "mean_is_hs": -13.321495056152344,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/run:ac_lo_imb@qrr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 37448.76171875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -13.321495056152344,
+    -13.321495056152344
+   ],
+   "cvar95_is_hs": [
+    6419.63427734375,
+    6419.63427734375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/run:ac_lo_imb@qrr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/run:es@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/run:es@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/run:es@qr_s1.parquet",
+     "mean_is_hs": -24.510263442993164,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/run:es@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 87808.6328125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -24.510263442993164,
+    -24.510263442993164
+   ],
+   "cvar95_is_hs": [
+    9597.484375,
+    9597.484375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/run:es@qr_s1.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/run:es@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/run:es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/run:es@qr_s2.parquet",
+     "mean_is_hs": 18.275983810424805,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/run:es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 47980.10546875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    18.275983810424805,
+    18.275983810424805
+   ],
+   "cvar95_is_hs": [
+    5520.197265625,
+    5520.197265625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/run:es@qr_s2.counts.json"
+  },
+  "CRYPTO/a14/rp_crb/trun:ov_mmm_snes_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/trun:ov_mmm_snes_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crb/trun:ov_mmm_snes_s0.parquet",
+     "mean_is_hs": -43.484214782714844,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crb/trun:ov_mmm_snes_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 34046.23046875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -43.484214782714844,
+    -43.484214782714844
+   ],
+   "cvar95_is_hs": [
+    4861.4765625,
+    4861.4765625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crb/trun:ov_mmm_snes_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/cloneG:ddqn_place@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/cloneG:ddqn_place@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/cloneG:ddqn_place@qr_s4.parquet",
+     "mean_is_hs": 6.883007049560547,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/cloneG:ddqn_place@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 34033.7109375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.883007049560547,
+    6.883007049560547
+   ],
+   "cvar95_is_hs": [
+    7447.236328125,
+    7447.236328125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/cloneG:ddqn_place@qr_s4.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/cloneG:es@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/cloneG:es@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/cloneG:es@qr_s0.parquet",
+     "mean_is_hs": 21.800317764282227,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/cloneG:es@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 23487.40625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    21.800317764282227,
+    21.800317764282227
+   ],
+   "cvar95_is_hs": [
+    5652.30224609375,
+    5652.30224609375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/cloneG:es@qr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s0.parquet",
+     "mean_is_hs": 36.5797233581543,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 21186.087890625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    36.5797233581543,
+    36.5797233581543
+   ],
+   "cvar95_is_hs": [
+    5292.86328125,
+    5292.86328125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s4.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s4.parquet",
+     "mean_is_hs": 7.202692031860352,
+     "max_abs_cost_diff_hs": 0.0078125,
+     "orders_diff_gt_1e-3": 3
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0078125,
+   "orders_diff_gt_1e-3": 3,
+   "max_abs_cost_hs": 33984.07421875,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    7.202692031860352,
+    7.202690124511719
+   ],
+   "cvar95_is_hs": [
+    7087.93017578125,
+    7087.93017578125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/cloneG:ppo_es@qr_s4.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:a2c@qr_s0.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:a2c@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:a2c@qr_s0.parquet",
+     "mean_is_hs": 3.0786705017089844,
+     "max_abs_cost_diff_hs": 0.001953125,
+     "orders_diff_gt_1e-3": 1
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:a2c@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.001953125,
+   "orders_diff_gt_1e-3": 1,
+   "max_abs_cost_hs": 56315.015625,
+   "max_abs_hold_diff": 1.6763806343078613e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.0786705017089844,
+    3.0786705017089844
+   ],
+   "cvar95_is_hs": [
+    8141.18359375,
+    8141.18359375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:a2c@qr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:ac_cem@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ac_cem@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ac_cem@qr_s2.parquet",
+     "mean_is_hs": 4.336067199707031,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:ac_cem@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 44816.265625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.336067199707031,
+    4.336067199707031
+   ],
+   "cvar95_is_hs": [
+    9165.42578125,
+    9165.42578125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:ac_cem@qr_s2.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:ac_ga@qr_s0.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ac_ga@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ac_ga@qr_s0.parquet",
+     "mean_is_hs": -6.803812026977539,
+     "max_abs_cost_diff_hs": 0.005859375,
+     "orders_diff_gt_1e-3": 6
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:ac_ga@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.005859375,
+   "orders_diff_gt_1e-3": 6,
+   "max_abs_cost_hs": 35013.7265625,
+   "max_abs_hold_diff": 1.341104507446289e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -6.803812026977539,
+    -6.803815841674805
+   ],
+   "cvar95_is_hs": [
+    6530.7119140625,
+    6530.7119140625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:ac_ga@qr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:ac_ga@qr_s3.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ac_ga@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ac_ga@qr_s3.parquet",
+     "mean_is_hs": -24.912933349609375,
+     "max_abs_cost_diff_hs": 0.005859375,
+     "orders_diff_gt_1e-3": 4
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:ac_ga@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.005859375,
+   "orders_diff_gt_1e-3": 4,
+   "max_abs_cost_hs": 36496.18359375,
+   "max_abs_hold_diff": 1.341104507446289e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -24.912933349609375,
+    -24.912931442260742
+   ],
+   "cvar95_is_hs": [
+    6468.0712890625,
+    6468.0712890625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:ac_ga@qr_s3.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:brace_es@qrr_s4.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:brace_es@qrr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:brace_es@qrr_s4.parquet",
+     "mean_is_hs": -13.649951934814453,
+     "max_abs_cost_diff_hs": 0.001953125,
+     "orders_diff_gt_1e-3": 4
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:brace_es@qrr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.001953125,
+   "orders_diff_gt_1e-3": 4,
+   "max_abs_cost_hs": 56315.015625,
+   "max_abs_hold_diff": 1.7881393432617188e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -13.649951934814453,
+    -13.649951934814453
+   ],
+   "cvar95_is_hs": [
+    8650.59375,
+    8650.59375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:brace_es@qrr_s4.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:cma@qr_s2.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:cma@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:cma@qr_s2.parquet",
+     "mean_is_hs": -17.20155143737793,
+     "max_abs_cost_diff_hs": 0.00390625,
+     "orders_diff_gt_1e-3": 4
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:cma@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.00390625,
+   "orders_diff_gt_1e-3": 4,
+   "max_abs_cost_hs": 36262.8828125,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -17.20155143737793,
+    -17.20155143737793
+   ],
+   "cvar95_is_hs": [
+    6296.43359375,
+    6296.43359375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:cma@qr_s2.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:dqn_es@qr_s2.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:dqn_es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:dqn_es@qr_s2.parquet",
+     "mean_is_hs": 15.074155807495117,
+     "max_abs_cost_diff_hs": 0.005859375,
+     "orders_diff_gt_1e-3": 4
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:dqn_es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.005859375,
+   "orders_diff_gt_1e-3": 4,
+   "max_abs_cost_hs": 51816.828125,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    15.074155807495117,
+    15.074155807495117
+   ],
+   "cvar95_is_hs": [
+    7244.21435546875,
+    7244.21435546875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:dqn_es@qr_s2.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:ga@qr_s3.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ga@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ga@qr_s3.parquet",
+     "mean_is_hs": -36.98183059692383,
+     "max_abs_cost_diff_hs": 0.001953125,
+     "orders_diff_gt_1e-3": 2
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:ga@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.001953125,
+   "orders_diff_gt_1e-3": 2,
+   "max_abs_cost_hs": 73713.203125,
+   "max_abs_hold_diff": 1.341104507446289e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -36.98183059692383,
+    -36.98183059692383
+   ],
+   "cvar95_is_hs": [
+    10888.8134765625,
+    10888.8134765625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:ga@qr_s3.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:ppo_es@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ppo_es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ppo_es@qr_s2.parquet",
+     "mean_is_hs": 19.230915069580078,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:ppo_es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 34648.40625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    19.230915069580078,
+    19.230915069580078
+   ],
+   "cvar95_is_hs": [
+    5877.19970703125,
+    5877.19970703125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:ppo_es@qr_s2.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:ppo_snes@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ppo_snes@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:ppo_snes@qr_s3.parquet",
+     "mean_is_hs": 18.89424705505371,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:ppo_snes@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 35870.00390625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    18.89424705505371,
+    18.89424705505371
+   ],
+   "cvar95_is_hs": [
+    5931.7001953125,
+    5931.7001953125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:ppo_snes@qr_s3.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:stack@qr_s6.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:stack@qr_s6.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:stack@qr_s6.parquet",
+     "mean_is_hs": -14.802192687988281,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:stack@qr_s6.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 53608.38671875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -14.802192687988281,
+    -14.802192687988281
+   ],
+   "cvar95_is_hs": [
+    9003.7314453125,
+    9003.7314453125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:stack@qr_s6.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:stack_dr@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:stack_dr@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:stack_dr@qr_s0.parquet",
+     "mean_is_hs": -22.665374755859375,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:stack_dr@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 65184.40625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -22.665374755859375,
+    -22.665374755859375
+   ],
+   "cvar95_is_hs": [
+    9531.51953125,
+    9531.51953125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:stack_dr@qr_s0.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/run:stack_dr@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:stack_dr@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/run:stack_dr@qr_s2.parquet",
+     "mean_is_hs": -10.88936996459961,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/run:stack_dr@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 53608.38671875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    -10.88936996459961,
+    -10.88936996459961
+   ],
+   "cvar95_is_hs": [
+    9369.64453125,
+    9369.64453125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/run:stack_dr@qr_s2.counts.json"
+  },
+  "CRYPTO/a14/rp_crc/trun:w1c_ft_s3_it150.parquet": {
+   "status": "reproduces to float32 resolution",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/trun:w1c_ft_s3_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/CRYPTO/a14/rp_crc/trun:w1c_ft_s3_it150.parquet",
+     "mean_is_hs": -24.015216827392578,
+     "max_abs_cost_diff_hs": 0.0029296875,
+     "orders_diff_gt_1e-3": 3
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/CRYPTO/a14/rp_crc/trun:w1c_ft_s3_it150.parquet",
+   "max_abs_cost_diff_hs": 0.0029296875,
+   "orders_diff_gt_1e-3": 3,
+   "max_abs_cost_hs": 65184.40625,
+   "max_abs_hold_diff": 2.384185791015625e-07,
+   "exact": false,
+   "mean_is_hs": [
+    -24.015216827392578,
+    -24.015220642089844
+   ],
+   "cvar95_is_hs": [
+    9111.3505859375,
+    9111.3505859375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/CRYPTO/a14/rp_crc/trun:w1c_ft_s3_it150.counts.json"
+  },
+  "IEX-25/a14/rp_u25/run:ppo_dr@qrr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25/run:ppo_dr@qrr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25/run:ppo_dr@qrr_s2.parquet",
+     "mean_is_hs": 11.756233215332031,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-25/a14/rp_u25/run:ppo_dr@qrr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 889.1390380859375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    11.756233215332031,
+    11.756233215332031
+   ],
+   "cvar95_is_hs": [
+    79.80023956298828,
+    79.80023956298828
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-25/a14/rp_u25/run:ppo_dr@qrr_s2.counts.json"
+  },
+  "IEX-25/a14/rp_u25/run:ppo_mv@qrr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25/run:ppo_mv@qrr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25/run:ppo_mv@qrr_s1.parquet",
+     "mean_is_hs": 11.712968826293945,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-25/a14/rp_u25/run:ppo_mv@qrr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 889.1390380859375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    11.712968826293945,
+    11.712968826293945
+   ],
+   "cvar95_is_hs": [
+    78.93157196044922,
+    78.93157196044922
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-25/a14/rp_u25/run:ppo_mv@qrr_s1.counts.json"
+  },
+  "IEX-25/a14/rp_u25b/run:dqn_es@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25b/run:dqn_es@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25b/run:dqn_es@qr_s1.parquet",
+     "mean_is_hs": 15.860677719116211,
+     "max_abs_cost_diff_hs": 6.29425048828125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-25/a14/rp_u25b/run:dqn_es@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 6.29425048828125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 964.0241088867188,
+   "max_abs_hold_diff": 2.980232238769531e-07,
+   "exact": false,
+   "mean_is_hs": [
+    15.860677719116211,
+    15.860677719116211
+   ],
+   "cvar95_is_hs": [
+    132.13357543945312,
+    132.13357543945312
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-25/a14/rp_u25b/run:dqn_es@qr_s1.counts.json"
+  },
+  "IEX-25/a14/rp_u25c/run:dqn_ga@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25c/run:dqn_ga@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25c/run:dqn_ga@qr_s3.parquet",
+     "mean_is_hs": 12.093597412109375,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-25/a14/rp_u25c/run:dqn_ga@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 1336.966064453125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    12.093597412109375,
+    12.093597412109375
+   ],
+   "cvar95_is_hs": [
+    119.14419555664062,
+    119.14419555664062
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-25/a14/rp_u25c/run:dqn_ga@qr_s3.counts.json"
+  },
+  "IEX-25/a14/rp_u25c/run:ppo_ars@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25c/run:ppo_ars@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25c/run:ppo_ars@qr_s0.parquet",
+     "mean_is_hs": 10.837257385253906,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-25/a14/rp_u25c/run:ppo_ars@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 739.2034301757812,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.837257385253906,
+    10.837257385253906
+   ],
+   "cvar95_is_hs": [
+    69.70712280273438,
+    69.70712280273438
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-25/a14/rp_u25c/run:ppo_ars@qr_s0.counts.json"
+  },
+  "IEX-25/a14/rp_u25c/run:ppo_mv@qrr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25c/run:ppo_mv@qrr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-25/a14/rp_u25c/run:ppo_mv@qrr_s3.parquet",
+     "mean_is_hs": 11.5133056640625,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-25/a14/rp_u25c/run:ppo_mv@qrr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 739.2034301757812,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    11.5133056640625,
+    11.5133056640625
+   ],
+   "cvar95_is_hs": [
+    74.77558135986328,
+    74.77558135986328
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-25/a14/rp_u25c/run:ppo_mv@qrr_s3.counts.json"
+  },
+  "IEX-26/a14/rp_fresh2/run:brace_mean@qrr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:brace_mean@qrr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:brace_mean@qrr_s2.parquet",
+     "mean_is_hs": 9.78844165802002,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh2/run:brace_mean@qrr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 252.90081787109375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    9.78844165802002,
+    9.78844165802002
+   ],
+   "cvar95_is_hs": [
+    49.073028564453125,
+    49.073028564453125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh2/run:brace_mean@qrr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh2/run:cma@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:cma@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:cma@qr_s4.parquet",
+     "mean_is_hs": 10.434123992919922,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh2/run:cma@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 345.7313232421875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.434123992919922,
+    10.434123992919922
+   ],
+   "cvar95_is_hs": [
+    52.84431076049805,
+    52.84431076049805
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh2/run:cma@qr_s4.counts.json"
+  },
+  "IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s1.parquet",
+     "mean_is_hs": 22.88148307800293,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 646.302734375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    22.88148307800293,
+    22.88148307800293
+   ],
+   "cvar95_is_hs": [
+    158.7730712890625,
+    158.7730712890625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s1.counts.json"
+  },
+  "IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s3.parquet",
+     "mean_is_hs": 8.886993408203125,
+     "max_abs_cost_diff_hs": 4.57763671875e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 4.57763671875e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 627.7969360351562,
+   "max_abs_hold_diff": 1.862645149230957e-07,
+   "exact": false,
+   "mean_is_hs": [
+    8.886993408203125,
+    8.886993408203125
+   ],
+   "cvar95_is_hs": [
+    84.41732025146484,
+    84.41732025146484
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh2/run:dqn_cem@qr_s3.counts.json"
+  },
+  "IEX-26/a14/rp_fresh2/run:ppo_cma@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:ppo_cma@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:ppo_cma@qr_s3.parquet",
+     "mean_is_hs": 10.623526573181152,
+     "max_abs_cost_diff_hs": 7.534027099609375e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh2/run:ppo_cma@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 7.534027099609375e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 289.2695617675781,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    10.623526573181152,
+    10.623526573181152
+   ],
+   "cvar95_is_hs": [
+    52.294639587402344,
+    52.294639587402344
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh2/run:ppo_cma@qr_s3.counts.json"
+  },
+  "IEX-26/a14/rp_fresh2/run:ppo_mv@qrr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:ppo_mv@qrr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh2/run:ppo_mv@qrr_s1.parquet",
+     "mean_is_hs": 10.954306602478027,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh2/run:ppo_mv@qrr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 289.2695617675781,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.954306602478027,
+    10.954306602478027
+   ],
+   "cvar95_is_hs": [
+    53.706302642822266,
+    53.706302642822266
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh2/run:ppo_mv@qrr_s1.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/cloneG:ac_cem@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/cloneG:ac_cem@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/cloneG:ac_cem@qr_s3.parquet",
+     "mean_is_hs": 9.24787425994873,
+     "max_abs_cost_diff_hs": 2.47955322265625e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/cloneG:ac_cem@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 2.47955322265625e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 465.2455139160156,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    9.24787425994873,
+    9.24787425994873
+   ],
+   "cvar95_is_hs": [
+    47.8657112121582,
+    47.8657112121582
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/cloneG:ac_cem@qr_s3.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/cloneG:ddqn_place@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/cloneG:ddqn_place@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/cloneG:ddqn_place@qr_s4.parquet",
+     "mean_is_hs": 22.162029266357422,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/cloneG:ddqn_place@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 589.3106689453125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    22.162029266357422,
+    22.162029266357422
+   ],
+   "cvar95_is_hs": [
+    120.64480590820312,
+    120.64480590820312
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/cloneG:ddqn_place@qr_s4.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/cloneG:es@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/cloneG:es@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/cloneG:es@qr_s0.parquet",
+     "mean_is_hs": 9.59188175201416,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/cloneG:es@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 438.9810791015625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    9.59188175201416,
+    9.59188175201416
+   ],
+   "cvar95_is_hs": [
+    48.605857849121094,
+    48.605857849121094
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/cloneG:es@qr_s0.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/cloneG:w1c_ft_s1_it150.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/cloneG:w1c_ft_s1_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/cloneG:w1c_ft_s1_it150.parquet",
+     "mean_is_hs": 6.225458145141602,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/cloneG:w1c_ft_s1_it150.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 337.17950439453125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.225458145141602,
+    6.225458145141602
+   ],
+   "cvar95_is_hs": [
+    36.51445770263672,
+    36.51445770263672
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/cloneG:w1c_ft_s1_it150.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/run:ac_cem@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:ac_cem@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:ac_cem@qr_s2.parquet",
+     "mean_is_hs": 10.609140396118164,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/run:ac_cem@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 351.9056701660156,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.609140396118164,
+    10.609140396118164
+   ],
+   "cvar95_is_hs": [
+    49.97785568237305,
+    49.97785568237305
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/run:ac_cem@qr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/run:dqn_cem@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:dqn_cem@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:dqn_cem@qr_s4.parquet",
+     "mean_is_hs": 24.5250301361084,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/run:dqn_cem@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 753.599609375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    24.5250301361084,
+    24.5250301361084
+   ],
+   "cvar95_is_hs": [
+    168.41690063476562,
+    168.41690063476562
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/run:dqn_cem@qr_s4.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/run:dqn_es@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:dqn_es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:dqn_es@qr_s2.parquet",
+     "mean_is_hs": 12.774252891540527,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/run:dqn_es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 617.3869018554688,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    12.774252891540527,
+    12.774252891540527
+   ],
+   "cvar95_is_hs": [
+    110.30180358886719,
+    110.30180358886719
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/run:dqn_es@qr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/run:ga@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:ga@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:ga@qr_s3.parquet",
+     "mean_is_hs": 9.12554931640625,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/run:ga@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 622.51806640625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    9.12554931640625,
+    9.12554931640625
+   ],
+   "cvar95_is_hs": [
+    47.76438522338867,
+    47.76438522338867
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/run:ga@qr_s3.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/run:lnac@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair_x/IEX-26/a14/rp_fresh3/run:lnac@qr_s0.parquet",
+   "other_cpu_type_rerun": true,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:lnac@qr_s0.parquet",
+     "mean_is_hs": 16.288742065429688,
+     "max_abs_cost_diff_hs": 9.686004638671875,
+     "orders_diff_gt_1e-3": 4064
+    },
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair_x/IEX-26/a14/rp_fresh3/run:lnac@qr_s0.parquet",
+     "mean_is_hs": 15.874519348144531,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/run:lnac@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 514.3057861328125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    15.874519348144531,
+    15.874519348144531
+   ],
+   "cvar95_is_hs": [
+    91.8592758178711,
+    91.8592758178711
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/run:lnac@qr_s0.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/run:ppo_es@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:ppo_es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/run:ppo_es@qr_s2.parquet",
+     "mean_is_hs": 10.940890312194824,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/run:ppo_es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 622.51806640625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.940890312194824,
+    10.940890312194824
+   ],
+   "cvar95_is_hs": [
+    56.89483642578125,
+    56.89483642578125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/run:ppo_es@qr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh3/trun:w1c_ft_s2_it150.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/trun:w1c_ft_s2_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh3/trun:w1c_ft_s2_it150.parquet",
+     "mean_is_hs": 6.725573539733887,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh3/trun:w1c_ft_s2_it150.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 439.91571044921875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.725573539733887,
+    6.725573539733887
+   ],
+   "cvar95_is_hs": [
+    40.8892936706543,
+    40.8892936706543
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/trun:w1c_ft_s2_it150.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:a2c_ga@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:a2c_ga@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:a2c_ga@qr_s3.parquet",
+     "mean_is_hs": 10.409467697143555,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:a2c_ga@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 191.97311401367188,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.409467697143555,
+    10.409467697143555
+   ],
+   "cvar95_is_hs": [
+    50.735252380371094,
+    50.735252380371094
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:a2c_ga@qr_s3.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:ac_cma@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ac_cma@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ac_cma@qr_s2.parquet",
+     "mean_is_hs": 10.755882263183594,
+     "max_abs_cost_diff_hs": 3.8623809814453125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:ac_cma@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 3.8623809814453125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 181.68760681152344,
+   "max_abs_hold_diff": 1.9371509552001953e-07,
+   "exact": false,
+   "mean_is_hs": [
+    10.755882263183594,
+    10.755882263183594
+   ],
+   "cvar95_is_hs": [
+    52.2067985534668,
+    52.2067985534668
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:ac_cma@qr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:brace_know@qrr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:brace_know@qrr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:brace_know@qrr_s2.parquet",
+     "mean_is_hs": 9.582386016845703,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:brace_know@qrr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 212.19711303710938,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    9.582386016845703,
+    9.582386016845703
+   ],
+   "cvar95_is_hs": [
+    48.273780822753906,
+    48.273780822753906
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:brace_know@qrr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:cem@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:cem@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:cem@qr_s4.parquet",
+     "mean_is_hs": 10.711727142333984,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:cem@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 248.00425720214844,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.711727142333984,
+    10.711727142333984
+   ],
+   "cvar95_is_hs": [
+    54.7735710144043,
+    54.7735710144043
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:cem@qr_s4.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:dqn_ars@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:dqn_ars@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:dqn_ars@qr_s2.parquet",
+     "mean_is_hs": 15.630434036254883,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:dqn_ars@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 543.0713500976562,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    15.630434036254883,
+    15.630434036254883
+   ],
+   "cvar95_is_hs": [
+    125.66724395751953,
+    125.66724395751953
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:dqn_ars@qr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:lnac@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair_x/IEX-26/a14/rp_fresh4/run:lnac@qr_s2.parquet",
+   "other_cpu_type_rerun": true,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:lnac@qr_s2.parquet",
+     "mean_is_hs": 21.866256713867188,
+     "max_abs_cost_diff_hs": 224.8268280029297,
+     "orders_diff_gt_1e-3": 4077
+    },
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair_x/IEX-26/a14/rp_fresh4/run:lnac@qr_s2.parquet",
+     "mean_is_hs": 21.003856658935547,
+     "max_abs_cost_diff_hs": 9.1552734375e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:lnac@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 9.1552734375e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 389.60174560546875,
+   "max_abs_hold_diff": 2.384185791015625e-07,
+   "exact": false,
+   "mean_is_hs": [
+    21.003856658935547,
+    21.003854751586914
+   ],
+   "cvar95_is_hs": [
+    115.8973159790039,
+    115.8973159790039
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:lnac@qr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:ppo_ars@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_ars@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_ars@qr_s2.parquet",
+     "mean_is_hs": 10.478052139282227,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:ppo_ars@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 206.69381713867188,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.478052139282227,
+    10.478052139282227
+   ],
+   "cvar95_is_hs": [
+    51.63680648803711,
+    51.63680648803711
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:ppo_ars@qr_s2.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:ppo_cem@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_cem@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_cem@qr_s1.parquet",
+     "mean_is_hs": 10.169832229614258,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:ppo_cem@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 206.69381713867188,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.169832229614258,
+    10.169832229614258
+   ],
+   "cvar95_is_hs": [
+    49.17949295043945,
+    49.17949295043945
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:ppo_cem@qr_s1.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s0.parquet",
+     "mean_is_hs": 10.322961807250977,
+     "max_abs_cost_diff_hs": 3.8623809814453125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 3.8623809814453125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 231.99876403808594,
+   "max_abs_hold_diff": 1.7881393432617188e-07,
+   "exact": false,
+   "mean_is_hs": [
+    10.322961807250977,
+    10.322961807250977
+   ],
+   "cvar95_is_hs": [
+    51.460880279541016,
+    51.460880279541016
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s0.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s4.parquet",
+     "mean_is_hs": 9.289587020874023,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 206.69381713867188,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    9.289587020874023,
+    9.289587020874023
+   ],
+   "cvar95_is_hs": [
+    44.99623107910156,
+    44.99623107910156
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:ppo_cma@qr_s4.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:ppo_ga@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_ga@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:ppo_ga@qr_s1.parquet",
+     "mean_is_hs": 10.436071395874023,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:ppo_ga@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 240.7600555419922,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.436071395874023,
+    10.436071395874023
+   ],
+   "cvar95_is_hs": [
+    51.41852569580078,
+    51.41852569580078
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:ppo_ga@qr_s1.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:stack@qrr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:stack@qrr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:stack@qrr_s3.parquet",
+     "mean_is_hs": 6.4432806968688965,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:stack@qrr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 222.7615509033203,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.4432806968688965,
+    6.4432806968688965
+   ],
+   "cvar95_is_hs": [
+    42.10531234741211,
+    42.10531234741211
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:stack@qrr_s3.counts.json"
+  },
+  "IEX-26/a14/rp_fresh4/run:stack@qrr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:stack@qrr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/IEX-26/a14/rp_fresh4/run:stack@qrr_s4.parquet",
+     "mean_is_hs": 6.479072093963623,
+     "max_abs_cost_diff_hs": 4.57763671875e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/IEX-26/a14/rp_fresh4/run:stack@qrr_s4.parquet",
+   "max_abs_cost_diff_hs": 4.57763671875e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 222.7615509033203,
+   "max_abs_hold_diff": 2.682209014892578e-07,
+   "exact": false,
+   "mean_is_hs": [
+    6.479072093963623,
+    6.479072570800781
+   ],
+   "cvar95_is_hs": [
+    42.79553985595703,
+    42.79553985595703
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh4/run:stack@qrr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/cloneG:ddqn_place@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:ddqn_place@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:ddqn_place@qr_s4.parquet",
+     "mean_is_hs": 3.9687066078186035,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/cloneG:ddqn_place@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 71.97976684570312,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.9687066078186035,
+    3.9687066078186035
+   ],
+   "cvar95_is_hs": [
+    26.260236740112305,
+    26.260236740112305
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/cloneG:ddqn_place@qr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/cloneG:es@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:es@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:es@qr_s0.parquet",
+     "mean_is_hs": 3.1449434757232666,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/cloneG:es@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 37.279457092285156,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.1449434757232666,
+    3.1449434757232666
+   ],
+   "cvar95_is_hs": [
+    15.601232528686523,
+    15.601232528686523
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/cloneG:es@qr_s0.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/cloneG:ppo_es@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:ppo_es@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:ppo_es@qr_s0.parquet",
+     "mean_is_hs": 3.328345775604248,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/cloneG:ppo_es@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 38.24886703491211,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.328345775604248,
+    3.328345775604248
+   ],
+   "cvar95_is_hs": [
+    16.118989944458008,
+    16.118989944458008
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/cloneG:ppo_es@qr_s0.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/cloneG:stack@qr_s9.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:stack@qr_s9.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:stack@qr_s9.parquet",
+     "mean_is_hs": 2.989422082901001,
+     "max_abs_cost_diff_hs": 1.6570091247558594e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/cloneG:stack@qr_s9.parquet",
+   "max_abs_cost_diff_hs": 1.6570091247558594e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 36.44437789916992,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    2.989422082901001,
+    2.989421844482422
+   ],
+   "cvar95_is_hs": [
+    15.220016479492188,
+    15.220016479492188
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/cloneG:stack@qr_s9.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/cloneG:w1c_ft_s1_it150.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:w1c_ft_s1_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/cloneG:w1c_ft_s1_it150.parquet",
+     "mean_is_hs": 2.0619425773620605,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/cloneG:w1c_ft_s1_it150.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 54.474056243896484,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.0619425773620605,
+    2.0619425773620605
+   ],
+   "cvar95_is_hs": [
+    18.89016342163086,
+    18.89016342163086
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/cloneG:w1c_ft_s1_it150.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:a2c_ga@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:a2c_ga@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:a2c_ga@qr_s1.parquet",
+     "mean_is_hs": 3.5462708473205566,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:a2c_ga@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 33.35906219482422,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.5462708473205566,
+    3.5462708473205566
+   ],
+   "cvar95_is_hs": [
+    16.474884033203125,
+    16.474884033203125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:a2c_ga@qr_s1.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:a3@qrr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:a3@qrr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:a3@qrr_s3.parquet",
+     "mean_is_hs": 3.2677698135375977,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:a3@qrr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 37.498077392578125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.2677698135375977,
+    3.2677698135375977
+   ],
+   "cvar95_is_hs": [
+    16.587093353271484,
+    16.587093353271484
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:a3@qrr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:a9_amb@qrr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:a9_amb@qrr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:a9_amb@qrr_s0.parquet",
+     "mean_is_hs": 2.0075459480285645,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:a9_amb@qrr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 56.10577392578125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.0075459480285645,
+    2.0075459480285645
+   ],
+   "cvar95_is_hs": [
+    19.02631187438965,
+    19.02631187438965
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:a9_amb@qrr_s0.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:brace@qrr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:brace@qrr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:brace@qrr_s2.parquet",
+     "mean_is_hs": 4.196419715881348,
+     "max_abs_cost_diff_hs": 5.340576171875e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:brace@qrr_s2.parquet",
+   "max_abs_cost_diff_hs": 5.340576171875e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 65.86761474609375,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    4.196419715881348,
+    4.196419715881348
+   ],
+   "cvar95_is_hs": [
+    23.821231842041016,
+    23.821231842041016
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:brace@qrr_s2.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:brace_know@qrr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:brace_know@qrr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:brace_know@qrr_s4.parquet",
+     "mean_is_hs": 5.462783336639404,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:brace_know@qrr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 78.28458404541016,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    5.462783336639404,
+    5.462783336639404
+   ],
+   "cvar95_is_hs": [
+    32.2354621887207,
+    32.2354621887207
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:brace_know@qrr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:dqn_snes@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:dqn_snes@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:dqn_snes@qr_s2.parquet",
+     "mean_is_hs": 3.213435411453247,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:dqn_snes@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 97.46673583984375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.213435411453247,
+    3.213435411453247
+   ],
+   "cvar95_is_hs": [
+    25.679798126220703,
+    25.679798126220703
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:dqn_snes@qr_s2.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:ga@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:ga@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:ga@qr_s4.parquet",
+     "mean_is_hs": 3.4896860122680664,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:ga@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 51.64426803588867,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.4896860122680664,
+    3.4896860122680664
+   ],
+   "cvar95_is_hs": [
+    17.800825119018555,
+    17.800825119018555
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:ga@qr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:ppo_es@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:ppo_es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:ppo_es@qr_s2.parquet",
+     "mean_is_hs": 3.5173897743225098,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:ppo_es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 34.147605895996094,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.5173897743225098,
+    3.5173897743225098
+   ],
+   "cvar95_is_hs": [
+    16.33715057373047,
+    16.33715057373047
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:ppo_es@qr_s2.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:ppo_snes@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:ppo_snes@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:ppo_snes@qr_s3.parquet",
+     "mean_is_hs": 3.4400999546051025,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:ppo_snes@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 41.953941345214844,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.4400999546051025,
+    3.4400999546051025
+   ],
+   "cvar95_is_hs": [
+    16.22768783569336,
+    16.22768783569336
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:ppo_snes@qr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:stack@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:stack@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:stack@qr_s3.parquet",
+     "mean_is_hs": 2.353330612182617,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:stack@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 50.8604850769043,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.353330612182617,
+    2.353330612182617
+   ],
+   "cvar95_is_hs": [
+    18.06260871887207,
+    18.06260871887207
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:stack@qr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:stack@qr_s6.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:stack@qr_s6.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:stack@qr_s6.parquet",
+     "mean_is_hs": 2.495361328125,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:stack@qr_s6.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 44.056861877441406,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.495361328125,
+    2.495361328125
+   ],
+   "cvar95_is_hs": [
+    17.83043670654297,
+    17.83043670654297
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:stack@qr_s6.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:stack_dr@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:stack_dr@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:stack_dr@qr_s0.parquet",
+     "mean_is_hs": 2.507577896118164,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:stack_dr@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 47.01060485839844,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.507577896118164,
+    2.507577896118164
+   ],
+   "cvar95_is_hs": [
+    17.768535614013672,
+    17.768535614013672
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:stack_dr@qr_s0.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/run:stack_dr@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:stack_dr@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/run:stack_dr@qr_s2.parquet",
+     "mean_is_hs": 2.7137622833251953,
+     "max_abs_cost_diff_hs": 2.4139881134033203e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/run:stack_dr@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 2.4139881134033203e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 53.07653045654297,
+   "max_abs_hold_diff": 2.682209014892578e-07,
+   "exact": false,
+   "mean_is_hs": [
+    2.7137622833251953,
+    2.7137622833251953
+   ],
+   "cvar95_is_hs": [
+    18.24062156677246,
+    18.24062156677246
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/run:stack_dr@qr_s2.counts.json"
+  },
+  "NQ-HO40/a14/rp_ho/trun:w1c_ft_s5_it150.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/trun:w1c_ft_s5_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_ho/trun:w1c_ft_s5_it150.parquet",
+     "mean_is_hs": 2.1720023155212402,
+     "max_abs_cost_diff_hs": 2.1457672119140625e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_ho/trun:w1c_ft_s5_it150.parquet",
+   "max_abs_cost_diff_hs": 2.1457672119140625e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 53.60406494140625,
+   "max_abs_hold_diff": 2.5331974029541016e-07,
+   "exact": false,
+   "mean_is_hs": [
+    2.1720023155212402,
+    2.1720023155212402
+   ],
+   "cvar95_is_hs": [
+    19.107513427734375,
+    19.107513427734375
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_ho/trun:w1c_ft_s5_it150.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s0.parquet",
+     "mean_is_hs": 3.3402295112609863,
+     "max_abs_cost_diff_hs": 3.0517578125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 3.0517578125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 48.322208404541016,
+   "max_abs_hold_diff": 1.862645149230957e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.3402295112609863,
+    3.3402295112609863
+   ],
+   "cvar95_is_hs": [
+    16.949804306030273,
+    16.949804306030273
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s0.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s4.parquet",
+     "mean_is_hs": 3.3405628204345703,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 48.41764831542969,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.3405628204345703,
+    3.3405628204345703
+   ],
+   "cvar95_is_hs": [
+    16.953195571899414,
+    16.953195571899414
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/cloneG:ac_cem@qr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/cloneG:ddqn_place@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:ddqn_place@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:ddqn_place@qr_s1.parquet",
+     "mean_is_hs": 3.20906400680542,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/cloneG:ddqn_place@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 69.96011352539062,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.20906400680542,
+    3.20906400680542
+   ],
+   "cvar95_is_hs": [
+    22.958616256713867,
+    22.958616256713867
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/cloneG:ddqn_place@qr_s1.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/cloneG:ppo_es@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:ppo_es@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:ppo_es@qr_s3.parquet",
+     "mean_is_hs": 3.3144659996032715,
+     "max_abs_cost_diff_hs": 2.6702880859375e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/cloneG:ppo_es@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 2.6702880859375e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 46.893455505371094,
+   "max_abs_hold_diff": 1.7881393432617188e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.3144659996032715,
+    3.3144657611846924
+   ],
+   "cvar95_is_hs": [
+    16.779476165771484,
+    16.779476165771484
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/cloneG:ppo_es@qr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/cloneG:snes@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:snes@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:snes@qr_s1.parquet",
+     "mean_is_hs": 3.156015396118164,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/cloneG:snes@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 44.41616439819336,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.156015396118164,
+    3.156015396118164
+   ],
+   "cvar95_is_hs": [
+    16.179515838623047,
+    16.179515838623047
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/cloneG:snes@qr_s1.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/cloneG:stack@qr_s5.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:stack@qr_s5.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:stack@qr_s5.parquet",
+     "mean_is_hs": 2.3146228790283203,
+     "max_abs_cost_diff_hs": 7.152557373046875e-06,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/cloneG:stack@qr_s5.parquet",
+   "max_abs_cost_diff_hs": 7.152557373046875e-06,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 48.8206901550293,
+   "max_abs_hold_diff": 1.1920928955078125e-07,
+   "exact": false,
+   "mean_is_hs": [
+    2.3146228790283203,
+    2.3146228790283203
+   ],
+   "cvar95_is_hs": [
+    16.29564666748047,
+    16.29564666748047
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/cloneG:stack@qr_s5.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/cloneG:stack_dr@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:stack_dr@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/cloneG:stack_dr@qr_s4.parquet",
+     "mean_is_hs": 2.6886143684387207,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/cloneG:stack_dr@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 46.438114166259766,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.6886143684387207,
+    2.6886143684387207
+   ],
+   "cvar95_is_hs": [
+    15.572880744934082,
+    15.572880744934082
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/cloneG:stack_dr@qr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:a2c_es@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:a2c_es@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:a2c_es@qr_s1.parquet",
+     "mean_is_hs": 3.4210124015808105,
+     "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:a2c_es@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 52.5854606628418,
+   "max_abs_hold_diff": 1.5273690223693848e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.4210124015808105,
+    3.4210124015808105
+   ],
+   "cvar95_is_hs": [
+    16.488418579101562,
+    16.488418579101562
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:a2c_es@qr_s1.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:a2c_snes@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:a2c_snes@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:a2c_snes@qr_s1.parquet",
+     "mean_is_hs": 3.412374496459961,
+     "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:a2c_snes@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 52.5854606628418,
+   "max_abs_hold_diff": 1.5273690223693848e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.412374496459961,
+    3.412374496459961
+   ],
+   "cvar95_is_hs": [
+    16.468006134033203,
+    16.468006134033203
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:a2c_snes@qr_s1.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:a4@qrr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:a4@qrr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:a4@qrr_s4.parquet",
+     "mean_is_hs": 3.2178189754486084,
+     "max_abs_cost_diff_hs": 2.765655517578125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:a4@qrr_s4.parquet",
+   "max_abs_cost_diff_hs": 2.765655517578125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 57.98868942260742,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.2178189754486084,
+    3.2178189754486084
+   ],
+   "cvar95_is_hs": [
+    16.61223793029785,
+    16.61223793029785
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:a4@qrr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:ac_cem@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ac_cem@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ac_cem@qr_s0.parquet",
+     "mean_is_hs": 3.4735569953918457,
+     "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:ac_cem@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 52.02633285522461,
+   "max_abs_hold_diff": 1.5273690223693848e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.4735569953918457,
+    3.473557233810425
+   ],
+   "cvar95_is_hs": [
+    16.93461036682129,
+    16.93461036682129
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:ac_cem@qr_s0.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:ac_cem@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ac_cem@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ac_cem@qr_s1.parquet",
+     "mean_is_hs": 3.4815120697021484,
+     "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:ac_cem@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 44.37846374511719,
+   "max_abs_hold_diff": 1.5273690223693848e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.4815120697021484,
+    3.4815120697021484
+   ],
+   "cvar95_is_hs": [
+    16.98158073425293,
+    16.98158073425293
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:ac_cem@qr_s1.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:ars@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ars@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ars@qr_s3.parquet",
+     "mean_is_hs": 3.367527723312378,
+     "max_abs_cost_diff_hs": 5.245208740234375e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:ars@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 5.245208740234375e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 57.98868942260742,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.367527723312378,
+    3.367527723312378
+   ],
+   "cvar95_is_hs": [
+    16.70656967163086,
+    16.70656967163086
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:ars@qr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:brace_mean@qrr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:brace_mean@qrr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:brace_mean@qrr_s3.parquet",
+     "mean_is_hs": 3.0962672233581543,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:brace_mean@qrr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 57.98868942260742,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.0962672233581543,
+    3.0962672233581543
+   ],
+   "cvar95_is_hs": [
+    16.6434268951416,
+    16.6434268951416
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:brace_mean@qrr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:cem@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:cem@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:cem@qr_s0.parquet",
+     "mean_is_hs": 3.3622615337371826,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:cem@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 57.98868942260742,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.3622615337371826,
+    3.3622615337371826
+   ],
+   "cvar95_is_hs": [
+    16.77686309814453,
+    16.77686309814453
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:cem@qr_s0.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:ddqn_place@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ddqn_place@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ddqn_place@qr_s1.parquet",
+     "mean_is_hs": 4.261399269104004,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:ddqn_place@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 119.11320495605469,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.261399269104004,
+    4.261399269104004
+   ],
+   "cvar95_is_hs": [
+    35.96508026123047,
+    35.96508026123047
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:ddqn_place@qr_s1.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:ppo_snes@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ppo_snes@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:ppo_snes@qr_s0.parquet",
+     "mean_is_hs": 3.390089511871338,
+     "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:ppo_snes@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 57.98868942260742,
+   "max_abs_hold_diff": 1.5273690223693848e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.390089511871338,
+    3.390089511871338
+   ],
+   "cvar95_is_hs": [
+    16.4281063079834,
+    16.4281063079834
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:ppo_snes@qr_s0.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:rambo@qrr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:rambo@qrr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:rambo@qrr_s4.parquet",
+     "mean_is_hs": 5.186220645904541,
+     "max_abs_cost_diff_hs": 7.62939453125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:rambo@qrr_s4.parquet",
+   "max_abs_cost_diff_hs": 7.62939453125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 100.99864959716797,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    5.186220645904541,
+    5.186221122741699
+   ],
+   "cvar95_is_hs": [
+    30.091197967529297,
+    30.091197967529297
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:rambo@qrr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:stack@qr_s5.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:stack@qr_s5.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:stack@qr_s5.parquet",
+     "mean_is_hs": 2.6119909286499023,
+     "max_abs_cost_diff_hs": 2.6226043701171875e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:stack@qr_s5.parquet",
+   "max_abs_cost_diff_hs": 2.6226043701171875e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 62.70603561401367,
+   "max_abs_hold_diff": 1.6391277313232422e-07,
+   "exact": false,
+   "mean_is_hs": [
+    2.6119909286499023,
+    2.6119909286499023
+   ],
+   "cvar95_is_hs": [
+    18.361093521118164,
+    18.361093521118164
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:stack@qr_s5.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:stack_dr@qr_s6.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:stack_dr@qr_s6.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:stack_dr@qr_s6.parquet",
+     "mean_is_hs": 2.644876718521118,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:stack_dr@qr_s6.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 60.555538177490234,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.644876718521118,
+    2.644876718521118
+   ],
+   "cvar95_is_hs": [
+    17.91759490966797,
+    17.91759490966797
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:stack_dr@qr_s6.counts.json"
+  },
+  "NQ-HO40/a14/rp_hob/run:stack_dr@qr_s7.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:stack_dr@qr_s7.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hob/run:stack_dr@qr_s7.parquet",
+     "mean_is_hs": 2.63974666595459,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hob/run:stack_dr@qr_s7.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 57.98868942260742,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.63974666595459,
+    2.63974666595459
+   ],
+   "cvar95_is_hs": [
+    17.813081741333008,
+    17.813081741333008
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hob/run:stack_dr@qr_s7.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/cloneG:ac_cem@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/cloneG:ac_cem@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/cloneG:ac_cem@qr_s1.parquet",
+     "mean_is_hs": 3.3522565364837646,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/cloneG:ac_cem@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 42.095088958740234,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.3522565364837646,
+    3.3522565364837646
+   ],
+   "cvar95_is_hs": [
+    16.665645599365234,
+    16.665645599365234
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/cloneG:ac_cem@qr_s1.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s2.parquet",
+     "mean_is_hs": 3.644763946533203,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 53.637451171875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.644763946533203,
+    3.644763946533203
+   ],
+   "cvar95_is_hs": [
+    19.7177677154541,
+    19.7177677154541
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s2.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s3.parquet",
+     "mean_is_hs": 3.6658551692962646,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 53.72483825683594,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.6658551692962646,
+    3.6658551692962646
+   ],
+   "cvar95_is_hs": [
+    19.842559814453125,
+    19.842559814453125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/cloneG:brace@qrr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/cloneG:ppo_snes@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/cloneG:ppo_snes@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/cloneG:ppo_snes@qr_s4.parquet",
+     "mean_is_hs": 3.3448662757873535,
+     "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/cloneG:ppo_snes@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 2.7894973754882812e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 41.885902404785156,
+   "max_abs_hold_diff": 1.6391277313232422e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.3448662757873535,
+    3.3448662757873535
+   ],
+   "cvar95_is_hs": [
+    16.5560245513916,
+    16.5560245513916
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/cloneG:ppo_snes@qr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/run:a2c_ars@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:a2c_ars@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:a2c_ars@qr_s2.parquet",
+     "mean_is_hs": 3.4509477615356445,
+     "max_abs_cost_diff_hs": 5.7697296142578125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/run:a2c_ars@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 5.7697296142578125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 40.99323272705078,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.4509477615356445,
+    3.4509477615356445
+   ],
+   "cvar95_is_hs": [
+    16.63855743408203,
+    16.63855743408203
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/run:a2c_ars@qr_s2.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/run:a2c_cem@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:a2c_cem@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:a2c_cem@qr_s2.parquet",
+     "mean_is_hs": 3.4905638694763184,
+     "max_abs_cost_diff_hs": 5.7697296142578125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/run:a2c_cem@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 5.7697296142578125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 42.23843765258789,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.4905638694763184,
+    3.4905638694763184
+   ],
+   "cvar95_is_hs": [
+    16.84229278564453,
+    16.84229278564453
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/run:a2c_cem@qr_s2.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/run:brace_lik@qrr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:brace_lik@qrr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:brace_lik@qrr_s2.parquet",
+     "mean_is_hs": 4.333893299102783,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/run:brace_lik@qrr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 64.8292236328125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.333893299102783,
+    4.333893299102783
+   ],
+   "cvar95_is_hs": [
+    24.796754837036133,
+    24.796754837036133
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/run:brace_lik@qrr_s2.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/run:ddqn_place@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:ddqn_place@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:ddqn_place@qr_s3.parquet",
+     "mean_is_hs": 3.1232621669769287,
+     "max_abs_cost_diff_hs": 6.020069122314453e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/run:ddqn_place@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 6.020069122314453e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 90.443115234375,
+   "max_abs_hold_diff": 1.7881393432617188e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.1232621669769287,
+    3.1232621669769287
+   ],
+   "cvar95_is_hs": [
+    27.922147750854492,
+    27.922147750854492
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/run:ddqn_place@qr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s3.parquet",
+     "mean_is_hs": 2.2036070823669434,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 77.16558837890625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.2036070823669434,
+    2.2036070823669434
+   ],
+   "cvar95_is_hs": [
+    17.69807243347168,
+    17.69807243347168
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s3.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s4.parquet",
+     "mean_is_hs": 2.795797824859619,
+     "max_abs_cost_diff_hs": 6.866455078125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 6.866455078125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 82.61322784423828,
+   "max_abs_hold_diff": 2.086162567138672e-07,
+   "exact": false,
+   "mean_is_hs": [
+    2.795797824859619,
+    2.795797824859619
+   ],
+   "cvar95_is_hs": [
+    20.253692626953125,
+    20.253692626953125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/run:dqn_es@qr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s4.parquet",
+     "mean_is_hs": 2.925421714782715,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 46.144203186035156,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    2.925421714782715,
+    2.925421714782715
+   ],
+   "cvar95_is_hs": [
+    16.652793884277344,
+    16.652793884277344
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s4.counts.json"
+  },
+  "NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s9.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s9.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s9.parquet",
+     "mean_is_hs": 3.2525522708892822,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s9.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 46.144203186035156,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.2525522708892822,
+    3.2525522708892822
+   ],
+   "cvar95_is_hs": [
+    16.341129302978516,
+    16.341129302978516
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ-HO40/a14/rp_hoc/run:stack_dr@qr_s9.counts.json"
+  },
+  "NQ/a14/rp_nq/cloneG:mopo@qrr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/cloneG:mopo@qrr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/cloneG:mopo@qrr_s2.parquet",
+     "mean_is_hs": 3.320908546447754,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/cloneG:mopo@qrr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 114.00325775146484,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.320908546447754,
+    3.320908546447754
+   ],
+   "cvar95_is_hs": [
+    30.113353729248047,
+    30.113353729248047
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/cloneG:mopo@qrr_s2.counts.json"
+  },
+  "NQ/a14/rp_nq/run:a11@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a11@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a11@qr_s4.parquet",
+     "mean_is_hs": 5.509668350219727,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:a11@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 105.15008544921875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    5.509668350219727,
+    5.509668350219727
+   ],
+   "cvar95_is_hs": [
+    31.393526077270508,
+    31.393526077270508
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:a11@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nq/run:a2c_cem@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a2c_cem@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a2c_cem@qr_s1.parquet",
+     "mean_is_hs": 7.180444240570068,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:a2c_cem@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 115.23800659179688,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.180444240570068,
+    7.180444240570068
+   ],
+   "cvar95_is_hs": [
+    34.988807678222656,
+    34.988807678222656
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:a2c_cem@qr_s1.counts.json"
+  },
+  "NQ/a14/rp_nq/run:a2c_cem@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a2c_cem@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a2c_cem@qr_s4.parquet",
+     "mean_is_hs": 7.087919235229492,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:a2c_cem@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 112.54402160644531,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.087919235229492,
+    7.087919235229492
+   ],
+   "cvar95_is_hs": [
+    34.09063720703125,
+    34.09063720703125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:a2c_cem@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nq/run:a2c_cma@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a2c_cma@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a2c_cma@qr_s0.parquet",
+     "mean_is_hs": 7.105813503265381,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:a2c_cma@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 112.54402160644531,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.105813503265381,
+    7.105813503265381
+   ],
+   "cvar95_is_hs": [
+    34.597450256347656,
+    34.597450256347656
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:a2c_cma@qr_s0.counts.json"
+  },
+  "NQ/a14/rp_nq/run:a4@qrr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a4@qrr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a4@qrr_s0.parquet",
+     "mean_is_hs": 6.034748077392578,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:a4@qrr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 100.70053100585938,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.034748077392578,
+    6.034748077392578
+   ],
+   "cvar95_is_hs": [
+    31.2353515625,
+    31.2353515625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:a4@qrr_s0.counts.json"
+  },
+  "NQ/a14/rp_nq/run:a4@qrr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a4@qrr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a4@qrr_s1.parquet",
+     "mean_is_hs": 5.199729919433594,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:a4@qrr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 119.76727294921875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    5.199729919433594,
+    5.199729919433594
+   ],
+   "cvar95_is_hs": [
+    33.808135986328125,
+    33.808135986328125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:a4@qrr_s1.counts.json"
+  },
+  "NQ/a14/rp_nq/run:a4_es@qrr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a4_es@qrr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:a4_es@qrr_s3.parquet",
+     "mean_is_hs": 6.439777374267578,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:a4_es@qrr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 110.8926773071289,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.439777374267578,
+    6.439777374267578
+   ],
+   "cvar95_is_hs": [
+    30.025074005126953,
+    30.025074005126953
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:a4_es@qrr_s3.counts.json"
+  },
+  "NQ/a14/rp_nq/run:ac_ga@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:ac_ga@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:ac_ga@qr_s4.parquet",
+     "mean_is_hs": 7.300038814544678,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:ac_ga@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 213.27685546875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.300038814544678,
+    7.300038814544678
+   ],
+   "cvar95_is_hs": [
+    36.393795013427734,
+    36.393795013427734
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:ac_ga@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nq/run:ac_lo@qrr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:ac_lo@qrr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:ac_lo@qrr_s0.parquet",
+     "mean_is_hs": 6.103719711303711,
+     "max_abs_cost_diff_hs": 5.14984130859375e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:ac_lo@qrr_s0.parquet",
+   "max_abs_cost_diff_hs": 5.14984130859375e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 96.7416000366211,
+   "max_abs_hold_diff": 2.0116567611694336e-07,
+   "exact": false,
+   "mean_is_hs": [
+    6.103719711303711,
+    6.103719711303711
+   ],
+   "cvar95_is_hs": [
+    35.15865707397461,
+    35.15865707397461
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:ac_lo@qrr_s0.counts.json"
+  },
+  "NQ/a14/rp_nq/run:ars@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:ars@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:ars@qr_s1.parquet",
+     "mean_is_hs": 6.343782424926758,
+     "max_abs_cost_diff_hs": 5.054473876953125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:ars@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 5.054473876953125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 110.81299591064453,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    6.343782424926758,
+    6.343782424926758
+   ],
+   "cvar95_is_hs": [
+    31.2862548828125,
+    31.2862548828125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:ars@qr_s1.counts.json"
+  },
+  "NQ/a14/rp_nq/run:dqn_snes@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:dqn_snes@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:dqn_snes@qr_s0.parquet",
+     "mean_is_hs": 4.624013900756836,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:dqn_snes@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 120.24578094482422,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.624013900756836,
+    4.624013900756836
+   ],
+   "cvar95_is_hs": [
+    29.935321807861328,
+    29.935321807861328
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:dqn_snes@qr_s0.counts.json"
+  },
+  "NQ/a14/rp_nq/run:es@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:es@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:es@qr_s1.parquet",
+     "mean_is_hs": 3.793997287750244,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:es@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 111.54216003417969,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.793997287750244,
+    3.793997287750244
+   ],
+   "cvar95_is_hs": [
+    33.481475830078125,
+    33.481475830078125
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:es@qr_s1.counts.json"
+  },
+  "NQ/a14/rp_nq/run:es@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:es@qr_s2.parquet",
+     "mean_is_hs": 6.6988983154296875,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 110.81299591064453,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.6988983154296875,
+    6.6988983154296875
+   ],
+   "cvar95_is_hs": [
+    31.027616500854492,
+    31.027616500854492
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:es@qr_s2.counts.json"
+  },
+  "NQ/a14/rp_nq/run:ga@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:ga@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:ga@qr_s2.parquet",
+     "mean_is_hs": 7.04998779296875,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:ga@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 147.7010498046875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.04998779296875,
+    7.04998779296875
+   ],
+   "cvar95_is_hs": [
+    35.66696548461914,
+    35.66696548461914
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:ga@qr_s2.counts.json"
+  },
+  "NQ/a14/rp_nq/run:lnac@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair_x/NQ/a14/rp_nq/run:lnac@qr_s3.parquet",
+   "other_cpu_type_rerun": true,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:lnac@qr_s3.parquet",
+     "mean_is_hs": 10.408788681030273,
+     "max_abs_cost_diff_hs": 4.634521484375,
+     "orders_diff_gt_1e-3": 4073
+    },
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair_x/NQ/a14/rp_nq/run:lnac@qr_s3.parquet",
+     "mean_is_hs": 10.197077751159668,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:lnac@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 169.85260009765625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    10.197077751159668,
+    10.197077751159668
+   ],
+   "cvar95_is_hs": [
+    61.67245864868164,
+    61.67245864868164
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:lnac@qr_s3.counts.json"
+  },
+  "NQ/a14/rp_nq/run:mopo@qrr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:mopo@qrr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/run:mopo@qrr_s1.parquet",
+     "mean_is_hs": 3.506574869155884,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/run:mopo@qrr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 104.1760482788086,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.506574869155884,
+    3.506574869155884
+   ],
+   "cvar95_is_hs": [
+    32.162078857421875,
+    32.162078857421875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:mopo@qrr_s1.counts.json"
+  },
+  "NQ/a14/rp_nq/trun:ov_mmm_snes_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/trun:ov_mmm_snes_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/trun:ov_mmm_snes_s0.parquet",
+     "mean_is_hs": 7.018655776977539,
+     "max_abs_cost_diff_hs": 4.76837158203125e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/trun:ov_mmm_snes_s0.parquet",
+   "max_abs_cost_diff_hs": 4.76837158203125e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 105.07740020751953,
+   "max_abs_hold_diff": 1.3783574104309082e-07,
+   "exact": false,
+   "mean_is_hs": [
+    7.018655776977539,
+    7.018655776977539
+   ],
+   "cvar95_is_hs": [
+    34.49117660522461,
+    34.49117660522461
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/trun:ov_mmm_snes_s0.counts.json"
+  },
+  "NQ/a14/rp_nq/trun:ov_mmm_snes_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/trun:ov_mmm_snes_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/trun:ov_mmm_snes_s1.parquet",
+     "mean_is_hs": 6.964933395385742,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/trun:ov_mmm_snes_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 99.80891418457031,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.964933395385742,
+    6.964933395385742
+   ],
+   "cvar95_is_hs": [
+    34.37038040161133,
+    34.37038040161133
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/trun:ov_mmm_snes_s1.counts.json"
+  },
+  "NQ/a14/rp_nq/trun:ov_mmm_snes_s6.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/trun:ov_mmm_snes_s6.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nq/trun:ov_mmm_snes_s6.parquet",
+     "mean_is_hs": 7.287927627563477,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nq/trun:ov_mmm_snes_s6.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 110.58745574951172,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.287927627563477,
+    7.287927627563477
+   ],
+   "cvar95_is_hs": [
+    34.935997009277344,
+    34.935997009277344
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/trun:ov_mmm_snes_s6.counts.json"
+  },
+  "NQ/a14/rp_nqb/cloneG:ac_cem@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:ac_cem@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:ac_cem@qr_s2.parquet",
+     "mean_is_hs": 6.845625877380371,
+     "max_abs_cost_diff_hs": 2.574920654296875e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/cloneG:ac_cem@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 2.574920654296875e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 105.4361801147461,
+   "max_abs_hold_diff": 1.6391277313232422e-07,
+   "exact": false,
+   "mean_is_hs": [
+    6.845625877380371,
+    6.845625877380371
+   ],
+   "cvar95_is_hs": [
+    34.86356735229492,
+    34.86356735229492
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/cloneG:ac_cem@qr_s2.counts.json"
+  },
+  "NQ/a14/rp_nqb/cloneG:ppo_es@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:ppo_es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:ppo_es@qr_s2.parquet",
+     "mean_is_hs": 6.835411071777344,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/cloneG:ppo_es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 106.5737533569336,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.835411071777344,
+    6.835411071777344
+   ],
+   "cvar95_is_hs": [
+    34.556278228759766,
+    34.556278228759766
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/cloneG:ppo_es@qr_s2.counts.json"
+  },
+  "NQ/a14/rp_nqb/cloneG:ppo_snes@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:ppo_snes@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:ppo_snes@qr_s0.parquet",
+     "mean_is_hs": 6.8224778175354,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/cloneG:ppo_snes@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 106.87920379638672,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.8224778175354,
+    6.8224778175354
+   ],
+   "cvar95_is_hs": [
+    34.50798034667969,
+    34.50798034667969
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/cloneG:ppo_snes@qr_s0.counts.json"
+  },
+  "NQ/a14/rp_nqb/cloneG:snes@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:snes@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:snes@qr_s4.parquet",
+     "mean_is_hs": 6.362493991851807,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/cloneG:snes@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 98.6826171875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.362493991851807,
+    6.362493991851807
+   ],
+   "cvar95_is_hs": [
+    32.73336410522461,
+    32.73336410522461
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/cloneG:snes@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nqb/cloneG:stack_dr@qr_s7.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:stack_dr@qr_s7.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:stack_dr@qr_s7.parquet",
+     "mean_is_hs": 4.666053295135498,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/cloneG:stack_dr@qr_s7.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 102.30982971191406,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.666053295135498,
+    4.666053295135498
+   ],
+   "cvar95_is_hs": [
+    29.92511558532715,
+    29.92511558532715
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/cloneG:stack_dr@qr_s7.counts.json"
+  },
+  "NQ/a14/rp_nqb/cloneG:w1c_ft_s6_it150.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:w1c_ft_s6_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/cloneG:w1c_ft_s6_it150.parquet",
+     "mean_is_hs": 3.860405445098877,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/cloneG:w1c_ft_s6_it150.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 131.15008544921875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.860405445098877,
+    3.860405445098877
+   ],
+   "cvar95_is_hs": [
+    31.392642974853516,
+    31.392642974853516
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/cloneG:w1c_ft_s6_it150.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:a11@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:a11@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:a11@qr_s1.parquet",
+     "mean_is_hs": 6.985813617706299,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:a11@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 143.10299682617188,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.985813617706299,
+    6.985813617706299
+   ],
+   "cvar95_is_hs": [
+    37.46907043457031,
+    37.46907043457031
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:a11@qr_s1.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:a2c_cma@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:a2c_cma@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:a2c_cma@qr_s4.parquet",
+     "mean_is_hs": 7.09091329574585,
+     "max_abs_cost_diff_hs": 5.716085433959961e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:a2c_cma@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 5.716085433959961e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 107.03472900390625,
+   "max_abs_hold_diff": 1.6391277313232422e-07,
+   "exact": false,
+   "mean_is_hs": [
+    7.09091329574585,
+    7.09091329574585
+   ],
+   "cvar95_is_hs": [
+    34.77806091308594,
+    34.7780647277832
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:a2c_cma@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:ac_cem@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:ac_cem@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:ac_cem@qr_s3.parquet",
+     "mean_is_hs": 7.1817216873168945,
+     "max_abs_cost_diff_hs": 7.164478302001953e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:ac_cem@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 7.164478302001953e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 98.4171371459961,
+   "max_abs_hold_diff": 1.6391277313232422e-07,
+   "exact": false,
+   "mean_is_hs": [
+    7.1817216873168945,
+    7.1817216873168945
+   ],
+   "cvar95_is_hs": [
+    35.8908805847168,
+    35.8908805847168
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:ac_cem@qr_s3.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:ac_es@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:ac_es@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:ac_es@qr_s4.parquet",
+     "mean_is_hs": 7.412850379943848,
+     "max_abs_cost_diff_hs": 5.716085433959961e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:ac_es@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 5.716085433959961e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 109.77499389648438,
+   "max_abs_hold_diff": 1.6391277313232422e-07,
+   "exact": false,
+   "mean_is_hs": [
+    7.412850379943848,
+    7.412850379943848
+   ],
+   "cvar95_is_hs": [
+    36.369239807128906,
+    36.369239807128906
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:ac_es@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:brace@qrr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:brace@qrr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:brace@qrr_s0.parquet",
+     "mean_is_hs": 9.350940704345703,
+     "max_abs_cost_diff_hs": 6.4849853515625e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:brace@qrr_s0.parquet",
+   "max_abs_cost_diff_hs": 6.4849853515625e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 250.47354125976562,
+   "max_abs_hold_diff": 1.7881393432617188e-07,
+   "exact": false,
+   "mean_is_hs": [
+    9.350940704345703,
+    9.350939750671387
+   ],
+   "cvar95_is_hs": [
+    55.38018035888672,
+    55.38018035888672
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:brace@qrr_s0.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:brace_mean@qrr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:brace_mean@qrr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:brace_mean@qrr_s2.parquet",
+     "mean_is_hs": 6.34906005859375,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:brace_mean@qrr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 92.26715087890625,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.34906005859375,
+    6.34906005859375
+   ],
+   "cvar95_is_hs": [
+    33.08487319946289,
+    33.08487319946289
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:brace_mean@qrr_s2.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:ddqn_place@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:ddqn_place@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:ddqn_place@qr_s4.parquet",
+     "mean_is_hs": 11.02783203125,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:ddqn_place@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 359.8053283691406,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    11.02783203125,
+    11.02783203125
+   ],
+   "cvar95_is_hs": [
+    79.64620971679688,
+    79.64620971679688
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:ddqn_place@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:pov@qrr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair_x/NQ/a14/rp_nqb/run:pov@qrr_s0.parquet",
+   "other_cpu_type_rerun": true,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:pov@qrr_s0.parquet",
+     "mean_is_hs": 13.471378326416016,
+     "max_abs_cost_diff_hs": 1.2591629028320312,
+     "orders_diff_gt_1e-3": 1
+    },
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair_x/NQ/a14/rp_nqb/run:pov@qrr_s0.parquet",
+     "mean_is_hs": 13.471686363220215,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:pov@qrr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 297.7923583984375,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    13.471686363220215,
+    13.471686363220215
+   ],
+   "cvar95_is_hs": [
+    89.70262908935547,
+    89.70262908935547
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:pov@qrr_s0.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:ppo_cem@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:ppo_cem@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:ppo_cem@qr_s0.parquet",
+     "mean_is_hs": 7.232004642486572,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:ppo_cem@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 109.77499389648438,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.232004642486572,
+    7.232004642486572
+   ],
+   "cvar95_is_hs": [
+    36.1585807800293,
+    36.1585807800293
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:ppo_cem@qr_s0.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:stack_dr@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:stack_dr@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:stack_dr@qr_s3.parquet",
+     "mean_is_hs": 5.480900764465332,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:stack_dr@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 97.27706909179688,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    5.480900764465332,
+    5.480900764465332
+   ],
+   "cvar95_is_hs": [
+    31.34340476989746,
+    31.34340476989746
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:stack_dr@qr_s3.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:stack_dr@qr_s5.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:stack_dr@qr_s5.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:stack_dr@qr_s5.parquet",
+     "mean_is_hs": 6.265005588531494,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:stack_dr@qr_s5.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 80.5594482421875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.265005588531494,
+    6.265005588531494
+   ],
+   "cvar95_is_hs": [
+    30.799211502075195,
+    30.799211502075195
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:stack_dr@qr_s5.counts.json"
+  },
+  "NQ/a14/rp_nqb/run:stack_dr@qr_s8.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:stack_dr@qr_s8.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqb/run:stack_dr@qr_s8.parquet",
+     "mean_is_hs": 4.353625774383545,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqb/run:stack_dr@qr_s8.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 135.98245239257812,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.353625774383545,
+    4.353625774383545
+   ],
+   "cvar95_is_hs": [
+    33.530941009521484,
+    33.530941009521484
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqb/run:stack_dr@qr_s8.counts.json"
+  },
+  "NQ/a14/rp_nqc/cloneG:ac_cem@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:ac_cem@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:ac_cem@qr_s3.parquet",
+     "mean_is_hs": 6.525457859039307,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/cloneG:ac_cem@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 55.79697799682617,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.525457859039307,
+    6.525457859039307
+   ],
+   "cvar95_is_hs": [
+    31.777082443237305,
+    31.777082443237305
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/cloneG:ac_cem@qr_s3.counts.json"
+  },
+  "NQ/a14/rp_nqc/cloneG:ddqn_place@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:ddqn_place@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:ddqn_place@qr_s4.parquet",
+     "mean_is_hs": 6.322413444519043,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/cloneG:ddqn_place@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 159.0029754638672,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.322413444519043,
+    6.322413444519043
+   ],
+   "cvar95_is_hs": [
+    39.58927917480469,
+    39.58927917480469
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/cloneG:ddqn_place@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nqc/cloneG:stack@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:stack@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:stack@qr_s1.parquet",
+     "mean_is_hs": 4.584415435791016,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/cloneG:stack@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 88.45702362060547,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.584415435791016,
+    4.584415435791016
+   ],
+   "cvar95_is_hs": [
+    26.371826171875,
+    26.371826171875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/cloneG:stack@qr_s1.counts.json"
+  },
+  "NQ/a14/rp_nqc/cloneG:stack@qr_s7.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:stack@qr_s7.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:stack@qr_s7.parquet",
+     "mean_is_hs": 5.612248420715332,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/cloneG:stack@qr_s7.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 65.61156463623047,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    5.612248420715332,
+    5.612248420715332
+   ],
+   "cvar95_is_hs": [
+    27.9412784576416,
+    27.9412784576416
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/cloneG:stack@qr_s7.counts.json"
+  },
+  "NQ/a14/rp_nqc/cloneG:stack@qr_s9.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:stack@qr_s9.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:stack@qr_s9.parquet",
+     "mean_is_hs": 5.807316780090332,
+     "max_abs_cost_diff_hs": 2.658367156982422e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/cloneG:stack@qr_s9.parquet",
+   "max_abs_cost_diff_hs": 2.658367156982422e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 64.20732116699219,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    5.807316780090332,
+    5.807316780090332
+   ],
+   "cvar95_is_hs": [
+    28.68142318725586,
+    28.68142318725586
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/cloneG:stack@qr_s9.counts.json"
+  },
+  "NQ/a14/rp_nqc/cloneG:w1c_ft_s7_it150.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:w1c_ft_s7_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/cloneG:w1c_ft_s7_it150.parquet",
+     "mean_is_hs": 3.656151294708252,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/cloneG:w1c_ft_s7_it150.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 120.87340545654297,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    3.656151294708252,
+    3.656151294708252
+   ],
+   "cvar95_is_hs": [
+    29.287673950195312,
+    29.287673950195312
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/cloneG:w1c_ft_s7_it150.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:a2c_es@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:a2c_es@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:a2c_es@qr_s2.parquet",
+     "mean_is_hs": 7.157254219055176,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:a2c_es@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 63.521514892578125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.157254219055176,
+    7.157254219055176
+   ],
+   "cvar95_is_hs": [
+    33.43770980834961,
+    33.43770980834961
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:a2c_es@qr_s2.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:ac_cem@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:ac_cem@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:ac_cem@qr_s2.parquet",
+     "mean_is_hs": 7.025165557861328,
+     "max_abs_cost_diff_hs": 5.4836273193359375e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:ac_cem@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 5.4836273193359375e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 59.86172866821289,
+   "max_abs_hold_diff": 1.4901161193847656e-07,
+   "exact": false,
+   "mean_is_hs": [
+    7.025165557861328,
+    7.025165557861328
+   ],
+   "cvar95_is_hs": [
+    32.569461822509766,
+    32.569461822509766
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:ac_cem@qr_s2.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:ac_cem@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:ac_cem@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:ac_cem@qr_s4.parquet",
+     "mean_is_hs": 7.1494140625,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:ac_cem@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 61.568050384521484,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.1494140625,
+    7.1494140625
+   ],
+   "cvar95_is_hs": [
+    33.23525619506836,
+    33.23525619506836
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:ac_cem@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:dqn_cem@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:dqn_cem@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:dqn_cem@qr_s4.parquet",
+     "mean_is_hs": 7.025912284851074,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:dqn_cem@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 170.2935333251953,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.025912284851074,
+    7.025912284851074
+   ],
+   "cvar95_is_hs": [
+    51.14530563354492,
+    51.14530563354492
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:dqn_cem@qr_s4.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:ppo_snes@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:ppo_snes@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:ppo_snes@qr_s3.parquet",
+     "mean_is_hs": 6.803180694580078,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:ppo_snes@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 63.40795135498047,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.803180694580078,
+    6.803180694580078
+   ],
+   "cvar95_is_hs": [
+    31.562084197998047,
+    31.562084197998047
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:ppo_snes@qr_s3.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:stack@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:stack@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:stack@qr_s3.parquet",
+     "mean_is_hs": 4.492474555969238,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:stack@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 118.13347625732422,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.492474555969238,
+    4.492474555969238
+   ],
+   "cvar95_is_hs": [
+    29.69268035888672,
+    29.69268035888672
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:stack@qr_s3.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:stack@qr_s6.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:stack@qr_s6.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:stack@qr_s6.parquet",
+     "mean_is_hs": 4.7520575523376465,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:stack@qr_s6.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 75.81119537353516,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    4.7520575523376465,
+    4.7520575523376465
+   ],
+   "cvar95_is_hs": [
+    29.463642120361328,
+    29.463642120361328
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:stack@qr_s6.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:stack_dr@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:stack_dr@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:stack_dr@qr_s0.parquet",
+     "mean_is_hs": 4.733778953552246,
+     "max_abs_cost_diff_hs": 2.777576446533203e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:stack_dr@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 2.777576446533203e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 72.1844711303711,
+   "max_abs_hold_diff": 1.7881393432617188e-07,
+   "exact": false,
+   "mean_is_hs": [
+    4.733778953552246,
+    4.733778953552246
+   ],
+   "cvar95_is_hs": [
+    30.213550567626953,
+    30.21355438232422
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:stack_dr@qr_s0.counts.json"
+  },
+  "NQ/a14/rp_nqc/run:stack_dr@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:stack_dr@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/run:stack_dr@qr_s2.parquet",
+     "mean_is_hs": 5.168423175811768,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/run:stack_dr@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 123.42638397216797,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    5.168423175811768,
+    5.168423175811768
+   ],
+   "cvar95_is_hs": [
+    31.44550895690918,
+    31.44550895690918
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/run:stack_dr@qr_s2.counts.json"
+  },
+  "NQ/a14/rp_nqc/trun:w1c_ft_s2_it150.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/trun:w1c_ft_s2_it150.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/NQ/a14/rp_nqc/trun:w1c_ft_s2_it150.parquet",
+     "mean_is_hs": 3.908320903778076,
+     "max_abs_cost_diff_hs": 2.86102294921875e-05,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/NQ/a14/rp_nqc/trun:w1c_ft_s2_it150.parquet",
+   "max_abs_cost_diff_hs": 2.86102294921875e-05,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 113.5528335571289,
+   "max_abs_hold_diff": 2.086162567138672e-07,
+   "exact": false,
+   "mean_is_hs": [
+    3.908320903778076,
+    3.908320903778076
+   ],
+   "cvar95_is_hs": [
+    30.548830032348633,
+    30.548830032348633
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nqc/trun:w1c_ft_s2_it150.counts.json"
+  },
+  "PSX/a14/rp_psxb/run:ddqn_mo@qr_s0.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:ddqn_mo@qr_s0.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:ddqn_mo@qr_s0.parquet",
+     "mean_is_hs": 9.836983680725098,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/PSX/a14/rp_psxb/run:ddqn_mo@qr_s0.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 682.944091796875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    9.836983680725098,
+    9.836983680725098
+   ],
+   "cvar95_is_hs": [
+    153.13436889648438,
+    153.13436889648438
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/PSX/a14/rp_psxb/run:ddqn_mo@qr_s0.counts.json"
+  },
+  "PSX/a14/rp_psxb/run:dqn_cem@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:dqn_cem@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:dqn_cem@qr_s2.parquet",
+     "mean_is_hs": 9.533513069152832,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/PSX/a14/rp_psxb/run:dqn_cem@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 682.944091796875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    9.533513069152832,
+    9.533513069152832
+   ],
+   "cvar95_is_hs": [
+    153.03025817871094,
+    153.03025817871094
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/PSX/a14/rp_psxb/run:dqn_cem@qr_s2.counts.json"
+  },
+  "PSX/a14/rp_psxb/run:dqn_cem@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:dqn_cem@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:dqn_cem@qr_s3.parquet",
+     "mean_is_hs": 7.730450630187988,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/PSX/a14/rp_psxb/run:dqn_cem@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 682.944091796875,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    7.730450630187988,
+    7.730450630187988
+   ],
+   "cvar95_is_hs": [
+    131.22769165039062,
+    131.22769165039062
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/PSX/a14/rp_psxb/run:dqn_cem@qr_s3.counts.json"
+  },
+  "PSX/a14/rp_psxb/run:ppo_cma@qr_s2.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:ppo_cma@qr_s2.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:ppo_cma@qr_s2.parquet",
+     "mean_is_hs": 6.506049156188965,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/PSX/a14/rp_psxb/run:ppo_cma@qr_s2.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 522.4533081054688,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.506049156188965,
+    6.506049156188965
+   ],
+   "cvar95_is_hs": [
+    83.4125747680664,
+    83.4125747680664
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/PSX/a14/rp_psxb/run:ppo_cma@qr_s2.counts.json"
+  },
+  "PSX/a14/rp_psxb/run:ppo_cma@qr_s3.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:ppo_cma@qr_s3.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxb/run:ppo_cma@qr_s3.parquet",
+     "mean_is_hs": 5.24619197845459,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/PSX/a14/rp_psxb/run:ppo_cma@qr_s3.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 478.1242980957031,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    5.24619197845459,
+    5.24619197845459
+   ],
+   "cvar95_is_hs": [
+    61.14361572265625,
+    61.14361572265625
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/PSX/a14/rp_psxb/run:ppo_cma@qr_s3.counts.json"
+  },
+  "PSX/a14/rp_psxc/run:ac_ga@qr_s4.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxc/run:ac_ga@qr_s4.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxc/run:ac_ga@qr_s4.parquet",
+     "mean_is_hs": 6.453639984130859,
+     "max_abs_cost_diff_hs": 0.0,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/PSX/a14/rp_psxc/run:ac_ga@qr_s4.parquet",
+   "max_abs_cost_diff_hs": 0.0,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 560.4639892578125,
+   "max_abs_hold_diff": 0.0,
+   "exact": true,
+   "mean_is_hs": [
+    6.453639984130859,
+    6.453639984130859
+   ],
+   "cvar95_is_hs": [
+    83.2451171875,
+    83.2451171875
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/PSX/a14/rp_psxc/run:ac_ga@qr_s4.counts.json"
+  },
+  "PSX/a14/rp_psxc/run:ars@qr_s1.parquet": {
+   "status": "reproduces",
+   "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxc/run:ars@qr_s1.parquet",
+   "other_cpu_type_rerun": false,
+   "tried": [
+    {
+     "rerun": "/users/home/s24124/ub_fallback/counts_repair/PSX/a14/rp_psxc/run:ars@qr_s1.parquet",
+     "mean_is_hs": 5.631641387939453,
+     "max_abs_cost_diff_hs": 3.814697265625e-06,
+     "orders_diff_gt_1e-3": 0
+    }
+   ],
+   "stored": "/wd/users/s24124/brace_v3/out/BENCH/PSX/a14/rp_psxc/run:ars@qr_s1.parquet",
+   "max_abs_cost_diff_hs": 3.814697265625e-06,
+   "orders_diff_gt_1e-3": 0,
+   "max_abs_cost_hs": 574.5341796875,
+   "max_abs_hold_diff": 1.341104507446289e-07,
+   "exact": false,
+   "mean_is_hs": [
+    5.631641387939453,
+    5.631641387939453
+   ],
+   "cvar95_is_hs": [
+    70.39668273925781,
+    70.39668273925781
+   ],
+   "counts_placed": "/users/home/s24124/ub_fallback/BENCH/PSX/a14/rp_psxc/run:ars@qr_s1.counts.json"
+  }
+ }
+}

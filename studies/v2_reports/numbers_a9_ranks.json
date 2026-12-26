@@ -1,0 +1,143 @@
+{
+ "spearman_sim_vs_replay": {
+  "Test": {
+   "mean": -0.636,
+   "cvar": 0.775,
+   "methods": 63
+  },
+  "Later test": {
+   "mean": 0.845,
+   "cvar": 0.807,
+   "methods": 63
+  },
+  "Held-out stocks": {
+   "mean": -0.794,
+   "cvar": 0.866,
+   "methods": 63
+  },
+  "Untouched, test": {
+   "mean": 0.35,
+   "cvar": 0.934,
+   "methods": 63
+  },
+  "Untouched, later": {
+   "mean": -0.535,
+   "cvar": 0.951,
+   "methods": 63
+  },
+  "Forty stocks, test": {
+   "mean": 0.46,
+   "cvar": 0.952,
+   "methods": 63
+  },
+  "Forty stocks, later": {
+   "mean": 0.28,
+   "cvar": 0.962,
+   "methods": 63
+  },
+  "IEX, test": {
+   "mean": 0.386,
+   "cvar": 0.877,
+   "methods": 63
+  },
+  "IEX, later": {
+   "mean": 0.166,
+   "cvar": 0.907,
+   "methods": 63
+  },
+  "CHI-X": {
+   "mean": 0.002,
+   "cvar": 0.962,
+   "methods": 63
+  },
+  "LOBSTER 2012": {
+   "mean": -0.21,
+   "cvar": 0.926,
+   "methods": 63
+  }
+ },
+ "top10_replay_mean": [
+  [
+   "mopo",
+   11.363636363636363
+  ],
+  [
+   "a9_amb",
+   12.181818181818182
+  ],
+  [
+   "twap",
+   12.181818181818182
+  ],
+  [
+   "vwap",
+   12.181818181818182
+  ],
+  [
+   "ac_lo_imb",
+   13.545454545454545
+  ],
+  [
+   "best_expert",
+   13.636363636363637
+  ],
+  [
+   "ac_cal",
+   13.636363636363637
+  ],
+  [
+   "ac_budget",
+   13.636363636363637
+  ],
+  [
+   "dqn_ars",
+   14.454545454545455
+  ],
+  [
+   "dqn_es",
+   14.818181818181818
+  ]
+ ],
+ "top10_replay_cvar": [
+  [
+   "ens_a2c_ga",
+   6.181818181818182
+  ],
+  [
+   "ppo_snes",
+   7.454545454545454
+  ],
+  [
+   "a2c_cem",
+   7.7272727272727275
+  ],
+  [
+   "ppo_ars",
+   7.818181818181818
+  ],
+  [
+   "ppo_dr",
+   8.227272727272727
+  ],
+  [
+   "ppo_mv",
+   8.227272727272727
+  ],
+  [
+   "a2c_snes",
+   9.090909090909092
+  ],
+  [
+   "ppo_cem",
+   9.636363636363637
+  ],
+  [
+   "ens_ppo_cma",
+   9.818181818181818
+  ],
+  [
+   "a2c_ga",
+   10.090909090909092
+  ]
+ ]
+}

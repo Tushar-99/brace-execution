@@ -1,0 +1,111 @@
+Variant,Measure,Block,Sets,Variant cheaper (CI below 0),Variant costlier (CI above 0),CI contains 0,Median difference (hs)
+BRACE ablation: likelihood constraint only,mean,Primary,3,0,0,3,0.03
+BRACE ablation: likelihood constraint only,cvar,Primary,3,0,0,3,-0.49
+BRACE ablation: impact + round-trip only,mean,Primary,3,0,1,2,0.32
+BRACE ablation: impact + round-trip only,cvar,Primary,3,0,0,3,-0.11
+BRACE ablation: adversary on mean cost,mean,Primary,3,1,2,0,0.53
+BRACE ablation: adversary on mean cost,cvar,Primary,3,1,0,2,-0.68
+BRACE + OpenAI-ES,mean,Primary,3,0,1,2,-0.08
+BRACE + OpenAI-ES,cvar,Primary,3,0,1,2,3.60
+PPO on BRACE's simulator (stack@qrr),mean,Primary,3,1,2,0,1.12
+PPO on BRACE's simulator (stack@qrr),cvar,Primary,3,0,3,0,17.47
+BRACE ablation: likelihood constraint only,mean,NFK 2006 grid,4,0,0,4,0.29
+BRACE ablation: likelihood constraint only,cvar,NFK 2006 grid,4,0,0,4,0.78
+BRACE ablation: impact + round-trip only,mean,NFK 2006 grid,4,0,0,4,-0.61
+BRACE ablation: impact + round-trip only,cvar,NFK 2006 grid,4,0,0,4,-4.21
+BRACE ablation: adversary on mean cost,mean,NFK 2006 grid,4,4,0,0,-1.36
+BRACE ablation: adversary on mean cost,cvar,NFK 2006 grid,4,4,0,0,-10.06
+BRACE + OpenAI-ES,mean,NFK 2006 grid,4,1,0,3,-0.01
+BRACE + OpenAI-ES,cvar,NFK 2006 grid,4,0,0,4,0.01
+PPO on BRACE's simulator (stack@qrr),mean,NFK 2006 grid,4,0,3,1,1.45
+PPO on BRACE's simulator (stack@qrr),cvar,NFK 2006 grid,4,0,4,0,15.02
+BRACE ablation: likelihood constraint only,mean,LOBSTER 2012,5,0,0,5,-0.12
+BRACE ablation: likelihood constraint only,cvar,LOBSTER 2012,5,0,0,5,-0.11
+BRACE ablation: impact + round-trip only,mean,LOBSTER 2012,5,0,0,5,-0.15
+BRACE ablation: impact + round-trip only,cvar,LOBSTER 2012,5,0,0,5,-0.35
+BRACE ablation: adversary on mean cost,mean,LOBSTER 2012,5,3,0,2,-0.29
+BRACE ablation: adversary on mean cost,cvar,LOBSTER 2012,5,4,0,1,-0.70
+BRACE + OpenAI-ES,mean,LOBSTER 2012,5,3,0,2,-0.23
+BRACE + OpenAI-ES,cvar,LOBSTER 2012,5,3,0,2,-0.53
+PPO on BRACE's simulator (stack@qrr),mean,LOBSTER 2012,5,4,0,1,-0.18
+PPO on BRACE's simulator (stack@qrr),cvar,LOBSTER 2012,5,1,0,4,-0.01
+BRACE ablation: likelihood constraint only,mean,Unseen simulator,3,1,0,2,-0.04
+BRACE ablation: likelihood constraint only,cvar,Unseen simulator,3,0,0,3,-0.24
+BRACE ablation: impact + round-trip only,mean,Unseen simulator,3,0,0,3,-0.12
+BRACE ablation: impact + round-trip only,cvar,Unseen simulator,3,0,1,2,-0.81
+BRACE ablation: adversary on mean cost,mean,Unseen simulator,3,2,0,1,-0.20
+BRACE ablation: adversary on mean cost,cvar,Unseen simulator,3,2,1,0,-1.11
+BRACE + OpenAI-ES,mean,Unseen simulator,3,3,0,0,-0.23
+BRACE + OpenAI-ES,cvar,Unseen simulator,3,1,0,2,-1.03
+PPO on BRACE's simulator (stack@qrr),mean,Unseen simulator,3,3,0,0,-0.48
+PPO on BRACE's simulator (stack@qrr),cvar,Unseen simulator,3,0,1,2,0.73
+BRACE ablation: likelihood constraint only,mean,Shift,3,0,0,3,0.07
+BRACE ablation: likelihood constraint only,cvar,Shift,3,0,0,3,-0.01
+BRACE ablation: impact + round-trip only,mean,Shift,3,0,0,3,0.25
+BRACE ablation: impact + round-trip only,cvar,Shift,3,0,0,3,-1.28
+BRACE ablation: adversary on mean cost,mean,Shift,3,0,2,1,0.48
+BRACE ablation: adversary on mean cost,cvar,Shift,3,1,0,2,-1.97
+BRACE + OpenAI-ES,mean,Shift,3,0,1,2,0.71
+BRACE + OpenAI-ES,cvar,Shift,3,0,1,2,3.58
+PPO on BRACE's simulator (stack@qrr),mean,Shift,3,0,2,1,2.20
+PPO on BRACE's simulator (stack@qrr),cvar,Shift,3,0,2,1,20.45
+BRACE ablation: likelihood constraint only,mean,Market,6,0,0,6,-0.23
+BRACE ablation: likelihood constraint only,cvar,Market,6,0,0,6,-1.85
+BRACE ablation: impact + round-trip only,mean,Market,6,0,0,6,-0.67
+BRACE ablation: impact + round-trip only,cvar,Market,6,0,0,6,-3.95
+BRACE ablation: adversary on mean cost,mean,Market,6,6,0,0,-1.30
+BRACE ablation: adversary on mean cost,cvar,Market,6,6,0,0,-8.34
+BRACE + OpenAI-ES,mean,Market,6,4,0,2,-1.34
+BRACE + OpenAI-ES,cvar,Market,6,3,0,3,-5.18
+PPO on BRACE's simulator (stack@qrr),mean,Market,6,4,0,2,-1.25
+PPO on BRACE's simulator (stack@qrr),cvar,Market,6,0,1,5,0.83
+BRACE ablation: likelihood constraint only,mean,Perturbation,6,0,0,6,0.03
+BRACE ablation: likelihood constraint only,cvar,Perturbation,6,0,0,6,-0.47
+BRACE ablation: impact + round-trip only,mean,Perturbation,6,0,1,5,0.37
+BRACE ablation: impact + round-trip only,cvar,Perturbation,6,0,1,5,0.40
+BRACE ablation: adversary on mean cost,mean,Perturbation,6,0,5,1,0.57
+BRACE ablation: adversary on mean cost,cvar,Perturbation,6,0,1,5,-0.12
+BRACE + OpenAI-ES,mean,Perturbation,6,0,6,0,0.68
+BRACE + OpenAI-ES,cvar,Perturbation,6,0,6,0,4.23
+PPO on BRACE's simulator (stack@qrr),mean,Perturbation,6,0,6,0,1.41
+PPO on BRACE's simulator (stack@qrr),cvar,Perturbation,6,0,6,0,15.78
+BRACE ablation: likelihood constraint only,mean,Forty stocks (simulator),2,0,0,2,-0.18
+BRACE ablation: likelihood constraint only,cvar,Forty stocks (simulator),2,0,0,2,-1.02
+BRACE ablation: impact + round-trip only,mean,Forty stocks (simulator),2,0,0,2,-0.42
+BRACE ablation: impact + round-trip only,cvar,Forty stocks (simulator),2,0,0,2,-2.56
+BRACE ablation: adversary on mean cost,mean,Forty stocks (simulator),2,2,0,0,-1.04
+BRACE ablation: adversary on mean cost,cvar,Forty stocks (simulator),2,2,0,0,-5.55
+BRACE + OpenAI-ES,mean,Forty stocks (simulator),2,2,0,0,-1.17
+BRACE + OpenAI-ES,cvar,Forty stocks (simulator),2,0,0,2,-3.61
+PPO on BRACE's simulator (stack@qrr),mean,Forty stocks (simulator),2,2,0,0,-1.28
+PPO on BRACE's simulator (stack@qrr),cvar,Forty stocks (simulator),2,0,0,2,1.65
+BRACE ablation: likelihood constraint only,mean,Replay,11,0,0,11,-0.05
+BRACE ablation: likelihood constraint only,cvar,Replay,11,0,0,11,-0.79
+BRACE ablation: impact + round-trip only,mean,Replay,11,0,0,11,-0.07
+BRACE ablation: impact + round-trip only,cvar,Replay,11,0,0,11,-1.47
+BRACE ablation: adversary on mean cost,mean,Replay,11,3,0,8,-0.15
+BRACE ablation: adversary on mean cost,cvar,Replay,11,11,0,0,-3.36
+BRACE + OpenAI-ES,mean,Replay,11,10,0,1,-0.43
+BRACE + OpenAI-ES,cvar,Replay,11,2,0,9,-2.50
+PPO on BRACE's simulator (stack@qrr),mean,Replay,11,9,0,2,-0.67
+PPO on BRACE's simulator (stack@qrr),cvar,Replay,11,0,3,8,1.66
+BRACE ablation: likelihood constraint only,mean,Other,2,0,0,2,0.07
+BRACE ablation: likelihood constraint only,cvar,Other,2,0,0,2,-0.49
+BRACE ablation: impact + round-trip only,mean,Other,2,0,0,2,0.29
+BRACE ablation: impact + round-trip only,cvar,Other,2,0,0,2,0.46
+BRACE ablation: adversary on mean cost,mean,Other,2,0,2,0,0.59
+BRACE ablation: adversary on mean cost,cvar,Other,2,0,0,2,-0.28
+BRACE + OpenAI-ES,mean,Other,2,0,1,1,0.22
+BRACE + OpenAI-ES,cvar,Other,2,1,1,0,1.97
+PPO on BRACE's simulator (stack@qrr),mean,Other,2,1,1,0,-0.15
+PPO on BRACE's simulator (stack@qrr),cvar,Other,2,0,2,0,10.04
+BRACE ablation: likelihood constraint only,mean,Day sets,16,0,0,16,-0.27
+BRACE ablation: likelihood constraint only,cvar,Day sets,16,0,0,16,-1.09
+BRACE ablation: impact + round-trip only,mean,Day sets,16,0,0,16,-0.64
+BRACE ablation: impact + round-trip only,cvar,Day sets,16,0,0,16,-1.78
+BRACE ablation: adversary on mean cost,mean,Day sets,16,16,0,0,-1.53
+BRACE ablation: adversary on mean cost,cvar,Day sets,16,15,0,1,-3.92
+BRACE + OpenAI-ES,mean,Day sets,16,3,0,13,-0.67
+BRACE + OpenAI-ES,cvar,Day sets,16,0,0,16,1.36
+PPO on BRACE's simulator (stack@qrr),mean,Day sets,16,0,7,9,1.58
+PPO on BRACE's simulator (stack@qrr),cvar,Day sets,16,0,16,0,17.83

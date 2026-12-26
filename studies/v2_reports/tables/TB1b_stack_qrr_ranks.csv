@@ -1,0 +1,38 @@
+Set,"rank, mean","BRACE rank among the same, mean","rank, CVaR95","BRACE rank among the same, CVaR95"
+Test (8-12 Dec 2025),56/64,8/64,64/64,34/64
+Later test (May-Jun 2026),2/64,22/64,59/64,37/64
+Held-out stocks,63/64,47/64,63/64,42/64
+"NFK 5k sh, 2 min",56/64,57/64,59/64,45/64
+"NFK 5k sh, 8 min",61/64,42/64,61/64,43/64
+"NFK 10k sh, 2 min",56/64,47/64,59/64,47/64
+"NFK 10k sh, 8 min",62/64,44/64,60/64,42/64
+"LOBSTER 2012, task mix",17/64,28/64,60/64,48/64
+"LOBSTER 5k sh, 2 min",56/64,60/64,56/64,59/64
+"LOBSTER 5k sh, 8 min",10/64,62/64,58/64,56/64
+"LOBSTER 10k sh, 2 min",21/64,47/64,9/64,54/64
+"LOBSTER 10k sh, 8 min",47/64,63/64,57/64,58/64
+Unseen: KNN,2/64,46/64,53/64,48/64
+Unseen: agent-based,5/64,31/64,52/64,2/64
+Unseen: generative,6/64,38/64,58/64,53/64
+Shift: high volatility,59/64,7/64,61/64,32/64
+Shift: longer horizon,13/64,10/64,64/64,36/64
+Shift: larger order,64/64,30/64,47/64,31/64
+"Untouched stocks, test",7/64,61/64,59/64,47/64
+"Untouched stocks, later",59/64,53/64,62/64,42/64
+"IEX, test",1/64,62/64,48/64,50/64
+"IEX, later",9/64,62/64,45/64,53/64
+CHI-X Canada,4/64,61/64,52/64,56/64
+Crypto venues,57/64,62/64,60/64,52/64
+"Simulator: forty stocks, test",3/64,61/64,56/64,51/64
+"Simulator: forty stocks, later",7/64,60/64,57/64,46/64
+Replay: test,9/64,36/64,56/64,44/64
+Replay: later test,5/64,33/64,57/64,41/64
+Replay: held-out stocks,1/64,32/64,56/64,40/64
+"Replay: untouched stocks, test",2/64,33/64,52/64,44/64
+"Replay: untouched stocks, later",1/64,42/64,55/64,41/64
+"Replay: forty stocks, test",9/64,39/64,52/64,44/64
+"Replay: forty stocks, later",1/64,32/64,54/64,39/64
+"Replay: IEX, test",2/64,59/64,45/64,49/64
+"Replay: IEX, later",1/64,42/64,49/64,44/64
+Replay: CHI-X,53/64,56/64,52/64,40/64
+Replay: LOBSTER 2012,58/64,60/64,59/64,48/64

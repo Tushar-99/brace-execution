@@ -1,0 +1,234 @@
+{
+ "main": {
+  "Q1": {
+   "text": "twap_l1 limit fill rate, calibrated v2_test / rp_tt_test, between 1/1.5 and 1.5",
+   "v2_test": 0.38547606446825694,
+   "rp_tt_test": 0.11022430237518897,
+   "ratio": 3.4971966813284725,
+   "met": false
+  },
+  "Q2": {
+   "text": "brace calibrated - brace source (mean) below 0 on >= 3 of the 4 primary trade-through replay sets",
+   "per_set": {
+    "rp_test": "contains 0",
+    "rp_oot": "contains 0",
+    "rp_heldout_test": "contains 0",
+    "rp_heldout_oot": "contains 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q3": {
+   "text": "brace calibrated - brace source (mean) below 0 on >= 3 of the 4 primary registered replay sets",
+   "per_set": {
+    "rp_test": "contains 0",
+    "rp_oot": "contains 0",
+    "rp_heldout_test": "contains 0",
+    "rp_heldout_oot": "contains 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q4": {
+   "text": "brace - ac_cal of the calibrated study (mean) below 0 on >= 2 of the 4 primary trade-through sets",
+   "per_set": {
+    "rp_test": "above 0",
+    "rp_oot": "above 0",
+    "rp_heldout_test": "above 0",
+    "rp_heldout_oot": "above 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q5": {
+   "text": "Spearman (64 methods) between v2_test and rp_tt_test higher in the calibrated study than in the source",
+   "calibrated": -0.7445238749885437,
+   "source": -0.6175952004762887,
+   "methods": [
+    64,
+    64
+   ],
+   "met": false
+  },
+  "Q6": {
+   "text": "calibrated brace - stack@qrr (CVaR95) below 0 on more of the 13 sets than above 0",
+   "below": 11,
+   "above": 0,
+   "met": true
+  }
+ },
+ "iex": {
+  "Q1": {
+   "text": "twap_l1 limit fill rate, calibrated v2_test / rp_tt_test, between 1/1.5 and 1.5",
+   "v2_test": 0.11801483001775441,
+   "rp_tt_test": 0.12248122891619351,
+   "ratio": 0.9635340130241902,
+   "met": true
+  },
+  "Q2": {
+   "text": "brace calibrated - brace source (mean) below 0 on >= 3 of the 4 primary trade-through replay sets",
+   "per_set": {
+    "rp_test": "below 0",
+    "rp_oot": "below 0",
+    "rp_heldout_test": "below 0",
+    "rp_heldout_oot": "below 0"
+   },
+   "below": 4,
+   "met": true
+  },
+  "Q3": {
+   "text": "brace calibrated - brace source (mean) below 0 on >= 3 of the 4 primary registered replay sets",
+   "per_set": {
+    "rp_test": "below 0",
+    "rp_oot": "below 0",
+    "rp_heldout_test": "below 0",
+    "rp_heldout_oot": "below 0"
+   },
+   "below": 4,
+   "met": true
+  },
+  "Q4": {
+   "text": "brace - ac_cal of the calibrated study (mean) below 0 on >= 2 of the 4 primary trade-through sets",
+   "per_set": {
+    "rp_test": "above 0",
+    "rp_oot": "above 0",
+    "rp_heldout_test": "above 0",
+    "rp_heldout_oot": "above 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q5": {
+   "text": "Spearman (64 methods) between v2_test and rp_tt_test higher in the calibrated study than in the source",
+   "calibrated": 0.6233742443671002,
+   "source": 0.4429255112088114,
+   "methods": [
+    64,
+    64
+   ],
+   "met": true
+  },
+  "Q6": {
+   "text": "calibrated brace - stack@qrr (CVaR95) below 0 on more of the 13 sets than above 0",
+   "below": 12,
+   "above": 1,
+   "met": true
+  }
+ },
+ "chix": {
+  "Q1": {
+   "text": "twap_l1 limit fill rate, calibrated v2_test / rp_tt_test, between 1/1.5 and 1.5",
+   "v2_test": 0.19780510845066024,
+   "rp_tt_test": 0.32996218779367975,
+   "ratio": 0.5994781092139706,
+   "met": false
+  },
+  "Q2": {
+   "text": "brace calibrated - brace source (mean) below 0 on >= 3 of the 4 primary trade-through replay sets",
+   "per_set": {
+    "rp_test": "above 0",
+    "rp_oot": "above 0",
+    "rp_heldout_test": "contains 0",
+    "rp_heldout_oot": "contains 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q3": {
+   "text": "brace calibrated - brace source (mean) below 0 on >= 3 of the 4 primary registered replay sets",
+   "per_set": {
+    "rp_test": "above 0",
+    "rp_oot": "above 0",
+    "rp_heldout_test": "contains 0",
+    "rp_heldout_oot": "contains 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q4": {
+   "text": "brace - ac_cal of the calibrated study (mean) below 0 on >= 2 of the 4 primary trade-through sets",
+   "per_set": {
+    "rp_test": "contains 0",
+    "rp_oot": "below 0",
+    "rp_heldout_test": "above 0",
+    "rp_heldout_oot": "contains 0"
+   },
+   "below": 1,
+   "met": false
+  },
+  "Q5": {
+   "text": "Spearman (64 methods) between v2_test and rp_tt_test higher in the calibrated study than in the source",
+   "calibrated": -0.492633169916528,
+   "source": -0.6104776297110409,
+   "methods": [
+    64,
+    64
+   ],
+   "met": true
+  },
+  "Q6": {
+   "text": "calibrated brace - stack@qrr (CVaR95) below 0 on more of the 13 sets than above 0",
+   "below": 0,
+   "above": 0,
+   "met": false
+  }
+ },
+ "nas40": {
+  "Q1": {
+   "text": "twap_l1 limit fill rate, calibrated v2_test / rp_tt_test, between 1/1.5 and 1.5",
+   "v2_test": 0.2721977465051577,
+   "rp_tt_test": 0.20363097640044434,
+   "ratio": 1.3367207254846898,
+   "met": true
+  },
+  "Q2": {
+   "text": "brace calibrated - brace source (mean) below 0 on >= 3 of the 4 primary trade-through replay sets",
+   "per_set": {
+    "rp_test": "above 0",
+    "rp_oot": "above 0",
+    "rp_heldout_test": "above 0",
+    "rp_heldout_oot": "above 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q3": {
+   "text": "brace calibrated - brace source (mean) below 0 on >= 3 of the 4 primary registered replay sets",
+   "per_set": {
+    "rp_test": "contains 0",
+    "rp_oot": "above 0",
+    "rp_heldout_test": "above 0",
+    "rp_heldout_oot": "above 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q4": {
+   "text": "brace - ac_cal of the calibrated study (mean) below 0 on >= 2 of the 4 primary trade-through sets",
+   "per_set": {
+    "rp_test": "above 0",
+    "rp_oot": "above 0",
+    "rp_heldout_test": "above 0",
+    "rp_heldout_oot": "above 0"
+   },
+   "below": 0,
+   "met": false
+  },
+  "Q5": {
+   "text": "Spearman (64 methods) between v2_test and rp_tt_test higher in the calibrated study than in the source",
+   "calibrated": 0.6998878128076561,
+   "source": 0.8039565874433301,
+   "methods": [
+    64,
+    64
+   ],
+   "met": false
+  },
+  "Q6": {
+   "text": "calibrated brace - stack@qrr (CVaR95) below 0 on more of the 13 sets than above 0",
+   "below": 13,
+   "above": 0,
+   "met": true
+  }
+ }
+}

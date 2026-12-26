@@ -1,0 +1,52 @@
+Rank,Method,Approach,Stage,Seeds,Validation cost (hs),Validation tail risk (hs),Score [95% CI]
+1,Almgren-Chriss,schedule,C,1,11.39,34.60,11.39
+2,Best single expert,schedule,C,1,11.41,35.19,11.41
+3,Almgren-Chriss + cross-entropy method,schedule + evolution,D,5,11.41,34.46,"11.41 [11.39, 11.42]"
+4,Budget-aware Almgren-Chriss,schedule,D,1,11.42,34.43,11.42
+5,Almgren-Chriss + OpenAI-ES,schedule + evolution,D,5,11.43,34.32,"11.43 [11.39, 11.48]"
+6,Almgren-Chriss + genetic algorithm,schedule + evolution,D,5,11.43,34.36,"11.43 [11.40, 11.47]"
+7,Almgren-Chriss + separable CMA-ES,schedule + evolution,D,5,11.43,34.31,"11.43 [11.40, 11.47]"
+8,A2C + genetic algorithm,combination,B,5,11.46,35.13,"11.46 [11.44, 11.47]"
+9,PPO + separable CMA-ES,combination,A,5,11.46,35.31,"11.46 [11.45, 11.47]"
+10,PPO (residual simulator) + OpenAI-ES,combination,C,5,11.47,34.52,"11.47 [11.44, 11.52]"
+11,Seed ensemble: PPO (residual simulator) + OpenAI-ES,seed ensemble,D,1,11.47,34.93,11.47
+12,A2C + separable CMA-ES,combination,B,5,11.48,34.98,"11.48 [11.46, 11.49]"
+13,Seed ensemble: A2C + genetic algorithm,seed ensemble,D,1,11.48,35.31,11.48
+14,SNES,evolution,B,5,11.51,35.27,"11.51 [11.46, 11.58]"
+15,A2C + cross-entropy method,combination,B,5,11.52,35.28,"11.52 [11.48, 11.58]"
+16,OpenAI-ES,evolution,A,10,11.50,35.50,"11.87 [11.53, 12.32]"
+17,Cross-simulator ensemble,deep RL,C,5,11.54,35.33,"11.88 [11.50, 12.58]"
+18,BRACE + OpenAI-ES,combination,C,5,11.47,34.87,"11.96 [11.43, 12.95]"
+19,Cross-entropy method,evolution,A,5,11.52,35.70,"12.02 [11.57, 12.56]"
+20,PPO + cross-entropy method,combination,A,5,11.50,35.18,"12.02 [11.48, 13.03]"
+21,Seed ensemble: PPO + separable CMA-ES,seed ensemble,D,1,11.48,35.75,12.07
+22,"PPO, matched compute",deep RL,C,5,11.52,35.42,"12.10 [11.50, 13.25]"
+23,Ensemble + OpenAI-ES,combination,C,5,11.50,35.18,"12.22 [11.46, 13.64]"
+24,PPO (matched compute) + OpenAI-ES,combination,C,5,11.48,35.37,"12.35 [11.43, 14.13]"
+25,PPO + OpenAI-ES,combination,A,10,11.48,35.27,"12.37 [11.54, 13.49]"
+26,A2C + OpenAI-ES,combination,A,5,11.48,35.49,"12.61 [11.68, 13.61]"
+27,Genetic algorithm,evolution,A,5,11.52,35.34,"12.64 [11.50, 14.90]"
+28,A2C + ARS,combination,B,5,11.51,35.34,"12.70 [11.46, 15.09]"
+29,A2C + SNES,combination,B,5,11.50,35.58,"12.93 [11.49, 14.71]"
+30,PPO + SNES,combination,B,5,11.50,35.32,"12.94 [11.49, 14.56]"
+31,PPO + ARS,combination,B,5,11.47,35.48,"13.42 [11.43, 15.57]"
+32,PPO + genetic algorithm,combination,A,5,11.53,35.24,"13.52 [11.48, 16.71]"
+33,Separable CMA-ES,evolution,A,5,11.50,35.80,"14.66 [11.47, 18.44]"
+34,"PPO, residual simulator",deep RL,C,5,11.51,35.68,"14.78 [11.47, 20.66]"
+35,ARS,evolution,B,5,11.51,35.94,"15.10 [12.73, 17.48]"
+36,Adaptive Almgren-Chriss (A11),adaptive schedule,D,5,11.55,36.26,"18.40 [12.54, 28.16]"
+37,PPO,deep RL,A,10,11.59,36.27,"19.81 [13.30, 28.62]"
+38,A2C,deep RL,A,5,11.67,36.66,"25.93 [12.49, 48.64]"
+39,Double DQN + separable CMA-ES,combination,B,5,11.59,37.31,"27.78 [19.47, 42.58]"
+40,Adversarial BRACE,deep RL,C,5,11.68,36.93,"33.38 [11.43, 77.23]"
+41,Double DQN + ARS,combination,B,5,11.70,38.49,"39.71 [30.19, 51.59]"
+42,Double DQN + OpenAI-ES,combination,B,5,11.67,38.67,"41.56 [27.82, 60.13]"
+43,Double DQN + SNES,combination,B,5,11.76,39.23,"47.55 [26.70, 65.98]"
+44,Double DQN + cross-entropy method,combination,B,5,11.67,40.72,"62.00 [52.64, 74.86]"
+45,Double DQN + genetic algorithm,combination,B,5,11.55,41.80,"72.65 [61.52, 90.57]"
+46,Double DQN,deep RL,A,5,11.47,42.51,"79.72 [72.49, 87.12]"
+47,VWAP,schedule,C,1,12.10,46.56,120.79
+48,TWAP,schedule,C,1,12.10,46.56,120.79
+49,Logistic-normal actor-critic (residual simulator),deep RL,C,5,13.14,47.57,"131.99 [104.31, 152.96]"
+50,TWAP with limit orders,schedule,C,1,18.80,47.41,136.01
+51,Logistic-normal actor-critic,deep RL,A,5,13.04,49.90,"155.21 [134.00, 176.42]"

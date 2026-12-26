@@ -1,0 +1,7 @@
+Setting,Measure,Almgren-Chriss (hs),PPO (hs),Difference [95% CI],p (Holm),Outcome
+Test day (12 Dec 2025),mean cost,10.72,11.37,"−0.65 [−1.13, −0.29]",0.039,Better
+Test day (12 Dec 2025),CVaR,30.46,34.27,"−3.82 [−5.53, −2.52]",0.005,Better
+Later months (May-June 2026),mean cost,18.61,19.84,"−1.23 [−2.11, −0.58]",0.039,Better
+Later months (May-June 2026),CVaR,53.12,59.41,"−6.28 [−8.84, −4.30]",0.004,Better
+"Held-out stocks (MSFT, AMZN)",mean cost,14.76,15.57,"−0.81 [−1.36, −0.39]",0.039,Better
+"Held-out stocks (MSFT, AMZN)",CVaR,38.59,42.31,"−3.72 [−5.33, −2.46]",0.005,Better

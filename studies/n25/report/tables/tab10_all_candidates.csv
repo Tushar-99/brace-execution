@@ -1,0 +1,52 @@
+Method,Test day (12 Dec 2025): cost,Test day (12 Dec 2025): tail risk,Later months (May-June 2026): cost,Later months (May-June 2026): tail risk,"Held-out stocks (MSFT, AMZN): cost","Held-out stocks (MSFT, AMZN): tail risk",KNN resampling,agent-based,generative,high volatility,longer horizon,larger order
+Almgren-Chriss,10.72,30.46,18.61,53.12,14.76,38.59,n/a,n/a,n/a,n/a,n/a,n/a
+Best single expert,11.22,31.15,19.39,55.72,14.98,39.31,n/a,n/a,n/a,n/a,n/a,n/a
+Almgren-Chriss + cross-entropy method,10.66,30.18,18.50,53.65,14.59,38.50,n/a,n/a,n/a,n/a,n/a,n/a
+Budget-aware Almgren-Chriss,10.48,29.87,18.17,53.06,14.49,38.22,n/a,n/a,n/a,n/a,n/a,n/a
+Almgren-Chriss + OpenAI-ES,10.61,30.14,18.44,53.27,14.61,38.36,n/a,n/a,n/a,n/a,n/a,n/a
+Almgren-Chriss + genetic algorithm,10.81,30.42,18.77,54.03,14.67,38.58,n/a,n/a,n/a,n/a,n/a,n/a
+Almgren-Chriss + separable CMA-ES,10.58,30.10,18.41,53.30,14.58,38.35,n/a,n/a,n/a,n/a,n/a,n/a
+A2C + genetic algorithm,10.78,31.80,18.72,55.05,14.80,39.94,n/a,n/a,n/a,n/a,n/a,n/a
+PPO + separable CMA-ES,10.75,31.98,18.67,54.94,14.81,40.22,8.68,10.50,7.75,9.40,12.11,34.05
+PPO (residual simulator) + OpenAI-ES,10.54,30.81,18.30,53.31,14.58,38.75,n/a,n/a,n/a,n/a,n/a,n/a
+Seed ensemble: PPO (residual simulator) + OpenAI-ES,10.57,31.01,18.31,53.94,14.53,38.68,n/a,n/a,n/a,n/a,n/a,n/a
+A2C + separable CMA-ES,10.69,31.82,18.50,54.57,14.73,39.63,n/a,n/a,n/a,n/a,n/a,n/a
+Seed ensemble: A2C + genetic algorithm,10.70,31.71,18.47,54.87,14.70,39.80,n/a,n/a,n/a,n/a,n/a,n/a
+SNES,10.82,32.60,18.73,55.68,14.91,40.43,n/a,n/a,n/a,n/a,n/a,n/a
+A2C + cross-entropy method,10.77,32.24,18.80,55.51,14.80,39.85,n/a,n/a,n/a,n/a,n/a,n/a
+OpenAI-ES,10.83,32.50,18.71,56.45,14.83,40.25,8.68,10.50,7.79,9.45,12.11,34.16
+Cross-simulator ensemble,10.93,32.89,18.78,56.44,14.94,40.25,n/a,n/a,n/a,n/a,n/a,n/a
+BRACE + OpenAI-ES,10.59,30.94,18.36,53.74,14.63,38.98,n/a,n/a,n/a,n/a,n/a,n/a
+Cross-entropy method,10.77,32.66,18.61,55.58,14.79,40.31,8.74,10.50,7.73,9.50,12.01,34.15
+PPO + cross-entropy method,10.86,32.77,18.95,56.28,14.90,40.29,8.66,10.48,7.81,9.33,12.24,34.97
+Seed ensemble: PPO + separable CMA-ES,10.77,32.13,18.70,55.55,14.74,40.27,n/a,n/a,n/a,n/a,n/a,n/a
+"PPO, matched compute",10.84,32.52,18.83,55.57,14.92,40.34,n/a,n/a,n/a,n/a,n/a,n/a
+Ensemble + OpenAI-ES,10.66,31.45,18.61,54.09,14.72,39.42,n/a,n/a,n/a,n/a,n/a,n/a
+PPO (matched compute) + OpenAI-ES,10.76,32.18,18.60,55.62,14.73,39.74,n/a,n/a,n/a,n/a,n/a,n/a
+PPO + OpenAI-ES,10.78,32.23,18.63,55.29,14.79,40.12,8.66,10.51,7.76,9.38,12.07,34.36
+A2C + OpenAI-ES,10.74,31.93,18.54,54.93,14.71,39.92,8.65,10.53,7.74,9.39,12.01,33.96
+Genetic algorithm,10.78,32.39,18.73,55.84,14.77,40.03,8.70,10.46,7.84,9.41,12.10,33.56
+A2C + ARS,10.80,32.50,18.72,55.93,14.81,40.14,n/a,n/a,n/a,n/a,n/a,n/a
+A2C + SNES,10.79,32.25,18.61,54.79,14.78,40.02,n/a,n/a,n/a,n/a,n/a,n/a
+PPO + SNES,10.84,32.53,18.85,56.05,14.87,40.56,n/a,n/a,n/a,n/a,n/a,n/a
+PPO + ARS,10.83,32.53,18.81,56.44,14.83,40.69,n/a,n/a,n/a,n/a,n/a,n/a
+PPO + genetic algorithm,10.73,32.16,18.72,55.54,14.84,40.00,8.67,10.49,7.74,9.38,12.02,33.93
+Separable CMA-ES,10.82,32.64,18.80,55.87,14.86,40.24,8.67,10.54,7.80,9.52,12.09,34.39
+"PPO, residual simulator",10.87,32.57,18.90,57.11,14.99,40.69,n/a,n/a,n/a,n/a,n/a,n/a
+ARS,10.84,33.01,18.69,56.06,14.82,40.63,n/a,n/a,n/a,n/a,n/a,n/a
+Adaptive Almgren-Chriss (A11),12.54,35.44,20.87,62.65,15.60,42.26,n/a,n/a,n/a,n/a,n/a,n/a
+PPO,11.37,34.27,19.84,59.41,15.57,42.31,8.72,10.48,7.99,9.74,13.93,34.46
+A2C,11.49,34.42,19.92,58.77,15.84,42.88,8.82,10.54,8.00,9.95,14.01,34.09
+Double DQN + separable CMA-ES,11.92,38.19,22.63,87.36,15.37,47.11,n/a,n/a,n/a,n/a,n/a,n/a
+Adversarial BRACE,11.80,34.50,20.43,61.77,15.69,42.16,n/a,n/a,n/a,n/a,n/a,n/a
+Double DQN + ARS,12.08,40.18,22.50,89.94,15.67,49.35,n/a,n/a,n/a,n/a,n/a,n/a
+Double DQN + OpenAI-ES,12.26,40.99,23.91,99.11,15.83,51.80,n/a,n/a,n/a,n/a,n/a,n/a
+Double DQN + SNES,12.39,41.81,23.33,95.86,16.08,50.94,n/a,n/a,n/a,n/a,n/a,n/a
+Double DQN + cross-entropy method,13.28,46.04,23.66,101.01,16.45,54.99,n/a,n/a,n/a,n/a,n/a,n/a
+Double DQN + genetic algorithm,14.19,49.66,24.49,114.14,16.18,59.50,n/a,n/a,n/a,n/a,n/a,n/a
+Double DQN,15.25,52.41,26.57,123.60,16.91,64.51,9.24,9.04,8.55,10.35,24.71,29.17
+VWAP,15.49,46.73,27.18,86.65,19.46,53.45,n/a,n/a,n/a,n/a,n/a,n/a
+TWAP,15.49,46.73,27.18,86.65,19.46,53.45,n/a,n/a,n/a,n/a,n/a,n/a
+Logistic-normal actor-critic (residual simulator),19.25,56.59,37.32,120.41,23.24,67.55,n/a,n/a,n/a,n/a,n/a,n/a
+TWAP with limit orders,22.83,53.48,42.34,129.43,23.67,67.15,n/a,n/a,n/a,n/a,n/a,n/a
+Logistic-normal actor-critic,19.63,58.83,36.60,123.80,23.37,69.98,11.51,8.52,11.08,13.66,33.62,35.37

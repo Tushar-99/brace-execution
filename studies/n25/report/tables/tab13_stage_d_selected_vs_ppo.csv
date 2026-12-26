@@ -1,0 +1,3 @@
+Setting,Measure,Almgren-Chriss (hs),PPO (hs),Difference [95% CI],p (Holm),Outcome
+"Fresh stocks (NVDA, TSLA, AMD, AVGO, NFLX; 12 Dec 2025)",mean cost,20.32,21.01,"−0.69 [−0.90, −0.49]",<0.001,Better
+"Fresh stocks (NVDA, TSLA, AMD, AVGO, NFLX; 12 Dec 2025)",CVaR,67.46,73.28,"−5.81 [−7.34, −4.50]",<0.001,Better

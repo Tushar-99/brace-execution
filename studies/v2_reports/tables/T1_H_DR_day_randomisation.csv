@@ -1,0 +1,7 @@
+Setting,Measure,"PPO, day-randomised (hs)",PPO (hs),Difference [95% CI],p (Holm),Outcome
+Test (8-12 Dec 2025),mean cost,13.23,13.18,"+0.05 [-0.13, +0.25]",1.000,Inconclusive
+Test (8-12 Dec 2025),CVaR95,55.24,54.70,"+0.54 [-3.17, +4.28]",1.000,Inconclusive
+Later test (May-Jun 2026),mean cost,8.55,8.61,"-0.07 [-0.58, +0.45]",1.000,Inconclusive
+Later test (May-Jun 2026),CVaR95,31.55,31.36,"+0.20 [-0.47, +1.11]",1.000,Inconclusive
+Held-out stocks,mean cost,16.39,16.28,"+0.11 [-0.83, +1.10]",1.000,Inconclusive
+Held-out stocks,CVaR95,86.41,85.16,"+1.25 [-8.26, +11.06]",1.000,Inconclusive

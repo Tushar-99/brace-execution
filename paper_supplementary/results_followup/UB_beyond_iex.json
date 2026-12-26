@@ -1,0 +1,97 @@
+{
+ "note": "UB_beyond_iex.json: share of TWAP's market orders beyond the ten recorded levels on the IEX tasks (primary setting),\nfrom TWAP re-run on the same draws (the reused V4C/V4B TWAP runs did not log it), and the re-run's agreement with the\nreused run (reproduction check: per-order cost and holdings).",
+ "tasks": {
+  "IEX-25": {
+   "beyond_record_share": 0.22826819143103314,
+   "market_orders": 127670,
+   "reproduces_reused_run": true,
+   "per_draw": {
+    "rp_u25": {
+     "market_orders": 42557,
+     "beyond_record": 9772,
+     "beyond_visible": 15457,
+     "max_abs_cost_diff_hs": 0.0,
+     "max_abs_hold_diff": 0.0,
+     "exact": true,
+     "within_G3b": true,
+     "mean_is_hs": [
+      6.982543468475342,
+      6.982543468475342
+     ]
+    },
+    "rp_u25b": {
+     "market_orders": 42605,
+     "beyond_record": 9586,
+     "beyond_visible": 15485,
+     "max_abs_cost_diff_hs": 4.9591064453125e-05,
+     "max_abs_hold_diff": 2.384185791015625e-07,
+     "exact": false,
+     "within_G3b": true,
+     "mean_is_hs": [
+      6.075348854064941,
+      6.075348854064941
+     ]
+    },
+    "rp_u25c": {
+     "market_orders": 42508,
+     "beyond_record": 9785,
+     "beyond_visible": 15592,
+     "max_abs_cost_diff_hs": 5.53131103515625e-05,
+     "max_abs_hold_diff": 2.384185791015625e-07,
+     "exact": false,
+     "within_G3b": true,
+     "mean_is_hs": [
+      6.445213794708252,
+      6.445213794708252
+     ]
+    }
+   }
+  },
+  "IEX-26": {
+   "beyond_record_share": 0.20046340871552812,
+   "market_orders": 127749,
+   "reproduces_reused_run": true,
+   "per_draw": {
+    "rp_fresh2": {
+     "market_orders": 42599,
+     "beyond_record": 8752,
+     "beyond_visible": 16267,
+     "max_abs_cost_diff_hs": 0.0,
+     "max_abs_hold_diff": 0.0,
+     "exact": true,
+     "within_G3b": true,
+     "mean_is_hs": [
+      5.953660488128662,
+      5.953660488128662
+     ]
+    },
+    "rp_fresh3": {
+     "market_orders": 42541,
+     "beyond_record": 8460,
+     "beyond_visible": 16252,
+     "max_abs_cost_diff_hs": 0.0,
+     "max_abs_hold_diff": 0.0,
+     "exact": true,
+     "within_G3b": true,
+     "mean_is_hs": [
+      5.97433614730835,
+      5.97433614730835
+     ]
+    },
+    "rp_fresh4": {
+     "market_orders": 42609,
+     "beyond_record": 8397,
+     "beyond_visible": 15968,
+     "max_abs_cost_diff_hs": 0.0,
+     "max_abs_hold_diff": 0.0,
+     "exact": true,
+     "within_G3b": true,
+     "mean_is_hs": [
+      5.86579704284668,
+      5.86579704284668
+     ]
+    }
+   }
+  }
+ }
+}

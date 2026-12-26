@@ -1,0 +1,21 @@
+{
+ "note": "25 Dec 2026: two stored LNAC runs (Tier B) had no logged host and no readable counts file, and were not reproduced on any of four CPU families (Haswell, Broadwell, Skylake-SP, Ice Lake); re-runs on Broadwell, Skylake-SP and Ice Lake agree with each other (within 1e-4 hs per order). The stored runs were moved here (kept) and replaced by the Skylake-SP re-runs (with counts) in the fallback store. LNAC is a recurrent policy whose action takes an argmax over price levels; its runs depend on the CPU model.",
+ "runs": {
+  "IEX-26/a14/rp_fresh3/run:lnac@qr_s0": {
+   "stored_moved_to": "/users/home/s24124/ub_fallback/superseded_lnac/IEX-26/a14/rp_fresh3/run:lnac@qr_s0.parquet",
+   "stored_sha256": "3f44a5613f7381a3f251557eda66fe0bf5e61f89cf7e21b290f1d1e5576132ff",
+   "stored_mean_is_hs": 16.432228088378906,
+   "replacement": "/users/home/s24124/ub_fallback/BENCH/IEX-26/a14/rp_fresh3/run:lnac@qr_s0.parquet",
+   "replacement_sha256": "112991f2f0951c8b39b34f4093a9a8ede57f5d0292e8e7d4cb09996bd6336ac8",
+   "replacement_mean_is_hs": 15.874519348144531
+  },
+  "NQ/a14/rp_nq/run:lnac@qr_s3": {
+   "stored_moved_to": "/users/home/s24124/ub_fallback/superseded_lnac/NQ/a14/rp_nq/run:lnac@qr_s3.parquet",
+   "stored_sha256": "3525fc53aec5ccc47ad97e0607f95bbd5354d818e590bfd664f9eaa38599058f",
+   "stored_mean_is_hs": 10.455802917480469,
+   "replacement": "/users/home/s24124/ub_fallback/BENCH/NQ/a14/rp_nq/run:lnac@qr_s3.parquet",
+   "replacement_sha256": "a4f9fa58dbca2d2de2b445028a22f11de800ca553238c167907a5e0e387845d5",
+   "replacement_mean_is_hs": 10.197077751159668
+  }
+ }
+}

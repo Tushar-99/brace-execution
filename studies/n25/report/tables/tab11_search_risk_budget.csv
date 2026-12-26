@@ -1,0 +1,14 @@
+Method,Seeds,Budget levels met (%)
+PPO,3,53
+A2C,3,50
+Double DQN,3,0
+Logistic-normal actor-critic,3,0
+OpenAI-ES,3,60
+Separable CMA-ES,3,60
+Cross-entropy method,3,60
+Genetic algorithm,3,60
+PPO + OpenAI-ES,3,67
+PPO + separable CMA-ES,3,63
+PPO + cross-entropy method,3,60
+PPO + genetic algorithm,3,63
+A2C + OpenAI-ES,3,63

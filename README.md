@@ -1,47 +1,46 @@
-# BRACE v3 research implementation
+# BRACE: learned order execution, robustness as urgency, and UrgencyBench
 
-BRACE trains a CVaR-constrained order-execution policy against simulated order flow and evaluates execution cost on recorded limit-order books. This checkout contains the v2 simulator and policy stack, the v3 deep-book implementation, and the W1c experiment. The companion study stores the licensed data, fitted models, episode windows, plans and published outputs outside Git. The original study and the A13 replay harness are required to reproduce the complete experiment.
+Code, analysis scripts, analysis plans and result summaries of the BRACE research project (10 Nov – 25 Dec 2026).
+**Start with [`docs/RESEARCH_HANDOVER.md`](docs/RESEARCH_HANDOVER.md)**: it describes the problem, data, every approach
+tried (including failures), all results, limitations, proposed next steps and how to reproduce each number.
 
-## Verify the implementation
+Market data, fitted simulators, policy checkpoints, episode files and run logs are **not** in this repository. They
+come from licensed or rate-limited public sources and are tens to hundreds of gigabytes; Section 2 and Section 10 of
+the handover describe them, where they live on the IIT Mandi cluster, and the scripts that rebuild them.
 
-Use the study’s Python 3.11 environment with the packages in `requirements.txt`. On the cluster the environment is `/wd/users/s24124/BRACE/.venv`. CUDA tests exercise the installed driver. To include the optional compiled CPU replay test, install `requirements-replay.txt` into the evaluation environment. The LOBSTER parser check accepts the original INTC sample metadata via `BRACE_LOBSTER_META`.
+## Layout
 
-```bash
-export PYTHONPATH="$PWD/src"
-export BRACE_LOBSTER_META=/wd/users/s24124/BRACE_v2/full_implementation/markets/lob12/data/processed/meta_INTC.json
-/wd/users/s24124/BRACE/.venv/bin/python -m pytest -q tests
-```
+| Path | Contents |
+|---|---|
+| `src/brace/` | the BRACE library (v2 code, extended in v3–v6): simulators (`sim/`), calibration (`calib/`), feed readers (`data/`), policies, PPO, CVaR dual, evolution strategies and SNES (`policy/`), the constrained adversary (`adv/`), schedules (`baselines/`), replay of recorded flow (`replay/`, `eval/`), ten-level deep books and overlays (`v3/`), statistics (`stats/`) |
+| `scripts/` | v2 experiment drivers; `scripts/v3/` the follow-up programme (real ten-level book, W1c, overlays V18–V20, R/S/P stress tests, Nasdaq N1–N3) and **UrgencyBench** (`ub_*.py`) |
+| `configs/` | `base.yaml` (all hyperparameters), `v2_prereg.yaml` (main-study plan and amendments A6–A12) |
+| `tests/` | unit and reproduction tests (`PYTHONPATH=src python -m pytest -q tests`; see `docs/README_v3_code.md`) |
+| `tools/` | `itch_symstats` (symbol statistics of Nasdaq ITCH files); the feed converters are in `studies/v1_2012/tools/` |
+| `docs/` | handover, v2 design and experimental design, literature notes, run diary (`PROGRESS.md`), v3 code notes |
+| `studies/v1_2012/` | the first study (2012 LOBSTER day): its code, configs, tests and `REPORT.md` / `AUDIT.md`; the N25 Nasdaq-2025 study also ran on this code |
+| `studies/n25/` | N25 configs (pre-specified rules, method search, stage D) and its report |
+| `studies/v2_reports/` | v2 main-study and amendment reports (`RESULTS.md`, `A9.md`–`A12.md`) with their tables and number files |
+| `studies/a13_a15/` | the A13–A15, X1/X2, W1/W2 analysis plans (with SHA-256 digest files), scripts, results write-ups and theory note |
+| `studies/v3_v6/` | the v3–v6 plans and digests, `RESULTS.md`, `RESULTS_V4.md`, verification notes, `bench/` (UrgencyBench README, leaderboard, task registry with file digests) and `ops/` (scripts used to finish the benchmark during a storage failure: final results assembly, count-file repair, CPU-class quarantine, supervisors) |
+| `paper_supplementary/` | the manuscript's supplementary material: number/table/figure generators (`make_assets*.py`), `check_consistency.py`, analysis code, registration copies of all plans, and the result JSON files the paper is built from |
 
-## Run the final W1c evaluation
+Branch history: `8d5eac7` is the v2 code as run (snapshot of 27 Nov 2026), followed by the provenance fix, the v3 work
+(2–8 Dec) and the v4–v6 code (19–25 Dec, the last commit).
 
-On the IIT Mandi cluster, run the following from the v3 code checkout after the development snapshot evaluations finish. The selector verifies all 55 input files and freezes one choice. Repeating it must reproduce the stored choice. The launcher evaluates the selected seeds under the four deep-book refill conditions and registered replay. It submits the statistical report after the evaluation array succeeds. Missing early-training seeds are handled by the existing development workflow. The launcher can train missing final seeds.
+## Paths inside the code
 
-```bash
-/wd/users/s24124/BRACE/.venv/bin/python scripts/v3/w1c_select.py
-bash scripts/v3/submit_w1c_final.sh
-```
+Scripts refer to the cluster's storage (`/wd/users/s24124/...` for code, data and results;
+`/users/home/s24124/ub_fallback` for the benchmark's second results store). The handover's Section 10.1 maps them to
+this repository's folders. Set `BRACE_ROOT` and the paths in `scripts/v3/ub_registry.py` to run elsewhere.
 
-`BRACE_FAST_CPU_REPLAY=1` selects the compiled replay for eligible CPU simulations. It uses NumPy and Numba with PyTorch's original random draws. Set `BRACE_EXTRA_PYTHONPATH` if those optional packages are installed in a separate directory. GPU replay and step-by-step debugging use the tensor implementation. The bootstrap accepts `BRACE_BOOTSTRAP_DEVICE=cuda` in a GPU allocation. Keep the CPU setting in the supplied CPU Slurm wrapper.
+## Notes
 
-The frozen choice, all validation candidates, 4,000 training updates, market-order depth counts and the full comparison table are in `../out/W1c/`. The paired tests and confidence intervals are in `../out/T15T17.json`. The evidence and its interpretation are in `../RESULTS.md`.
-
-## Reproduce the numerical audit
-
-The optional `eval_deep.py --registered-visible` mode uses the registered book walk for visible market orders at immediate refill. It writes to a distinct output directory. Run it on the original TWAP and ten BRACE seeds with the same fresh-day spec and deep windows as W1. Run `scripts/v3/check_visible_pricing.py` with `PYTHONPATH=src` to check the 0.0001 half-spread tolerance against the archived three-level replay. Published confirmatory results use the original impact pricing rule.
-
-## Follow-up execution and data validation
-
-The follow-up uses the frozen W1c policies. Its run directory is `../out/followup_20261207`. The input designs, per-order results and training records remain separate from the registered W1c tables. Shell examples below run from the study root (`brace_v3/`).
-
-- `code/scripts/v3/refill_calibration.py measure STOCK OUT` measures bid-band depth after large market sells with time-of-day-matched controls. Run it on each evaluation stock, then run `refill_calibration.py fit OUT`. The half-life for each stock is fitted on the earlier W1c training dates. Validation errors use separate dates.
-- `code/scripts/v3/execution_audit.py` runs TWAP and all ten selected policies on the same recorded ten-level windows. The `limits` scenario rejects child orders above 20% of their parent and orders based on feeds older than five seconds. The `paced` scenario caps requested size and trades early enough to retain capacity at later decisions. The `halt` scenario cancels outstanding orders halfway through and suppresses all further executions, including cleanup. These are synchronous simulations in the study's volume units.
-- Depth beyond the ten observed levels in this follow-up uses the opening snapshot for extrapolation. Stock-level refill changes the prices of later simulated orders. Background events follow the recording. The source tables identify fills that used extrapolated depth. Residual inventory is reported separately for interrupted and constrained orders.
-- `long_horizon_pilot.py SEED` trains the exploratory 30/60-minute model in an isolated GPU study root containing the v2 calibration and prior. Its budget is five PPO updates of 256 orders per seed. `later_days.py` takes a date's reconstructed books, frozen earlier asset constants, the refill fit and the policy-selection file. Its fixed time slots and horizons are in `out/followup_20261207/later_days/design.txt`.
-- `review_copy.py SOURCE OUTPUT` builds the two manuscript-only review packages when invoked on each manuscript directory, using pdfLaTeX, BibTeX and Poppler. The build checks source identity strings, visible text, PDF metadata and references.
-
-The execution replay uses the original study environment and A13 harness. For exact cross-host pairing, pass `--draws "$PWD/out/W1/rp_fresh/h0/run:twap@qrr_s0.parquet"` to `execution_audit.py`. The verifier checks each archived order size. From the study root, verify the completed tables with the following command.
-
-```bash
-export PYTHONPATH="$PWD/code/src:$PWD/code/scripts/v3"
-python code/scripts/v3/followup_report.py "$PWD" "$PWD/out/followup_20261207" --later
-```
+- Plans are pre-specified (internally registered): time-stamped, hashed files, not publicly registered. Each `.md`
+  plan is kept unedited next to its `.sha256` file so the digest verifies.
+- Three result files were renamed for portability: `counts_run:…` and `counts_trun:…` became `counts_run__…` and
+  `counts_trun__…` (Windows cannot store `:` in file names).
+- Compiled converters from the first study (`chix_filter`, `iex_filter`, `itch_filter`) are omitted; build them from
+  the `.c` sources in `studies/v1_2012/tools/`.
+- Data licences: Nasdaq TotalView-ITCH samples, IEX DEEP+, Nasdaq CHI-X, LOBSTER and Tardis.dev data are governed by
+  their providers' terms and are not redistributed here.

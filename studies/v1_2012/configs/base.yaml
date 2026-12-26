@@ -1,0 +1,97 @@
+# BRACE base configuration. Every experiment loads this file first and then its own
+# overrides (configs/<experiment>.yaml). Values marked SCALED differ from the PDF because of
+# the compute/data available; see AUDIT.md for the full list of deviations.
+
+data:
+  lobster_date: "2012-06-21"
+  assets: [INTC, MSFT, AAPL, AMZN, GOOG]
+  train_assets: [INTC, AAPL, GOOG]       # policy training assets
+  heldout_assets: [MSFT, AMZN]           # one per tick regime (PDF: 4 of 16; SCALED: 2 of 5)
+  levels: 10
+  K: 3                                   # queues per side in the QR state
+  tick: 0.01
+  large_tick_threshold: 1.5              # median spread (ticks) <= threshold -> large tick
+  hysteresis_frac: 0.15                  # p_ref hysteresis for coarse-grained small-tick assets
+  size_max: 20                           # event sizes clipped to [1, size_max] AES units
+  n_max: 60                              # queue-size cap (AES units) for intensity tables
+  session: {start: 34200, end: 57600, drop_open_min: 15, drop_close_min: 15}
+  # intraday temporal splits (seconds after midnight). PDF: train 2019-21, val 2022H1,
+  # test 2022H2-2024. SCALED: one LOBSTER sample day -> 09:45-13:15 / 13:15-14:15 / 14:15-15:45
+  splits: {train: [35100, 47700], val: [47700, 51300], test: [51300, 56700]}
+  crypto: {exchange: coinbase, symbol: SOL-USD, date: "2024-03-01", tick: 0.01,
+           start_utc_h: 14.5, end_utc_h: 21.0}
+
+sim:
+  device: cuda
+  K: 3
+  events_cap_quantile: 0.999             # fixed-length scan per epoch (PDF 7.3.1)
+  theta_grid: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  theta_reinit_grid: [0.0, 0.05, 0.1, 0.2]
+
+residual:                                # QR-R residual g (recurrent, O(1) per event)
+  hidden: 32
+  b: 1.0                                 # bound: lambda = lambda_QR * exp(b tanh g)
+  chunk: 256
+  batch: 256
+  epochs: 15
+  lr: 2.0e-3
+  bootstrap_reps: 8                      # SCALED from day-level bootstrap -> 30-min block bootstrap
+  bootstrap_block_sec: 1800
+  bootstrap_epochs: 5
+
+execution:
+  horizons_min: [3, 6]                   # SCALED from {15, 30, 60} min (compute); extrapolation test 12 min
+  test_horizon_min: 12
+  N: 10                                  # decision epochs
+  q_over_v: [0.0005, 0.003]              # parent size as a fraction of daily volume (train range)
+  q_over_v_test: 0.006                   # held-out larger size (extrapolation)
+  participation_cap: 0.5                 # child order <= cap * expected epoch volume (assumption 3)
+  u_grid: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0] # participation multiples of the TWAP slice
+  placements: [MO, L1, L2, L3]
+  alpha: 0.95
+  alpha_secondary: 0.90
+  kappa_quantiles: [0.55, 0.95]          # kappa range from training-period TWAP cost distribution
+  fee_bps: 0.0
+
+policy:
+  hidden: 64
+  b_pi: 2.0                              # bounded logit residual
+  uniform_floor: 0.02
+  awr_temperature: 1.0
+  ppo: {lr: 3.0e-4, clip: 0.2, epochs: 4, minibatches: 4, gae_lambda: 0.95, gamma: 1.0,
+        ent_coef: 0.01, vf_coef: 0.5, max_grad_norm: 0.5}
+  n_envs: 1024
+  iterations: 20                         # SCALED: ~2e5 decisions per run (PDF ~1e7)
+  dual: {kp: 0.05, ki: 0.01, kd: 0.0, lr: 0.05, n_kappa_bins: 8}
+  belief: {kind: switching, n_regimes: 3}
+
+adversary:
+  enabled: true
+  every: 3                               # K_adv
+  lr: 0.05
+  n_envs: 512
+  mu_l: 50.0
+  mu_I: 5.0
+  mu_rt: 5.0
+  eps_mult: 1.0
+  target: cvar                           # cvar | mean (AB-S9)
+  constraints: [likelihood, impact, roundtrip]   # AB-S6 likelihood only, AB-S7 knowledge only
+  probe_phis: [0.0003, 0.001, 0.003, 0.01]
+
+impact_band:                             # from published studies (Section 2.2); to confirm in Phase 1
+  delta_lo: 0.4
+  delta_hi: 0.7
+  Y_lo: 0.25
+  Y_hi: 2.0
+  linear_below: 0.001                    # Bucci et al. (2019): linear regime below ~1e-3 of ADV
+
+eval:
+  n_episodes: 2048                       # SCALED from 1e4 per seed x env
+  seeds_main: [0, 1, 2]                  # SCALED from 10
+  seeds_ablation: [0, 1]                 # SCALED from 5
+  bootstrap: 10000
+  practical: {half_spread_frac: 0.10, best_mean_frac: 0.05}
+
+compute:
+  gpus: [0, 1]
+  procs_per_gpu: 3

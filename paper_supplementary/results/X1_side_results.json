@@ -1,0 +1,587 @@
+{
+ "plan": "PLAN_X1_SIDE.md",
+ "status": "post hoc",
+ "pairs": {
+  "rp_crypto|deep": {
+   "plan": "PLAN_X1_SIDE.md",
+   "R": 10000,
+   "sell": "rp_crypto",
+   "buy": "rp_crypto_buy",
+   "rule": "deep",
+   "n_days": 6,
+   "episodes": 2048,
+   "is_bps": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": -2.1268,
+     "buy": -1.4045,
+     "buy_minus_sell": {
+      "est": 0.7222,
+      "ci95": [
+       -0.9751,
+       2.5849
+      ],
+      "p_two_sided": 0.4468
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 0.4692,
+     "buy": 0.425,
+     "buy_minus_sell": {
+      "est": -0.0442,
+      "ci95": [
+       -0.578,
+       0.4621
+      ],
+      "p_two_sided": 0.8706
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "not_run": "inputs not computed for this cell and rule (X1 reports no such contrast here)"
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": -5.5589,
+     "buy": -5.5337,
+     "buy_minus_sell": {
+      "est": 0.0252,
+      "ci95": [
+       -3.236,
+       3.2721
+      ],
+      "p_two_sided": 0.937
+     }
+    }
+   },
+   "is_hs": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": -192.5503,
+     "buy": 590.7317,
+     "buy_minus_sell": {
+      "est": 783.282,
+      "ci95": [
+       -244.0442,
+       1944.3806
+      ],
+      "p_two_sided": 0.1368
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 27.0941,
+     "buy": 12.4419,
+     "buy_minus_sell": {
+      "est": -14.6522,
+      "ci95": [
+       -82.7927,
+       59.9965
+      ],
+      "p_two_sided": 0.6546
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "not_run": "inputs not computed for this cell and rule (X1 reports no such contrast here)"
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": -2414.9224,
+     "buy": -2714.117,
+     "buy_minus_sell": {
+      "est": -299.1946,
+      "ci95": [
+       -2015.484,
+       1061.5758
+      ],
+      "p_two_sided": 0.7328
+     }
+    }
+   }
+  },
+  "rp_crypto|registered": {
+   "plan": "PLAN_X1_SIDE.md",
+   "R": 10000,
+   "sell": "rp_crypto",
+   "buy": "rp_crypto_buy",
+   "rule": "registered",
+   "n_days": 6,
+   "episodes": 2048,
+   "is_bps": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": -3.6912,
+     "buy": -3.5965,
+     "buy_minus_sell": {
+      "est": 0.0947,
+      "ci95": [
+       -2.9163,
+       2.5456
+      ],
+      "p_two_sided": 0.8922
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 0.0072,
+     "buy": 0.065,
+     "buy_minus_sell": {
+      "est": 0.0578,
+      "ci95": [
+       -0.4266,
+       0.561
+      ],
+      "p_two_sided": 0.8346
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "sell": 0.3637,
+     "buy": 0.2034,
+     "buy_minus_sell": {
+      "est": -0.1604,
+      "ci95": [
+       -0.6414,
+       0.4991
+      ],
+      "p_two_sided": 0.5338
+     }
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": -4.8933,
+     "buy": -5.7097,
+     "buy_minus_sell": {
+      "est": -0.8164,
+      "ci95": [
+       -4.4928,
+       2.1156
+      ],
+      "p_two_sided": 0.6806
+     }
+    }
+   },
+   "is_hs": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": -191.9913,
+     "buy": 589.5129,
+     "buy_minus_sell": {
+      "est": 781.5042,
+      "ci95": [
+       -237.2873,
+       1936.686
+      ],
+      "p_two_sided": 0.1334
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 22.1281,
+     "buy": 8.3765,
+     "buy_minus_sell": {
+      "est": -13.7515,
+      "ci95": [
+       -81.8978,
+       61.7399
+      ],
+      "p_two_sided": 0.675
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "sell": 287.6892,
+     "buy": 564.4218,
+     "buy_minus_sell": {
+      "est": 276.7326,
+      "ci95": [
+       -164.4528,
+       742.9205
+      ],
+      "p_two_sided": 0.2206
+     }
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": -2389.3241,
+     "buy": -2709.926,
+     "buy_minus_sell": {
+      "est": -320.6019,
+      "ci95": [
+       -2054.3797,
+       1056.6906
+      ],
+      "p_two_sided": 0.7224
+     }
+    }
+   }
+  },
+  "rp_fresh_large|deep": {
+   "plan": "PLAN_X1_SIDE.md",
+   "R": 10000,
+   "sell": "rp_fresh_large",
+   "buy": "rp_fresh_buy_large",
+   "rule": "deep",
+   "n_days": 107,
+   "episodes": 4096,
+   "is_hs": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": 67.251,
+     "buy": 65.1412,
+     "buy_minus_sell": {
+      "est": -2.1098,
+      "ci95": [
+       -10.2076,
+       5.1635
+      ],
+      "p_two_sided": 0.6076
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 11.6834,
+     "buy": 10.9423,
+     "buy_minus_sell": {
+      "est": -0.7411,
+      "ci95": [
+       -1.6244,
+       0.0183
+      ],
+      "p_two_sided": 0.0562
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "not_run": "inputs not computed for this cell and rule (X1 reports no such contrast here)"
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": 87.0626,
+     "buy": 90.9632,
+     "buy_minus_sell": {
+      "est": 3.9006,
+      "ci95": [
+       -5.9015,
+       14.7404
+      ],
+      "p_two_sided": 0.4542
+     }
+    }
+   }
+  },
+  "rp_fresh_large|registered": {
+   "plan": "PLAN_X1_SIDE.md",
+   "R": 10000,
+   "sell": "rp_fresh_large",
+   "buy": "rp_fresh_buy_large",
+   "rule": "registered",
+   "n_days": 107,
+   "episodes": 4096,
+   "is_hs": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": 0.5251,
+     "buy": 0.2769,
+     "buy_minus_sell": {
+      "est": -0.2483,
+      "ci95": [
+       -0.8375,
+       0.3352
+      ],
+      "p_two_sided": 0.4146
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 0.0715,
+     "buy": 0.0337,
+     "buy_minus_sell": {
+      "est": -0.0377,
+      "ci95": [
+       -0.1026,
+       0.0267
+      ],
+      "p_two_sided": 0.242
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "sell": 0.1534,
+     "buy": 0.0924,
+     "buy_minus_sell": {
+      "est": -0.061,
+      "ci95": [
+       -0.4976,
+       0.3602
+      ],
+      "p_two_sided": 0.802
+     }
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": 4.5541,
+     "buy": 3.5831,
+     "buy_minus_sell": {
+      "est": -0.971,
+      "ci95": [
+       -2.4522,
+       0.2365
+      ],
+      "p_two_sided": 0.125
+     }
+    }
+   }
+  },
+  "rp_fresh_long_large|deep": {
+   "plan": "PLAN_X1_SIDE.md",
+   "R": 10000,
+   "sell": "rp_fresh_long_large",
+   "buy": "rp_fresh_long_buy_large",
+   "rule": "deep",
+   "n_days": 107,
+   "episodes": 2048,
+   "is_hs": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": 98.3119,
+     "buy": 104.4972,
+     "buy_minus_sell": {
+      "est": 6.1854,
+      "ci95": [
+       -23.6327,
+       34.4176
+      ],
+      "p_two_sided": 0.6704
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 11.1523,
+     "buy": 11.3431,
+     "buy_minus_sell": {
+      "est": 0.1909,
+      "ci95": [
+       -1.4629,
+       1.8138
+      ],
+      "p_two_sided": 0.801
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "not_run": "inputs not computed for this cell and rule (X1 reports no such contrast here)"
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": 53.3983,
+     "buy": 52.0672,
+     "buy_minus_sell": {
+      "est": -1.3311,
+      "ci95": [
+       -11.8085,
+       10.0297
+      ],
+      "p_two_sided": 0.795
+     }
+    }
+   }
+  },
+  "rp_fresh_long_large|registered": {
+   "plan": "PLAN_X1_SIDE.md",
+   "R": 10000,
+   "sell": "rp_fresh_long_large",
+   "buy": "rp_fresh_long_buy_large",
+   "rule": "registered",
+   "n_days": 107,
+   "episodes": 2048,
+   "is_hs": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": -5.7338,
+     "buy": -4.7952,
+     "buy_minus_sell": {
+      "est": 0.9386,
+      "ci95": [
+       -0.9204,
+       2.9774
+      ],
+      "p_two_sided": 0.3304
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": -0.0053,
+     "buy": 0.2495,
+     "buy_minus_sell": {
+      "est": 0.2548,
+      "ci95": [
+       -0.0271,
+       0.5429
+      ],
+      "p_two_sided": 0.0728
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "sell": -0.0596,
+     "buy": -0.2213,
+     "buy_minus_sell": {
+      "est": -0.1617,
+      "ci95": [
+       -0.8986,
+       0.63
+      ],
+      "p_two_sided": 0.6474
+     }
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": -1.1351,
+     "buy": 0.9078,
+     "buy_minus_sell": {
+      "est": 2.043,
+      "ci95": [
+       0.0429,
+       4.3265
+      ],
+      "p_two_sided": 0.0458
+     }
+    }
+   }
+  },
+  "rp_fresh_long|registered": {
+   "plan": "PLAN_X1_SIDE.md",
+   "R": 10000,
+   "sell": "rp_fresh_long",
+   "buy": "rp_fresh_long_buy",
+   "rule": "registered",
+   "n_days": 107,
+   "episodes": 2048,
+   "is_hs": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": -5.3627,
+     "buy": -5.6686,
+     "buy_minus_sell": {
+      "est": -0.3059,
+      "ci95": [
+       -2.5468,
+       2.159
+      ],
+      "p_two_sided": 0.7822
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 0.3929,
+     "buy": 0.5399,
+     "buy_minus_sell": {
+      "est": 0.147,
+      "ci95": [
+       -0.2062,
+       0.5225
+      ],
+      "p_two_sided": 0.4232
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "sell": -0.404,
+     "buy": -0.1552,
+     "buy_minus_sell": {
+      "est": 0.2488,
+      "ci95": [
+       -0.5351,
+       1.4467
+      ],
+      "p_two_sided": 0.7318
+     }
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": -5.8133,
+     "buy": -4.1133,
+     "buy_minus_sell": {
+      "est": 1.7,
+      "ci95": [
+       -0.9546,
+       4.3218
+      ],
+      "p_two_sided": 0.1906
+     }
+    }
+   }
+  },
+  "rp_fresh|registered": {
+   "plan": "PLAN_X1_SIDE.md",
+   "R": 10000,
+   "sell": "rp_fresh",
+   "buy": "rp_fresh_buy",
+   "rule": "registered",
+   "n_days": 107,
+   "episodes": 4096,
+   "is_hs": {
+    "I1_plainBRACE_minus_TWAP_cvar": {
+     "sell": -3.4381,
+     "buy": -4.4354,
+     "buy_minus_sell": {
+      "est": -0.9973,
+      "ci95": [
+       -2.5334,
+       0.5933
+      ],
+      "p_two_sided": 0.2076
+     }
+    },
+    "I2_plainBRACE_minus_TWAP_mean": {
+     "sell": 0.5038,
+     "buy": 0.3915,
+     "buy_minus_sell": {
+      "est": -0.1123,
+      "ci95": [
+       -0.3369,
+       0.1193
+      ],
+      "p_two_sided": 0.3282
+     }
+    },
+    "I3_SNES_minus_cloneG_cvar": {
+     "sell": -0.6335,
+     "buy": -1.4662,
+     "buy_minus_sell": {
+      "est": -0.8327,
+      "ci95": [
+       -2.4868,
+       0.5688
+      ],
+      "p_two_sided": 0.2658
+     }
+    },
+    "I4_adversary_minus_twin_cvar": {
+     "sell": -0.341,
+     "buy": -1.2666,
+     "buy_minus_sell": {
+      "est": -0.9255,
+      "ci95": [
+       -2.7026,
+       0.8441
+      ],
+      "p_two_sided": 0.3024
+     }
+    }
+   }
+  }
+ },
+ "R": 10000,
+ "holm|I1_plainBRACE_minus_TWAP_cvar|registered": {
+  "rp_fresh": 1.0,
+  "rp_fresh_long_large": 1.0,
+  "rp_fresh_large": 1.0,
+  "rp_fresh_long": 1.0,
+  "rp_crypto": 1.0
+ },
+ "holm|I2_plainBRACE_minus_TWAP_mean|registered": {
+  "rp_fresh_long_large": 0.364,
+  "rp_fresh_large": 0.968,
+  "rp_fresh": 0.9846,
+  "rp_fresh_long": 0.9846,
+  "rp_crypto": 0.9846
+ },
+ "holm|I3_SNES_minus_cloneG_cvar|registered": {
+  "rp_fresh": 1.0,
+  "rp_crypto": 1.0,
+  "rp_fresh_long_large": 1.0,
+  "rp_fresh_long": 1.0,
+  "rp_fresh_large": 1.0
+ },
+ "holm|I4_adversary_minus_twin_cvar|registered": {
+  "rp_fresh_long_large": 0.229,
+  "rp_fresh_large": 0.5,
+  "rp_fresh_long": 0.5718,
+  "rp_fresh": 0.6048,
+  "rp_crypto": 0.6806
+ },
+ "holm|I1_plainBRACE_minus_TWAP_cvar|deep": {
+  "rp_crypto": 1.0,
+  "rp_fresh_large": 1.0,
+  "rp_fresh_long_large": 1.0
+ },
+ "holm|I2_plainBRACE_minus_TWAP_mean|deep": {
+  "rp_fresh_large": 0.1686,
+  "rp_fresh_long_large": 1.0,
+  "rp_crypto": 1.0
+ },
+ "holm|I4_adversary_minus_twin_cvar|deep": {
+  "rp_fresh_large": 1.0,
+  "rp_fresh_long_large": 1.0,
+  "rp_crypto": 1.0
+ },
+ "reading_I1_registered": "no difference between the sides detected"
+}

@@ -1,0 +1,89 @@
+# BRACE, Nasdaq 2025 study (BRACE_ROOT=/wd/users/s24124/BRACE_N25). Same settings as ../BRACE/configs/base.yaml except the
+# data section: Nasdaq TotalView-ITCH sample days rebuilt to LOBSTER format; whole days are the splits
+# (train 8-10 Dec 2025, validation 11 Dec, test 12 Dec, out-of-time 15 and 18 May and 12 June 2026), laid out on
+# one continuous time axis of 6-hour sessions (see brace/data/itch.py). No crypto axis.
+# Calibration effort is scaled to the larger data: residual epochs 2 (15 in the original study) and bootstrap epochs 1 (5),
+# so the number of events processed per fit is about twice the original; the KNN simulator uses the first 400,000
+# training events per asset.
+data:
+  lobster_date: 2025-12-08..2026-06-12
+  assets: [INTC, MSFT, AAPL, AMZN, GOOG]
+  train_assets: [INTC, AAPL, GOOG]
+  heldout_assets: [MSFT, AMZN]
+  levels: 10
+  K: 3
+  tick: 0.01
+  large_tick_threshold: 1.5
+  hysteresis_frac: 0.15
+  size_max: 20
+  n_max: 60
+  session: {start: 34200, end: 57600, drop_open_min: 15, drop_close_min: 15}
+  splits:
+    train: [35100, 99900]
+    val: [99900, 121500]
+    test: [121500, 143100]
+    oot: [143100, 207900]
+  days:
+  - {date: '2025-12-08', split: train}
+  - {date: '2025-12-09', split: train}
+  - {date: '2025-12-10', split: train}
+  - {date: '2025-12-11', split: val}
+  - {date: '2025-12-12', split: test}
+  - {date: '2026-05-15', split: oot}
+  - {date: '2026-05-18', split: oot}
+  - {date: '2026-06-12', split: oot}
+  itch_dir: /wd/users/s24124/BRACE/data/itch/lobster
+sim:
+  device: cuda
+  K: 3
+  events_cap_quantile: 0.999
+  theta_grid: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  theta_reinit_grid: [0.0, 0.05, 0.1, 0.2]
+  knn_max_events: 400000
+residual: {hidden: 32, b: 1.0, chunk: 256, batch: 256, epochs: 2, lr: 0.002, bootstrap_reps: 8, bootstrap_block_sec: 1800,
+  bootstrap_epochs: 1}
+execution:
+  horizons_min: [3, 6]
+  test_horizon_min: 12
+  N: 10
+  q_over_v: [0.0005, 0.003]
+  q_over_v_test: 0.006
+  participation_cap: 0.5
+  u_grid: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0]
+  placements: [MO, L1, L2, L3]
+  alpha: 0.95
+  alpha_secondary: 0.9
+  kappa_quantiles: [0.55, 0.95]
+  fee_bps: 0.0
+policy:
+  hidden: 64
+  b_pi: 2.0
+  uniform_floor: 0.02
+  awr_temperature: 1.0
+  ppo: {lr: 0.0003, clip: 0.2, epochs: 4, minibatches: 4, gae_lambda: 0.95, gamma: 1.0, ent_coef: 0.01, vf_coef: 0.5, max_grad_norm: 0.5}
+  n_envs: 1024
+  iterations: 20
+  dual: {kp: 0.05, ki: 0.01, kd: 0.0, lr: 0.05, n_kappa_bins: 8}
+  belief: {kind: switching, n_regimes: 3}
+adversary:
+  enabled: true
+  every: 3
+  lr: 0.05
+  n_envs: 512
+  mu_l: 50.0
+  mu_I: 5.0
+  mu_rt: 5.0
+  eps_mult: 1.0
+  target: cvar
+  constraints: [likelihood, impact, roundtrip]
+  probe_phis: [0.0003, 0.001, 0.003, 0.01]
+impact_band: {delta_lo: 0.4, delta_hi: 0.7, Y_lo: 0.25, Y_hi: 2.0, linear_below: 0.001}
+eval:
+  n_episodes: 2048
+  seeds_main: [0, 1, 2]
+  seeds_ablation: [0, 1]
+  bootstrap: 10000
+  practical: {half_spread_frac: 0.1, best_mean_frac: 0.05}
+compute:
+  gpus: [0, 1]
+  procs_per_gpu: 3

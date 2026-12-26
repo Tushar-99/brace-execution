@@ -1,0 +1,7 @@
+Day,Stock,"Hybrid (PPO, then evolution)",PPO,Evolution strategies,Almgren-Chriss,TWAP
+Test day,AAPL,16.16,17.17,16.24,15.94,23.20
+Test day,GOOG,7.80,8.46,7.82,7.95,13.06
+Test day,INTC,8.37,8.48,8.45,8.35,8.98
+Later months,AAPL,22.26,22.91,22.25,22.19,28.54
+Later months,GOOG,15.50,16.73,15.49,15.29,21.09
+Later months,INTC,18.14,19.87,18.33,18.29,31.91

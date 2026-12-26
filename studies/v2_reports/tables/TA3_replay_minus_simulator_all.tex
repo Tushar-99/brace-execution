@@ -1,0 +1,705 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Replay minus simulator, mean cost (hs), every method on every matching pair of sets, with 95 % seed-bootstrap intervals (A9c).}
+\label{tab:TA3_replay_minus_simulator_all}
+\begin{tabular}{llllll}
+\toprule
+Pair & Method & Group & Replay (hs) & Simulator (hs) & Replay - simulator [95\% CI] \\
+\midrule
+Test & Adaptive AC, CMA-ES schedule (A11) & Evolution & 4.1 & 13.02 & -8.92 [-9.07, -8.79] \\
+Test & A2C & Deep RL & 3.65 & 13.55 & -9.91 [-10.32, -9.49] \\
+Test & A2C + ARS & Hybrid & 4.2 & 13.06 & -8.86 [-8.89, -8.83] \\
+Test & A2C + CEM & Hybrid & 4.22 & 13.06 & -8.83 [-8.86, -8.81] \\
+Test & A2C + separable CMA-ES & Hybrid & 4.21 & 13.05 & -8.85 [-8.88, -8.81] \\
+Test & A2C + OpenAI-ES & Hybrid & 4.22 & 13.05 & -8.83 [-8.86, -8.79] \\
+Test & A2C + GA & Hybrid & 4.22 & 13.05 & -8.83 [-8.87, -8.79] \\
+Test & A2C + SNES & Hybrid & 4.2 & 13.05 & -8.85 [-8.88, -8.83] \\
+Test & Posterior ensemble (A3) & Robust RL & 4.04 & 13.43 & -9.39 [-9.43, -9.35] \\
+Test & Cross-simulator ensemble & Robust RL & 3.9 & 13.18 & -9.28 [-9.50, -9.06] \\
+Test & Cross-simulator ensemble + OpenAI-ES & Hybrid & 3.7 & 13.32 & -9.62 [-9.95, -9.28] \\
+Test & Ambiguity-averse AC (A9) & Schedule & 3.43 & 14.24 & -10.80 [-10.80, -10.80] \\
+Test & KL-robust AC (A9) & Schedule & 3.86 & 12.91 & -9.05 [-9.05, -9.05] \\
+Test & Budget-aware AC & Schedule & 3.44 & 14.27 & -10.83 [-10.83, -10.83] \\
+Test & Almgren-Chriss (AC) & Schedule & 3.44 & 14.27 & -10.83 [-10.83, -10.83] \\
+Test & AC + CEM correction & Hybrid & 4.28 & 13.07 & -8.79 [-8.83, -8.75] \\
+Test & AC + separable CMA-ES & Hybrid & 4.16 & 13.32 & -9.16 [-9.48, -8.87] \\
+Test & AC + OpenAI-ES & Hybrid & 4.11 & 13.32 & -9.21 [-9.60, -8.87] \\
+Test & AC + GA & Hybrid & 4.23 & 13.17 & -8.94 [-9.23, -8.75] \\
+Test & AC, passive child orders & Schedule & 3.9 & 9.75 & -5.85 [-5.85, -5.85] \\
+Test & AC, passive + imbalance gate & Schedule & 3.71 & 12.45 & -8.73 [-8.73, -8.73] \\
+Test & ARS & Evolution & 4.11 & 13.06 & -8.95 [-8.97, -8.93] \\
+Test & Best single expert & Schedule & 3.44 & 14.27 & -10.83 [-10.83, -10.83] \\
+Test & BRACE (constrained adversary) & BRACE & 4.1 & 12.85 & -8.75 [-9.09, -8.41] \\
+Test & BRACE + OpenAI-ES & BRACE & 3.63 & 13.56 & -9.92 [-10.20, -9.69] \\
+Test & BRACE ablation: impact + round-trip only & BRACE & 4.04 & 13.24 & -9.20 [-9.44, -8.89] \\
+Test & BRACE ablation: likelihood constraint only & BRACE & 4.01 & 12.88 & -8.86 [-9.26, -8.45] \\
+Test & BRACE ablation: adversary on mean cost & BRACE & 3.96 & 13.38 & -9.42 [-9.47, -9.37] \\
+Test & Cross-entropy method & Evolution & 4.07 & 13.09 & -9.02 [-9.16, -8.91] \\
+Test & CJ placement (TWAP, limit orders) & Schedule & 3.57 & 13.17 & -9.60 [-9.60, -9.60] \\
+Test & Separable CMA-ES & Evolution & 4.1 & 13.05 & -8.95 [-8.97, -8.93] \\
+Test & Double DQN (market orders) & Deep RL & 4.31 & 13.02 & -8.71 [-9.02, -8.39] \\
+Test & Double DQN (placement) & Deep RL & 4.07 & 12.73 & -8.67 [-9.32, -8.09] \\
+Test & Double DQN + ARS & Hybrid & 3.8 & 13.72 & -9.92 [-10.16, -9.66] \\
+Test & Double DQN + CEM & Hybrid & 3.86 & 13.13 & -9.26 [-9.91, -8.61] \\
+Test & Double DQN + separable CMA-ES & Hybrid & 3.85 & 13.46 & -9.60 [-9.90, -9.26] \\
+Test & Double DQN + OpenAI-ES & Hybrid & 3.83 & 13.57 & -9.74 [-10.07, -9.40] \\
+Test & Double DQN + GA & Hybrid & 3.89 & 13.22 & -9.33 [-9.87, -8.80] \\
+Test & Double DQN + SNES & Hybrid & 3.85 & 13.64 & -9.78 [-10.05, -9.52] \\
+Test & Seed ensemble: A2C + GA & Seed ensemble & 4.22 & 13.07 & -8.85 [-8.85, -8.85] \\
+Test & Seed ensemble: PPO + CMA-ES & Seed ensemble & 4.18 & 13.09 & -8.91 [-8.91, -8.91] \\
+Test & Evolution strategies & Evolution & 4.0 & 13.25 & -9.25 [-9.70, -8.92] \\
+Test & Genetic algorithm & Evolution & 4.09 & 13.03 & -8.94 [-9.09, -8.82] \\
+Test & Imbalance placement (TWAP) & Schedule & 3.78 & 12.71 & -8.93 [-8.93, -8.93] \\
+Test & Logistic-normal actor-critic & Deep RL & 4.33 & 12.57 & -8.24 [-8.98, -7.45] \\
+Test & MOPO penalty (A5) & Robust RL & 3.52 & 14.09 & -10.58 [-10.78, -10.35] \\
+Test & Obizhaeva-Wang & Schedule & 3.5 & 14.32 & -10.83 [-10.83, -10.83] \\
+Test & POV (percentage of volume) & Schedule & 4.21 & 11.57 & -7.36 [-7.36, -7.36] \\
+Test & PPO + ARS & Hybrid & 4.19 & 13.07 & -8.87 [-8.90, -8.85] \\
+Test & PPO + CEM & Hybrid & 4.19 & 13.07 & -8.89 [-8.91, -8.86] \\
+Test & PPO + separable CMA-ES & Hybrid & 4.16 & 13.05 & -8.89 [-8.98, -8.81] \\
+Test & Recurrent PPO + domain randomisation & Robust RL & 4.26 & 13.04 & -8.77 [-8.77, -8.77] \\
+Test & PPO then ES (hybrid) & Hybrid & 4.16 & 13.05 & -8.89 [-8.98, -8.82] \\
+Test & PPO + GA & Hybrid & 4.18 & 13.07 & -8.88 [-8.91, -8.86] \\
+Test & Recurrent PPO, mean-variance & Deep RL & 4.26 & 13.04 & -8.77 [-8.77, -8.77] \\
+Test & PPO + SNES & Hybrid & 4.2 & 13.08 & -8.88 [-8.90, -8.86] \\
+Test & RAMBO-style adversary & Robust RL & 4.24 & 12.88 & -8.64 [-9.05, -8.22] \\
+Test & SNES & Evolution & 4.1 & 13.06 & -8.96 [-8.99, -8.93] \\
+Test & PPO & Deep RL & 3.8 & 13.18 & -9.38 [-9.53, -9.22] \\
+Test & PPO, day-randomised & Robust RL & 3.8 & 13.23 & -9.43 [-9.62, -9.25] \\
+Test & TWAP & Schedule & 3.43 & 14.24 & -10.80 [-10.80, -10.80] \\
+Test & TWAP with limit orders & Schedule & 4.92 & 6.94 & -2.02 [-2.02, -2.02] \\
+Test & VWAP & Schedule & 3.43 & 14.24 & -10.80 [-10.80, -10.80] \\
+Later test & Adaptive AC, CMA-ES schedule (A11) & Evolution & 3.58 & 9.18 & -5.59 [-5.98, -5.20] \\
+Later test & A2C & Deep RL & 2.81 & 8.26 & -5.45 [-5.90, -5.01] \\
+Later test & A2C + ARS & Hybrid & 3.83 & 9.66 & -5.82 [-5.85, -5.79] \\
+Later test & A2C + CEM & Hybrid & 3.86 & 9.68 & -5.82 [-5.87, -5.77] \\
+Later test & A2C + separable CMA-ES & Hybrid & 3.85 & 9.65 & -5.80 [-5.85, -5.76] \\
+Later test & A2C + OpenAI-ES & Hybrid & 3.87 & 9.67 & -5.80 [-5.83, -5.77] \\
+Later test & A2C + GA & Hybrid & 3.88 & 9.67 & -5.80 [-5.86, -5.73] \\
+Later test & A2C + SNES & Hybrid & 3.84 & 9.66 & -5.81 [-5.85, -5.78] \\
+Later test & Posterior ensemble (A3) & Robust RL & 3.49 & 9.33 & -5.84 [-5.91, -5.77] \\
+Later test & Cross-simulator ensemble & Robust RL & 3.3 & 8.84 & -5.54 [-6.05, -4.99] \\
+Later test & Cross-simulator ensemble + OpenAI-ES & Hybrid & 3.04 & 8.44 & -5.40 [-6.02, -4.85] \\
+Later test & Ambiguity-averse AC (A9) & Schedule & 2.5 & 8.06 & -5.56 [-5.56, -5.56] \\
+Later test & KL-robust AC (A9) & Schedule & 3.41 & 9.1 & -5.69 [-5.69, -5.69] \\
+Later test & Budget-aware AC & Schedule & 2.58 & 8.07 & -5.49 [-5.49, -5.49] \\
+Later test & Almgren-Chriss (AC) & Schedule & 2.58 & 8.07 & -5.49 [-5.49, -5.49] \\
+Later test & AC + CEM correction & Hybrid & 3.91 & 9.73 & -5.82 [-5.85, -5.79] \\
+Later test & AC + separable CMA-ES & Hybrid & 3.75 & 9.55 & -5.79 [-6.05, -5.53] \\
+Later test & AC + OpenAI-ES & Hybrid & 3.67 & 9.44 & -5.77 [-6.26, -5.28] \\
+Later test & AC + GA & Hybrid & 3.85 & 9.63 & -5.79 [-5.97, -5.61] \\
+Later test & AC, passive child orders & Schedule & 3.23 & 8.18 & -4.95 [-4.95, -4.95] \\
+Later test & AC, passive + imbalance gate & Schedule & 3.0 & 8.58 & -5.57 [-5.57, -5.57] \\
+Later test & ARS & Evolution & 3.65 & 9.56 & -5.91 [-5.97, -5.85] \\
+Later test & Best single expert & Schedule & 2.58 & 8.07 & -5.49 [-5.49, -5.49] \\
+Later test & BRACE (constrained adversary) & BRACE & 3.43 & 8.57 & -5.14 [-5.55, -4.67] \\
+Later test & BRACE + OpenAI-ES & BRACE & 2.95 & 8.42 & -5.46 [-5.72, -5.23] \\
+Later test & BRACE ablation: impact + round-trip only & BRACE & 3.36 & 8.88 & -5.52 [-5.90, -5.05] \\
+Later test & BRACE ablation: likelihood constraint only & BRACE & 3.38 & 8.64 & -5.26 [-5.53, -5.03] \\
+Later test & BRACE ablation: adversary on mean cost & BRACE & 3.34 & 9.22 & -5.88 [-5.95, -5.80] \\
+Later test & Cross-entropy method & Evolution & 3.55 & 9.4 & -5.85 [-6.23, -5.42] \\
+Later test & CJ placement (TWAP, limit orders) & Schedule & 2.54 & 7.97 & -5.43 [-5.43, -5.43] \\
+Later test & Separable CMA-ES & Evolution & 3.62 & 9.55 & -5.93 [-5.98, -5.88] \\
+Later test & Double DQN (market orders) & Deep RL & 3.41 & 8.16 & -4.76 [-5.36, -4.14] \\
+Later test & Double DQN (placement) & Deep RL & 3.18 & 8.38 & -5.20 [-5.50, -4.89] \\
+Later test & Double DQN + ARS & Hybrid & 3.08 & 8.93 & -5.86 [-6.15, -5.60] \\
+Later test & Double DQN + CEM & Hybrid & 3.1 & 8.88 & -5.78 [-5.97, -5.60] \\
+Later test & Double DQN + separable CMA-ES & Hybrid & 3.09 & 8.94 & -5.85 [-6.13, -5.55] \\
+Later test & Double DQN + OpenAI-ES & Hybrid & 3.09 & 8.98 & -5.88 [-6.13, -5.63] \\
+Later test & Double DQN + GA & Hybrid & 3.14 & 8.8 & -5.66 [-5.85, -5.47] \\
+Later test & Double DQN + SNES & Hybrid & 3.11 & 8.86 & -5.75 [-6.01, -5.49] \\
+Later test & Seed ensemble: A2C + GA & Seed ensemble & 3.87 & 9.67 & -5.80 [-5.80, -5.80] \\
+Later test & Seed ensemble: PPO + CMA-ES & Seed ensemble & 3.82 & 9.64 & -5.82 [-5.82, -5.82] \\
+Later test & Evolution strategies & Evolution & 3.46 & 9.2 & -5.74 [-6.36, -4.98] \\
+Later test & Genetic algorithm & Evolution & 3.61 & 9.42 & -5.80 [-6.07, -5.47] \\
+Later test & Imbalance placement (TWAP) & Schedule & 2.8 & 8.28 & -5.48 [-5.48, -5.48] \\
+Later test & Logistic-normal actor-critic & Deep RL & 3.24 & 7.5 & -4.25 [-4.91, -3.70] \\
+Later test & MOPO penalty (A5) & Robust RL & 2.5 & 7.71 & -5.22 [-5.43, -4.86] \\
+Later test & Obizhaeva-Wang & Schedule & 2.61 & 7.79 & -5.18 [-5.18, -5.18] \\
+Later test & POV (percentage of volume) & Schedule & 3.58 & 6.48 & -2.90 [-2.90, -2.90] \\
+Later test & PPO + ARS & Hybrid & 3.83 & 9.65 & -5.82 [-5.84, -5.80] \\
+Later test & PPO + CEM & Hybrid & 3.81 & 9.64 & -5.83 [-5.86, -5.79] \\
+Later test & PPO + separable CMA-ES & Hybrid & 3.75 & 9.59 & -5.84 [-6.01, -5.68] \\
+Later test & Recurrent PPO + domain randomisation & Robust RL & 3.95 & 9.73 & -5.79 [-5.79, -5.79] \\
+Later test & PPO then ES (hybrid) & Hybrid & 3.77 & 9.59 & -5.82 [-6.00, -5.67] \\
+Later test & PPO + GA & Hybrid & 3.8 & 9.64 & -5.83 [-5.89, -5.78] \\
+Later test & Recurrent PPO, mean-variance & Deep RL & 3.95 & 9.73 & -5.79 [-5.79, -5.79] \\
+Later test & PPO + SNES & Hybrid & 3.83 & 9.65 & -5.82 [-5.87, -5.77] \\
+Later test & RAMBO-style adversary & Robust RL & 3.52 & 8.62 & -5.10 [-5.38, -4.84] \\
+Later test & SNES & Evolution & 3.66 & 9.55 & -5.89 [-5.92, -5.86] \\
+Later test & PPO & Deep RL & 3.12 & 8.61 & -5.49 [-5.93, -5.06] \\
+Later test & PPO, day-randomised & Robust RL & 3.08 & 8.55 & -5.47 [-5.85, -5.11] \\
+Later test & TWAP & Schedule & 2.5 & 8.06 & -5.56 [-5.56, -5.56] \\
+Later test & TWAP with limit orders & Schedule & 3.84 & 7.87 & -4.02 [-4.02, -4.02] \\
+Later test & VWAP & Schedule & 2.5 & 8.06 & -5.56 [-5.56, -5.56] \\
+Held-out stocks & Adaptive AC, CMA-ES schedule (A11) & Evolution & 4.46 & 14.98 & -10.52 [-11.03, -10.10] \\
+Held-out stocks & A2C & Deep RL & 3.9 & 17.39 & -13.49 [-14.80, -12.14] \\
+Held-out stocks & A2C + ARS & Hybrid & 4.73 & 14.73 & -10.00 [-10.06, -9.94] \\
+Held-out stocks & A2C + CEM & Hybrid & 4.76 & 14.65 & -9.89 [-9.98, -9.82] \\
+Held-out stocks & A2C + separable CMA-ES & Hybrid & 4.74 & 14.67 & -9.93 [-9.99, -9.87] \\
+Held-out stocks & A2C + OpenAI-ES & Hybrid & 4.77 & 14.66 & -9.88 [-9.93, -9.83] \\
+Held-out stocks & A2C + GA & Hybrid & 4.78 & 14.69 & -9.90 [-9.99, -9.81] \\
+Held-out stocks & A2C + SNES & Hybrid & 4.74 & 14.71 & -9.97 [-10.01, -9.92] \\
+Held-out stocks & Posterior ensemble (A3) & Robust RL & 4.5 & 15.68 & -11.18 [-11.23, -11.12] \\
+Held-out stocks & Cross-simulator ensemble & Robust RL & 4.3 & 16.09 & -11.79 [-12.70, -10.90] \\
+Held-out stocks & Cross-simulator ensemble + OpenAI-ES & Hybrid & 4.05 & 16.78 & -12.74 [-13.47, -11.71] \\
+Held-out stocks & Ambiguity-averse AC (A9) & Schedule & 3.63 & 19.1 & -15.47 [-15.47, -15.47] \\
+Held-out stocks & KL-robust AC (A9) & Schedule & 4.27 & 14.79 & -10.51 [-10.51, -10.51] \\
+Held-out stocks & Budget-aware AC & Schedule & 3.67 & 18.56 & -14.88 [-14.88, -14.88] \\
+Held-out stocks & Almgren-Chriss (AC) & Schedule & 3.67 & 18.56 & -14.88 [-14.88, -14.88] \\
+Held-out stocks & AC + CEM correction & Hybrid & 4.78 & 14.65 & -9.87 [-9.94, -9.81] \\
+Held-out stocks & AC + separable CMA-ES & Hybrid & 4.67 & 15.25 & -10.59 [-11.24, -9.97] \\
+Held-out stocks & AC + OpenAI-ES & Hybrid & 4.59 & 15.3 & -10.71 [-11.59, -9.93] \\
+Held-out stocks & AC + GA & Hybrid & 4.73 & 15.03 & -10.30 [-10.84, -9.92] \\
+Held-out stocks & AC, passive child orders & Schedule & 4.33 & 14.93 & -10.59 [-10.59, -10.59] \\
+Held-out stocks & AC, passive + imbalance gate & Schedule & 4.03 & 16.9 & -12.88 [-12.88, -12.88] \\
+Held-out stocks & ARS & Evolution & 4.57 & 15.1 & -10.53 [-10.71, -10.35] \\
+Held-out stocks & Best single expert & Schedule & 3.67 & 18.56 & -14.88 [-14.88, -14.88] \\
+Held-out stocks & BRACE (constrained adversary) & BRACE & 4.39 & 16.81 & -12.42 [-13.64, -11.43] \\
+Held-out stocks & BRACE + OpenAI-ES & BRACE & 3.95 & 16.73 & -12.77 [-13.41, -12.19] \\
+Held-out stocks & BRACE ablation: impact + round-trip only & BRACE & 4.41 & 16.48 & -12.07 [-13.79, -11.15] \\
+Held-out stocks & BRACE ablation: likelihood constraint only & BRACE & 4.32 & 16.42 & -12.10 [-12.62, -11.57] \\
+Held-out stocks & BRACE ablation: adversary on mean cost & BRACE & 4.4 & 15.62 & -11.21 [-11.25, -11.18] \\
+Held-out stocks & Cross-entropy method & Evolution & 4.48 & 15.13 & -10.66 [-11.02, -10.35] \\
+Held-out stocks & CJ placement (TWAP, limit orders) & Schedule & 3.69 & 19.22 & -15.53 [-15.53, -15.53] \\
+Held-out stocks & Separable CMA-ES & Evolution & 4.55 & 15.12 & -10.57 [-10.72, -10.41] \\
+Held-out stocks & Double DQN (market orders) & Deep RL & 4.24 & 14.71 & -10.47 [-11.69, -9.61] \\
+Held-out stocks & Double DQN (placement) & Deep RL & 4.05 & 15.72 & -11.67 [-12.41, -10.92] \\
+Held-out stocks & Double DQN + ARS & Hybrid & 4.04 & 16.1 & -12.06 [-12.67, -11.55] \\
+Held-out stocks & Double DQN + CEM & Hybrid & 4.0 & 15.95 & -11.95 [-12.63, -11.37] \\
+Held-out stocks & Double DQN + separable CMA-ES & Hybrid & 4.05 & 15.85 & -11.80 [-12.20, -11.46] \\
+Held-out stocks & Double DQN + OpenAI-ES & Hybrid & 4.07 & 16.04 & -11.97 [-12.61, -11.34] \\
+Held-out stocks & Double DQN + GA & Hybrid & 4.05 & 15.95 & -11.89 [-12.44, -11.45] \\
+Held-out stocks & Double DQN + SNES & Hybrid & 4.05 & 16.03 & -11.98 [-12.63, -11.39] \\
+Held-out stocks & Seed ensemble: A2C + GA & Seed ensemble & 4.77 & 14.72 & -9.95 [-9.95, -9.95] \\
+Held-out stocks & Seed ensemble: PPO + CMA-ES & Seed ensemble & 4.72 & 14.76 & -10.04 [-10.04, -10.04] \\
+Held-out stocks & Evolution strategies & Evolution & 4.37 & 15.93 & -11.56 [-13.41, -10.39] \\
+Held-out stocks & Genetic algorithm & Evolution & 4.48 & 15.28 & -10.80 [-11.17, -10.42] \\
+Held-out stocks & Imbalance placement (TWAP) & Schedule & 3.97 & 19.53 & -15.56 [-15.56, -15.56] \\
+Held-out stocks & Logistic-normal actor-critic & Deep RL & 4.16 & 21.87 & -17.72 [-18.80, -16.82] \\
+Held-out stocks & MOPO penalty (A5) & Robust RL & 3.57 & 19.35 & -15.77 [-16.10, -15.53] \\
+Held-out stocks & Obizhaeva-Wang & Schedule & 3.68 & 18.83 & -15.15 [-15.15, -15.15] \\
+Held-out stocks & POV (percentage of volume) & Schedule & 4.59 & 19.33 & -14.75 [-14.75, -14.75] \\
+Held-out stocks & PPO + ARS & Hybrid & 4.73 & 14.76 & -10.04 [-10.08, -10.00] \\
+Held-out stocks & PPO + CEM & Hybrid & 4.7 & 14.77 & -10.07 [-10.18, -9.96] \\
+Held-out stocks & PPO + separable CMA-ES & Hybrid & 4.69 & 14.82 & -10.14 [-10.31, -9.99] \\
+Held-out stocks & Recurrent PPO + domain randomisation & Robust RL & 4.83 & 14.57 & -9.74 [-9.74, -9.74] \\
+Held-out stocks & PPO then ES (hybrid) & Hybrid & 4.7 & 14.82 & -10.12 [-10.30, -9.99] \\
+Held-out stocks & PPO + GA & Hybrid & 4.7 & 14.77 & -10.07 [-10.19, -9.97] \\
+Held-out stocks & Recurrent PPO, mean-variance & Deep RL & 4.83 & 14.57 & -9.74 [-9.74, -9.74] \\
+Held-out stocks & PPO + SNES & Hybrid & 4.73 & 14.78 & -10.05 [-10.13, -9.98] \\
+Held-out stocks & RAMBO-style adversary & Robust RL & 4.47 & 17.37 & -12.89 [-14.30, -11.49] \\
+Held-out stocks & SNES & Evolution & 4.57 & 15.04 & -10.47 [-10.73, -10.29] \\
+Held-out stocks & PPO & Deep RL & 4.16 & 16.28 & -12.12 [-12.80, -11.43] \\
+Held-out stocks & PPO, day-randomised & Robust RL & 4.12 & 16.39 & -12.28 [-13.01, -11.61] \\
+Held-out stocks & TWAP & Schedule & 3.63 & 19.1 & -15.47 [-15.47, -15.47] \\
+Held-out stocks & TWAP with limit orders & Schedule & 4.73 & 19.44 & -14.71 [-14.71, -14.71] \\
+Held-out stocks & VWAP & Schedule & 3.63 & 19.1 & -15.47 [-15.47, -15.47] \\
+Untouched, test & Adaptive AC, CMA-ES schedule (A11) & Evolution & 3.11 & 6.91 & -3.80 [-3.96, -3.66] \\
+Untouched, test & A2C & Deep RL & 2.55 & 6.82 & -4.27 [-4.49, -4.04] \\
+Untouched, test & A2C + ARS & Hybrid & 3.32 & 6.92 & -3.60 [-3.62, -3.57] \\
+Untouched, test & A2C + CEM & Hybrid & 3.33 & 6.91 & -3.58 [-3.61, -3.56] \\
+Untouched, test & A2C + separable CMA-ES & Hybrid & 3.33 & 6.91 & -3.58 [-3.61, -3.55] \\
+Untouched, test & A2C + OpenAI-ES & Hybrid & 3.34 & 6.93 & -3.59 [-3.61, -3.57] \\
+Untouched, test & A2C + GA & Hybrid & 3.34 & 6.92 & -3.58 [-3.61, -3.55] \\
+Untouched, test & A2C + SNES & Hybrid & 3.32 & 6.92 & -3.59 [-3.62, -3.57] \\
+Untouched, test & Posterior ensemble (A3) & Robust RL & 3.09 & 6.93 & -3.84 [-3.90, -3.78] \\
+Untouched, test & Cross-simulator ensemble & Robust RL & 2.93 & 6.92 & -3.99 [-4.15, -3.82] \\
+Untouched, test & Cross-simulator ensemble + OpenAI-ES & Hybrid & 2.7 & 6.93 & -4.24 [-4.45, -3.97] \\
+Untouched, test & Ambiguity-averse AC (A9) & Schedule & 2.3 & 6.92 & -4.61 [-4.61, -4.61] \\
+Untouched, test & KL-robust AC (A9) & Schedule & 2.97 & 6.77 & -3.80 [-3.80, -3.80] \\
+Untouched, test & Budget-aware AC & Schedule & 2.34 & 6.86 & -4.53 [-4.53, -4.53] \\
+Untouched, test & Almgren-Chriss (AC) & Schedule & 2.34 & 6.86 & -4.53 [-4.53, -4.53] \\
+Untouched, test & AC + CEM correction & Hybrid & 3.36 & 6.96 & -3.60 [-3.64, -3.57] \\
+Untouched, test & AC + separable CMA-ES & Hybrid & 3.21 & 6.95 & -3.74 [-3.90, -3.59] \\
+Untouched, test & AC + OpenAI-ES & Hybrid & 3.16 & 6.96 & -3.81 [-4.13, -3.57] \\
+Untouched, test & AC + GA & Hybrid & 3.3 & 6.94 & -3.64 [-3.79, -3.56] \\
+Untouched, test & AC, passive child orders & Schedule & 2.8 & 6.84 & -4.05 [-4.05, -4.05] \\
+Untouched, test & AC, passive + imbalance gate & Schedule & 2.62 & 7.17 & -4.55 [-4.55, -4.55] \\
+Untouched, test & ARS & Evolution & 3.18 & 6.86 & -3.68 [-3.72, -3.63] \\
+Untouched, test & Best single expert & Schedule & 2.34 & 6.86 & -4.53 [-4.53, -4.53] \\
+Untouched, test & BRACE (constrained adversary) & BRACE & 3.05 & 7.38 & -4.33 [-4.86, -3.87] \\
+Untouched, test & BRACE + OpenAI-ES & BRACE & 2.63 & 6.89 & -4.26 [-4.41, -4.12] \\
+Untouched, test & BRACE ablation: impact + round-trip only & BRACE & 3.02 & 7.16 & -4.14 [-4.74, -3.74] \\
+Untouched, test & BRACE ablation: likelihood constraint only & BRACE & 2.99 & 7.27 & -4.28 [-4.56, -4.01] \\
+Untouched, test & BRACE ablation: adversary on mean cost & BRACE & 2.97 & 6.87 & -3.90 [-3.94, -3.85] \\
+Untouched, test & Cross-entropy method & Evolution & 3.09 & 6.89 & -3.80 [-4.05, -3.65] \\
+Untouched, test & CJ placement (TWAP, limit orders) & Schedule & 2.29 & 7.24 & -4.95 [-4.95, -4.95] \\
+Untouched, test & Separable CMA-ES & Evolution & 3.15 & 6.85 & -3.70 [-3.73, -3.67] \\
+Untouched, test & Double DQN (market orders) & Deep RL & 2.98 & 6.33 & -3.35 [-3.55, -3.11] \\
+Untouched, test & Double DQN (placement) & Deep RL & 2.78 & 6.5 & -3.72 [-3.98, -3.44] \\
+Untouched, test & Double DQN + ARS & Hybrid & 2.6 & 6.81 & -4.21 [-4.36, -4.02] \\
+Untouched, test & Double DQN + CEM & Hybrid & 2.64 & 6.55 & -3.91 [-4.19, -3.63] \\
+Untouched, test & Double DQN + separable CMA-ES & Hybrid & 2.59 & 6.69 & -4.10 [-4.31, -3.90] \\
+Untouched, test & Double DQN + OpenAI-ES & Hybrid & 2.6 & 6.76 & -4.16 [-4.34, -3.92] \\
+Untouched, test & Double DQN + GA & Hybrid & 2.63 & 6.66 & -4.03 [-4.24, -3.81] \\
+Untouched, test & Double DQN + SNES & Hybrid & 2.63 & 6.72 & -4.09 [-4.35, -3.81] \\
+Untouched, test & Seed ensemble: A2C + GA & Seed ensemble & 3.35 & 6.93 & -3.59 [-3.59, -3.59] \\
+Untouched, test & Seed ensemble: PPO + CMA-ES & Seed ensemble & 3.31 & 6.89 & -3.58 [-3.58, -3.58] \\
+Untouched, test & Evolution strategies & Evolution & 3.03 & 6.85 & -3.83 [-4.20, -3.62] \\
+Untouched, test & Genetic algorithm & Evolution & 3.16 & 6.88 & -3.72 [-3.85, -3.60] \\
+Untouched, test & Imbalance placement (TWAP) & Schedule & 2.53 & 7.77 & -5.24 [-5.24, -5.24] \\
+Untouched, test & Logistic-normal actor-critic & Deep RL & 3.26 & 6.78 & -3.52 [-3.85, -3.20] \\
+Untouched, test & MOPO penalty (A5) & Robust RL & 2.27 & 6.8 & -4.52 [-4.54, -4.50] \\
+Untouched, test & Obizhaeva-Wang & Schedule & 2.36 & 6.76 & -4.39 [-4.39, -4.39] \\
+Untouched, test & POV (percentage of volume) & Schedule & 3.51 & 7.01 & -3.50 [-3.50, -3.50] \\
+Untouched, test & PPO + ARS & Hybrid & 3.32 & 6.91 & -3.59 [-3.61, -3.57] \\
+Untouched, test & PPO + CEM & Hybrid & 3.3 & 6.9 & -3.61 [-3.63, -3.58] \\
+Untouched, test & PPO + separable CMA-ES & Hybrid & 3.26 & 6.89 & -3.63 [-3.75, -3.55] \\
+Untouched, test & Recurrent PPO + domain randomisation & Robust RL & 3.38 & 6.93 & -3.55 [-3.55, -3.55] \\
+Untouched, test & PPO then ES (hybrid) & Hybrid & 3.27 & 6.9 & -3.62 [-3.75, -3.54] \\
+Untouched, test & PPO + GA & Hybrid & 3.29 & 6.89 & -3.60 [-3.64, -3.56] \\
+Untouched, test & Recurrent PPO, mean-variance & Deep RL & 3.38 & 6.93 & -3.55 [-3.55, -3.55] \\
+Untouched, test & PPO + SNES & Hybrid & 3.31 & 6.9 & -3.58 [-3.62, -3.55] \\
+Untouched, test & RAMBO-style adversary & Robust RL & 3.13 & 7.58 & -4.44 [-5.03, -3.89] \\
+Untouched, test & SNES & Evolution & 3.19 & 6.86 & -3.67 [-3.70, -3.64] \\
+Untouched, test & PPO & Deep RL & 2.79 & 6.87 & -4.08 [-4.22, -3.94] \\
+Untouched, test & PPO, day-randomised & Robust RL & 2.75 & 6.88 & -4.13 [-4.25, -4.00] \\
+Untouched, test & TWAP & Schedule & 2.3 & 6.92 & -4.61 [-4.61, -4.61] \\
+Untouched, test & TWAP with limit orders & Schedule & 3.32 & 8.15 & -4.83 [-4.83, -4.83] \\
+Untouched, test & VWAP & Schedule & 2.3 & 6.92 & -4.61 [-4.61, -4.61] \\
+Untouched, later & Adaptive AC, CMA-ES schedule (A11) & Evolution & 3.42 & 6.78 & -3.37 [-3.55, -3.20] \\
+Untouched, later & A2C & Deep RL & 2.99 & 7.3 & -4.32 [-4.76, -3.86] \\
+Untouched, later & A2C + ARS & Hybrid & 3.52 & 6.69 & -3.16 [-3.18, -3.15] \\
+Untouched, later & A2C + CEM & Hybrid & 3.53 & 6.67 & -3.14 [-3.17, -3.11] \\
+Untouched, later & A2C + separable CMA-ES & Hybrid & 3.54 & 6.67 & -3.13 [-3.16, -3.10] \\
+Untouched, later & A2C + OpenAI-ES & Hybrid & 3.55 & 6.68 & -3.13 [-3.16, -3.11] \\
+Untouched, later & A2C + GA & Hybrid & 3.54 & 6.67 & -3.14 [-3.16, -3.11] \\
+Untouched, later & A2C + SNES & Hybrid & 3.53 & 6.68 & -3.16 [-3.17, -3.14] \\
+Untouched, later & Posterior ensemble (A3) & Robust RL & 3.39 & 6.88 & -3.49 [-3.52, -3.46] \\
+Untouched, later & Cross-simulator ensemble & Robust RL & 3.28 & 6.95 & -3.68 [-4.00, -3.43] \\
+Untouched, later & Cross-simulator ensemble + OpenAI-ES & Hybrid & 3.09 & 7.02 & -3.92 [-4.15, -3.67] \\
+Untouched, later & Ambiguity-averse AC (A9) & Schedule & 2.81 & 7.82 & -5.01 [-5.01, -5.01] \\
+Untouched, later & KL-robust AC (A9) & Schedule & 3.24 & 6.66 & -3.42 [-3.42, -3.42] \\
+Untouched, later & Budget-aware AC & Schedule & 2.82 & 7.37 & -4.55 [-4.55, -4.55] \\
+Untouched, later & Almgren-Chriss (AC) & Schedule & 2.82 & 7.37 & -4.55 [-4.55, -4.55] \\
+Untouched, later & AC + CEM correction & Hybrid & 3.56 & 6.67 & -3.11 [-3.14, -3.08] \\
+Untouched, later & AC + separable CMA-ES & Hybrid & 3.45 & 6.74 & -3.29 [-3.44, -3.15] \\
+Untouched, later & AC + OpenAI-ES & Hybrid & 3.42 & 6.83 & -3.41 [-3.74, -3.12] \\
+Untouched, later & AC + GA & Hybrid & 3.53 & 6.7 & -3.18 [-3.29, -3.09] \\
+Untouched, later & AC, passive child orders & Schedule & 3.17 & 7.01 & -3.84 [-3.84, -3.84] \\
+Untouched, later & AC, passive + imbalance gate & Schedule & 3.06 & 7.46 & -4.41 [-4.41, -4.41] \\
+Untouched, later & ARS & Evolution & 3.43 & 6.72 & -3.29 [-3.32, -3.26] \\
+Untouched, later & Best single expert & Schedule & 2.82 & 7.37 & -4.55 [-4.55, -4.55] \\
+Untouched, later & BRACE (constrained adversary) & BRACE & 3.47 & 7.56 & -4.10 [-4.85, -3.45] \\
+Untouched, later & BRACE + OpenAI-ES & BRACE & 3.02 & 7.1 & -4.08 [-4.28, -3.88] \\
+Untouched, later & BRACE ablation: impact + round-trip only & BRACE & 3.39 & 7.25 & -3.86 [-4.74, -3.29] \\
+Untouched, later & BRACE ablation: likelihood constraint only & BRACE & 3.41 & 7.54 & -4.13 [-4.61, -3.69] \\
+Untouched, later & BRACE ablation: adversary on mean cost & BRACE & 3.3 & 6.79 & -3.49 [-3.53, -3.46] \\
+Untouched, later & Cross-entropy method & Evolution & 3.36 & 6.78 & -3.42 [-3.67, -3.23] \\
+Untouched, later & CJ placement (TWAP, limit orders) & Schedule & 2.84 & 8.19 & -5.35 [-5.35, -5.35] \\
+Untouched, later & Separable CMA-ES & Evolution & 3.4 & 6.73 & -3.33 [-3.36, -3.30] \\
+Untouched, later & Double DQN (market orders) & Deep RL & 3.46 & 6.91 & -3.45 [-3.76, -3.13] \\
+Untouched, later & Double DQN (placement) & Deep RL & 3.26 & 6.93 & -3.67 [-4.02, -3.33] \\
+Untouched, later & Double DQN + ARS & Hybrid & 3.01 & 6.93 & -3.92 [-4.09, -3.73] \\
+Untouched, later & Double DQN + CEM & Hybrid & 3.1 & 6.85 & -3.76 [-3.91, -3.59] \\
+Untouched, later & Double DQN + separable CMA-ES & Hybrid & 3.01 & 7.01 & -4.00 [-4.24, -3.76] \\
+Untouched, later & Double DQN + OpenAI-ES & Hybrid & 3.04 & 7.0 & -3.95 [-4.20, -3.71] \\
+Untouched, later & Double DQN + GA & Hybrid & 3.13 & 6.85 & -3.72 [-3.97, -3.47] \\
+Untouched, later & Double DQN + SNES & Hybrid & 3.06 & 7.06 & -4.00 [-4.14, -3.83] \\
+Untouched, later & Seed ensemble: A2C + GA & Seed ensemble & 3.55 & 6.7 & -3.15 [-3.15, -3.15] \\
+Untouched, later & Seed ensemble: PPO + CMA-ES & Seed ensemble & 3.52 & 6.68 & -3.16 [-3.16, -3.16] \\
+Untouched, later & Evolution strategies & Evolution & 3.33 & 6.94 & -3.62 [-4.13, -3.24] \\
+Untouched, later & Genetic algorithm & Evolution & 3.41 & 6.73 & -3.32 [-3.42, -3.24] \\
+Untouched, later & Imbalance placement (TWAP) & Schedule & 3.07 & 8.55 & -5.47 [-5.47, -5.47] \\
+Untouched, later & Logistic-normal actor-critic & Deep RL & 3.55 & 8.63 & -5.08 [-5.47, -4.72] \\
+Untouched, later & MOPO penalty (A5) & Robust RL & 2.8 & 7.79 & -4.99 [-5.15, -4.83] \\
+Untouched, later & Obizhaeva-Wang & Schedule & 2.85 & 7.41 & -4.56 [-4.56, -4.56] \\
+Untouched, later & POV (percentage of volume) & Schedule & 3.91 & 8.59 & -4.67 [-4.67, -4.67] \\
+Untouched, later & PPO + ARS & Hybrid & 3.53 & 6.69 & -3.15 [-3.16, -3.15] \\
+Untouched, later & PPO + CEM & Hybrid & 3.5 & 6.69 & -3.19 [-3.22, -3.16] \\
+Untouched, later & PPO + separable CMA-ES & Hybrid & 3.49 & 6.68 & -3.19 [-3.26, -3.13] \\
+Untouched, later & Recurrent PPO + domain randomisation & Robust RL & 3.57 & 6.65 & -3.08 [-3.08, -3.08] \\
+Untouched, later & PPO then ES (hybrid) & Hybrid & 3.5 & 6.69 & -3.19 [-3.26, -3.14] \\
+Untouched, later & PPO + GA & Hybrid & 3.5 & 6.69 & -3.19 [-3.23, -3.14] \\
+Untouched, later & Recurrent PPO, mean-variance & Deep RL & 3.57 & 6.65 & -3.08 [-3.08, -3.08] \\
+Untouched, later & PPO + SNES & Hybrid & 3.53 & 6.69 & -3.17 [-3.19, -3.14] \\
+Untouched, later & RAMBO-style adversary & Robust RL & 3.59 & 7.87 & -4.28 [-5.17, -3.46] \\
+Untouched, later & SNES & Evolution & 3.44 & 6.71 & -3.28 [-3.30, -3.26] \\
+Untouched, later & PPO & Deep RL & 3.17 & 6.94 & -3.77 [-3.93, -3.61] \\
+Untouched, later & PPO, day-randomised & Robust RL & 3.15 & 7.0 & -3.85 [-4.06, -3.67] \\
+Untouched, later & TWAP & Schedule & 2.81 & 7.82 & -5.01 [-5.01, -5.01] \\
+Untouched, later & TWAP with limit orders & Schedule & 3.97 & 9.3 & -5.32 [-5.32, -5.32] \\
+Untouched, later & VWAP & Schedule & 2.81 & 7.82 & -5.01 [-5.01, -5.01] \\
+Forty stocks, test & Adaptive AC, CMA-ES schedule (A11) & Evolution & 2.56 & 5.54 & -2.98 [-3.09, -2.88] \\
+Forty stocks, test & A2C & Deep RL & 2.2 & 5.45 & -3.25 [-3.44, -3.07] \\
+Forty stocks, test & A2C + ARS & Hybrid & 2.71 & 5.52 & -2.81 [-2.83, -2.79] \\
+Forty stocks, test & A2C + CEM & Hybrid & 2.72 & 5.5 & -2.78 [-2.80, -2.76] \\
+Forty stocks, test & A2C + separable CMA-ES & Hybrid & 2.71 & 5.51 & -2.80 [-2.82, -2.77] \\
+Forty stocks, test & A2C + OpenAI-ES & Hybrid & 2.72 & 5.51 & -2.79 [-2.81, -2.78] \\
+Forty stocks, test & A2C + GA & Hybrid & 2.72 & 5.5 & -2.78 [-2.80, -2.77] \\
+Forty stocks, test & A2C + SNES & Hybrid & 2.71 & 5.51 & -2.80 [-2.82, -2.78] \\
+Forty stocks, test & Posterior ensemble (A3) & Robust RL & 2.58 & 5.56 & -2.98 [-3.03, -2.93] \\
+Forty stocks, test & Cross-simulator ensemble & Robust RL & 2.48 & 5.51 & -3.04 [-3.16, -2.92] \\
+Forty stocks, test & Cross-simulator ensemble + OpenAI-ES & Hybrid & 2.28 & 5.52 & -3.24 [-3.40, -3.04] \\
+Forty stocks, test & Ambiguity-averse AC (A9) & Schedule & 1.99 & 5.32 & -3.34 [-3.34, -3.34] \\
+Forty stocks, test & KL-robust AC (A9) & Schedule & 2.45 & 5.43 & -2.98 [-2.98, -2.98] \\
+Forty stocks, test & Budget-aware AC & Schedule & 2.01 & 5.33 & -3.32 [-3.32, -3.32] \\
+Forty stocks, test & Almgren-Chriss (AC) & Schedule & 2.01 & 5.33 & -3.32 [-3.32, -3.32] \\
+Forty stocks, test & AC + CEM correction & Hybrid & 2.71 & 5.51 & -2.80 [-2.83, -2.78] \\
+Forty stocks, test & AC + separable CMA-ES & Hybrid & 2.58 & 5.47 & -2.88 [-3.02, -2.76] \\
+Forty stocks, test & AC + OpenAI-ES & Hybrid & 2.55 & 5.48 & -2.94 [-3.17, -2.75] \\
+Forty stocks, test & AC + GA & Hybrid & 2.68 & 5.52 & -2.84 [-2.95, -2.77] \\
+Forty stocks, test & AC, passive child orders & Schedule & 2.32 & 6.43 & -4.11 [-4.11, -4.11] \\
+Forty stocks, test & AC, passive + imbalance gate & Schedule & 2.22 & 6.29 & -4.07 [-4.07, -4.07] \\
+Forty stocks, test & ARS & Evolution & 2.66 & 5.51 & -2.85 [-2.88, -2.82] \\
+Forty stocks, test & Best single expert & Schedule & 2.01 & 5.33 & -3.32 [-3.32, -3.32] \\
+Forty stocks, test & BRACE (constrained adversary) & BRACE & 2.65 & 6.7 & -4.05 [-5.02, -3.17] \\
+Forty stocks, test & BRACE + OpenAI-ES & BRACE & 2.25 & 5.47 & -3.23 [-3.34, -3.11] \\
+Forty stocks, test & BRACE ablation: impact + round-trip only & BRACE & 2.56 & 6.28 & -3.72 [-4.97, -2.96] \\
+Forty stocks, test & BRACE ablation: likelihood constraint only & BRACE & 2.58 & 6.53 & -3.94 [-4.49, -3.43] \\
+Forty stocks, test & BRACE ablation: adversary on mean cost & BRACE & 2.45 & 5.65 & -3.19 [-3.21, -3.17] \\
+Forty stocks, test & Cross-entropy method & Evolution & 2.6 & 5.54 & -2.94 [-3.11, -2.84] \\
+Forty stocks, test & CJ placement (TWAP, limit orders) & Schedule & 1.99 & 6.42 & -4.42 [-4.42, -4.42] \\
+Forty stocks, test & Separable CMA-ES & Evolution & 2.64 & 5.52 & -2.88 [-2.89, -2.86] \\
+Forty stocks, test & Double DQN (market orders) & Deep RL & 2.68 & 4.87 & -2.19 [-2.41, -1.95] \\
+Forty stocks, test & Double DQN (placement) & Deep RL & 2.55 & 5.49 & -2.94 [-3.25, -2.63] \\
+Forty stocks, test & Double DQN + ARS & Hybrid & 2.22 & 5.38 & -3.15 [-3.27, -3.04] \\
+Forty stocks, test & Double DQN + CEM & Hybrid & 2.35 & 5.32 & -2.97 [-3.14, -2.80] \\
+Forty stocks, test & Double DQN + separable CMA-ES & Hybrid & 2.24 & 5.32 & -3.08 [-3.22, -2.96] \\
+Forty stocks, test & Double DQN + OpenAI-ES & Hybrid & 2.25 & 5.3 & -3.05 [-3.20, -2.89] \\
+Forty stocks, test & Double DQN + GA & Hybrid & 2.38 & 5.46 & -3.07 [-3.29, -2.82] \\
+Forty stocks, test & Double DQN + SNES & Hybrid & 2.26 & 5.35 & -3.09 [-3.24, -2.94] \\
+Forty stocks, test & Seed ensemble: A2C + GA & Seed ensemble & 2.72 & 5.5 & -2.78 [-2.78, -2.78] \\
+Forty stocks, test & Seed ensemble: PPO + CMA-ES & Seed ensemble & 2.72 & 5.5 & -2.78 [-2.78, -2.78] \\
+Forty stocks, test & Evolution strategies & Evolution & 2.54 & 5.48 & -2.94 [-3.20, -2.79] \\
+Forty stocks, test & Genetic algorithm & Evolution & 2.65 & 5.53 & -2.88 [-3.00, -2.80] \\
+Forty stocks, test & Imbalance placement (TWAP) & Schedule & 2.19 & 7.15 & -4.96 [-4.96, -4.96] \\
+Forty stocks, test & Logistic-normal actor-critic & Deep RL & 2.9 & 6.33 & -3.43 [-3.98, -2.95] \\
+Forty stocks, test & MOPO penalty (A5) & Robust RL & 1.99 & 5.36 & -3.37 [-3.50, -3.24] \\
+Forty stocks, test & Obizhaeva-Wang & Schedule & 2.03 & 5.14 & -3.11 [-3.11, -3.11] \\
+Forty stocks, test & POV (percentage of volume) & Schedule & 2.85 & 5.65 & -2.80 [-2.80, -2.80] \\
+Forty stocks, test & PPO + ARS & Hybrid & 2.7 & 5.51 & -2.80 [-2.82, -2.79] \\
+Forty stocks, test & PPO + CEM & Hybrid & 2.7 & 5.48 & -2.78 [-2.80, -2.76] \\
+Forty stocks, test & PPO + separable CMA-ES & Hybrid & 2.68 & 5.49 & -2.82 [-2.89, -2.77] \\
+Forty stocks, test & Recurrent PPO + domain randomisation & Robust RL & 2.73 & 5.5 & -2.77 [-2.77, -2.77] \\
+Forty stocks, test & PPO then ES (hybrid) & Hybrid & 2.69 & 5.51 & -2.82 [-2.90, -2.78] \\
+Forty stocks, test & PPO + GA & Hybrid & 2.71 & 5.49 & -2.78 [-2.80, -2.77] \\
+Forty stocks, test & Recurrent PPO, mean-variance & Deep RL & 2.73 & 5.5 & -2.77 [-2.77, -2.77] \\
+Forty stocks, test & PPO + SNES & Hybrid & 2.71 & 5.5 & -2.79 [-2.80, -2.77] \\
+Forty stocks, test & RAMBO-style adversary & Robust RL & 2.75 & 7.19 & -4.44 [-5.50, -3.39] \\
+Forty stocks, test & SNES & Evolution & 2.66 & 5.51 & -2.85 [-2.88, -2.82] \\
+Forty stocks, test & PPO & Deep RL & 2.37 & 5.49 & -3.13 [-3.22, -3.03] \\
+Forty stocks, test & PPO, day-randomised & Robust RL & 2.33 & 5.48 & -3.14 [-3.26, -3.03] \\
+Forty stocks, test & TWAP & Schedule & 1.99 & 5.32 & -3.34 [-3.34, -3.34] \\
+Forty stocks, test & TWAP with limit orders & Schedule & 3.25 & 10.22 & -6.96 [-6.96, -6.96] \\
+Forty stocks, test & VWAP & Schedule & 1.99 & 5.32 & -3.34 [-3.34, -3.34] \\
+Forty stocks, later & Adaptive AC, CMA-ES schedule (A11) & Evolution & 2.68 & 6.02 & -3.34 [-3.50, -3.20] \\
+Forty stocks, later & A2C & Deep RL & 2.16 & 5.96 & -3.79 [-3.99, -3.60] \\
+Forty stocks, later & A2C + ARS & Hybrid & 2.85 & 6.04 & -3.20 [-3.21, -3.18] \\
+Forty stocks, later & A2C + CEM & Hybrid & 2.86 & 6.04 & -3.18 [-3.20, -3.16] \\
+Forty stocks, later & A2C + separable CMA-ES & Hybrid & 2.85 & 6.04 & -3.19 [-3.21, -3.16] \\
+Forty stocks, later & A2C + OpenAI-ES & Hybrid & 2.87 & 6.05 & -3.18 [-3.20, -3.16] \\
+Forty stocks, later & A2C + GA & Hybrid & 2.86 & 6.04 & -3.19 [-3.22, -3.15] \\
+Forty stocks, later & A2C + SNES & Hybrid & 2.85 & 6.04 & -3.19 [-3.21, -3.17] \\
+Forty stocks, later & Posterior ensemble (A3) & Robust RL & 2.62 & 6.04 & -3.42 [-3.47, -3.39] \\
+Forty stocks, later & Cross-simulator ensemble & Robust RL & 2.48 & 6.04 & -3.56 [-3.71, -3.42] \\
+Forty stocks, later & Cross-simulator ensemble + OpenAI-ES & Hybrid & 2.28 & 5.95 & -3.67 [-3.85, -3.45] \\
+Forty stocks, later & Ambiguity-averse AC (A9) & Schedule & 1.95 & 5.84 & -3.89 [-3.89, -3.89] \\
+Forty stocks, later & KL-robust AC (A9) & Schedule & 2.55 & 5.95 & -3.40 [-3.40, -3.40] \\
+Forty stocks, later & Budget-aware AC & Schedule & 2.0 & 6.09 & -4.09 [-4.09, -4.09] \\
+Forty stocks, later & Almgren-Chriss (AC) & Schedule & 2.0 & 6.09 & -4.09 [-4.09, -4.09] \\
+Forty stocks, later & AC + CEM correction & Hybrid & 2.88 & 6.06 & -3.18 [-3.22, -3.15] \\
+Forty stocks, later & AC + separable CMA-ES & Hybrid & 2.75 & 6.05 & -3.30 [-3.45, -3.16] \\
+Forty stocks, later & AC + OpenAI-ES & Hybrid & 2.7 & 6.05 & -3.35 [-3.63, -3.15] \\
+Forty stocks, later & AC + GA & Hybrid & 2.83 & 6.06 & -3.23 [-3.35, -3.15] \\
+Forty stocks, later & AC, passive child orders & Schedule & 2.42 & 6.74 & -4.31 [-4.31, -4.31] \\
+Forty stocks, later & AC, passive + imbalance gate & Schedule & 2.24 & 6.66 & -4.42 [-4.42, -4.42] \\
+Forty stocks, later & ARS & Evolution & 2.71 & 6.04 & -3.33 [-3.37, -3.28] \\
+Forty stocks, later & Best single expert & Schedule & 2.0 & 6.09 & -4.09 [-4.09, -4.09] \\
+Forty stocks, later & BRACE (constrained adversary) & BRACE & 2.57 & 7.07 & -4.49 [-5.32, -3.68] \\
+Forty stocks, later & BRACE + OpenAI-ES & BRACE & 2.24 & 5.96 & -3.73 [-3.87, -3.59] \\
+Forty stocks, later & BRACE ablation: impact + round-trip only & BRACE & 2.56 & 6.65 & -4.09 [-5.21, -3.44] \\
+Forty stocks, later & BRACE ablation: likelihood constraint only & BRACE & 2.55 & 6.87 & -4.32 [-4.82, -3.86] \\
+Forty stocks, later & BRACE ablation: adversary on mean cost & BRACE & 2.53 & 6.04 & -3.51 [-3.54, -3.48] \\
+Forty stocks, later & Cross-entropy method & Evolution & 2.61 & 6.0 & -3.39 [-3.62, -3.24] \\
+Forty stocks, later & CJ placement (TWAP, limit orders) & Schedule & 1.96 & 7.17 & -5.21 [-5.21, -5.21] \\
+Forty stocks, later & Separable CMA-ES & Evolution & 2.66 & 6.02 & -3.36 [-3.41, -3.31] \\
+Forty stocks, later & Double DQN (market orders) & Deep RL & 2.45 & 5.69 & -3.24 [-3.43, -3.02] \\
+Forty stocks, later & Double DQN (placement) & Deep RL & 2.31 & 6.12 & -3.81 [-4.04, -3.57] \\
+Forty stocks, later & Double DQN + ARS & Hybrid & 2.19 & 5.97 & -3.78 [-3.91, -3.64] \\
+Forty stocks, later & Double DQN + CEM & Hybrid & 2.2 & 6.05 & -3.85 [-3.96, -3.74] \\
+Forty stocks, later & Double DQN + separable CMA-ES & Hybrid & 2.17 & 6.02 & -3.85 [-3.99, -3.72] \\
+Forty stocks, later & Double DQN + OpenAI-ES & Hybrid & 2.21 & 6.0 & -3.79 [-3.89, -3.69] \\
+Forty stocks, later & Double DQN + GA & Hybrid & 2.23 & 6.07 & -3.84 [-4.04, -3.64] \\
+Forty stocks, later & Double DQN + SNES & Hybrid & 2.18 & 5.94 & -3.76 [-3.89, -3.62] \\
+Forty stocks, later & Seed ensemble: A2C + GA & Seed ensemble & 2.87 & 6.03 & -3.16 [-3.16, -3.16] \\
+Forty stocks, later & Seed ensemble: PPO + CMA-ES & Seed ensemble & 2.85 & 6.04 & -3.19 [-3.19, -3.19] \\
+Forty stocks, later & Evolution strategies & Evolution & 2.58 & 6.01 & -3.43 [-3.75, -3.22] \\
+Forty stocks, later & Genetic algorithm & Evolution & 2.66 & 6.03 & -3.36 [-3.48, -3.28] \\
+Forty stocks, later & Imbalance placement (TWAP) & Schedule & 2.13 & 7.81 & -5.68 [-5.68, -5.68] \\
+Forty stocks, later & Logistic-normal actor-critic & Deep RL & 2.67 & 7.03 & -4.35 [-4.75, -4.01] \\
+Forty stocks, later & MOPO penalty (A5) & Robust RL & 1.94 & 5.88 & -3.94 [-3.99, -3.90] \\
+Forty stocks, later & Obizhaeva-Wang & Schedule & 2.0 & 5.88 & -3.88 [-3.88, -3.88] \\
+Forty stocks, later & POV (percentage of volume) & Schedule & 2.98 & 6.32 & -3.34 [-3.34, -3.34] \\
+Forty stocks, later & PPO + ARS & Hybrid & 2.85 & 6.04 & -3.19 [-3.21, -3.17] \\
+Forty stocks, later & PPO + CEM & Hybrid & 2.83 & 6.03 & -3.20 [-3.22, -3.18] \\
+Forty stocks, later & PPO + separable CMA-ES & Hybrid & 2.79 & 6.02 & -3.23 [-3.34, -3.15] \\
+Forty stocks, later & Recurrent PPO + domain randomisation & Robust RL & 2.91 & 6.06 & -3.15 [-3.15, -3.15] \\
+Forty stocks, later & PPO then ES (hybrid) & Hybrid & 2.8 & 6.03 & -3.22 [-3.34, -3.15] \\
+Forty stocks, later & PPO + GA & Hybrid & 2.81 & 6.04 & -3.23 [-3.28, -3.19] \\
+Forty stocks, later & Recurrent PPO, mean-variance & Deep RL & 2.91 & 6.06 & -3.15 [-3.15, -3.15] \\
+Forty stocks, later & PPO + SNES & Hybrid & 2.85 & 6.04 & -3.19 [-3.21, -3.17] \\
+Forty stocks, later & RAMBO-style adversary & Robust RL & 2.67 & 7.5 & -4.83 [-5.77, -3.89] \\
+Forty stocks, later & SNES & Evolution & 2.71 & 6.03 & -3.32 [-3.34, -3.30] \\
+Forty stocks, later & PPO & Deep RL & 2.37 & 5.98 & -3.61 [-3.72, -3.49] \\
+Forty stocks, later & PPO, day-randomised & Robust RL & 2.33 & 6.0 & -3.67 [-3.78, -3.55] \\
+Forty stocks, later & TWAP & Schedule & 1.95 & 5.84 & -3.89 [-3.89, -3.89] \\
+Forty stocks, later & TWAP with limit orders & Schedule & 3.0 & 10.26 & -7.26 [-7.26, -7.26] \\
+Forty stocks, later & VWAP & Schedule & 1.95 & 5.84 & -3.89 [-3.89, -3.89] \\
+IEX, test & Adaptive AC, CMA-ES schedule (A11) & Evolution & 4.24 & 4.22 & +0.02 [-0.42, +0.45] \\
+IEX, test & A2C & Deep RL & 3.56 & 4.11 & -0.56 [-0.85, -0.27] \\
+IEX, test & A2C + ARS & Hybrid & 4.07 & 4.16 & -0.09 [-0.14, -0.02] \\
+IEX, test & A2C + CEM & Hybrid & 4.12 & 4.23 & -0.11 [-0.21, -0.01] \\
+IEX, test & A2C + separable CMA-ES & Hybrid & 4.1 & 4.24 & -0.14 [-0.27, -0.01] \\
+IEX, test & A2C + OpenAI-ES & Hybrid & 4.08 & 4.19 & -0.11 [-0.15, -0.06] \\
+IEX, test & A2C + GA & Hybrid & 4.05 & 4.17 & -0.12 [-0.16, -0.08] \\
+IEX, test & A2C + SNES & Hybrid & 4.07 & 4.22 & -0.15 [-0.22, -0.07] \\
+IEX, test & Posterior ensemble (A3) & Robust RL & 4.01 & 4.63 & -0.61 [-0.73, -0.53] \\
+IEX, test & Cross-simulator ensemble & Robust RL & 3.86 & 4.41 & -0.54 [-0.74, -0.37] \\
+IEX, test & Cross-simulator ensemble + OpenAI-ES & Hybrid & 3.61 & 4.16 & -0.55 [-0.78, -0.30] \\
+IEX, test & Ambiguity-averse AC (A9) & Schedule & 3.48 & 3.42 & +0.06 [+0.06, +0.06] \\
+IEX, test & KL-robust AC (A9) & Schedule & 3.84 & 4.09 & -0.25 [-0.25, -0.25] \\
+IEX, test & Budget-aware AC & Schedule & 3.47 & 4.03 & -0.56 [-0.56, -0.56] \\
+IEX, test & Almgren-Chriss (AC) & Schedule & 3.47 & 4.03 & -0.56 [-0.56, -0.56] \\
+IEX, test & AC + CEM correction & Hybrid & 4.17 & 4.25 & -0.08 [-0.25, +0.08] \\
+IEX, test & AC + separable CMA-ES & Hybrid & 4.2 & 4.2 & +0.00 [-0.13, +0.13] \\
+IEX, test & AC + OpenAI-ES & Hybrid & 4.03 & 4.22 & -0.19 [-0.55, +0.12] \\
+IEX, test & AC + GA & Hybrid & 4.1 & 4.3 & -0.20 [-0.39, -0.03] \\
+IEX, test & AC, passive child orders & Schedule & 3.95 & 8.78 & -4.82 [-4.82, -4.82] \\
+IEX, test & AC, passive + imbalance gate & Schedule & 3.84 & 5.8 & -1.96 [-1.96, -1.96] \\
+IEX, test & ARS & Evolution & 3.93 & 4.41 & -0.47 [-0.58, -0.40] \\
+IEX, test & Best single expert & Schedule & 3.47 & 4.03 & -0.56 [-0.56, -0.56] \\
+IEX, test & BRACE (constrained adversary) & BRACE & 4.27 & 10.87 & -6.60 [-10.52, -2.71] \\
+IEX, test & BRACE + OpenAI-ES & BRACE & 3.69 & 3.89 & -0.20 [-0.31, -0.08] \\
+IEX, test & BRACE ablation: impact + round-trip only & BRACE & 4.12 & 8.49 & -4.36 [-9.86, -1.32] \\
+IEX, test & BRACE ablation: likelihood constraint only & BRACE & 4.22 & 10.43 & -6.20 [-8.43, -3.96] \\
+IEX, test & BRACE ablation: adversary on mean cost & BRACE & 3.99 & 5.67 & -1.68 [-2.07, -1.24] \\
+IEX, test & Cross-entropy method & Evolution & 3.91 & 4.58 & -0.66 [-0.85, -0.48] \\
+IEX, test & CJ placement (TWAP, limit orders) & Schedule & 3.59 & 7.58 & -3.99 [-3.99, -3.99] \\
+IEX, test & Separable CMA-ES & Evolution & 3.95 & 4.38 & -0.43 [-0.60, -0.28] \\
+IEX, test & Double DQN (market orders) & Deep RL & 4.16 & 4.26 & -0.10 [-0.58, +0.41] \\
+IEX, test & Double DQN (placement) & Deep RL & 4.41 & 10.38 & -5.96 [-8.50, -3.64] \\
+IEX, test & Double DQN + ARS & Hybrid & 3.49 & 5.27 & -1.78 [-3.05, -0.92] \\
+IEX, test & Double DQN + CEM & Hybrid & 3.78 & 7.59 & -3.81 [-6.14, -1.51] \\
+IEX, test & Double DQN + separable CMA-ES & Hybrid & 3.52 & 5.51 & -1.99 [-2.85, -1.15] \\
+IEX, test & Double DQN + OpenAI-ES & Hybrid & 3.3 & 5.79 & -2.49 [-3.90, -1.40] \\
+IEX, test & Double DQN + GA & Hybrid & 4.17 & 8.19 & -4.01 [-6.52, -1.46] \\
+IEX, test & Double DQN + SNES & Hybrid & 3.56 & 5.23 & -1.66 [-2.47, -0.83] \\
+IEX, test & Seed ensemble: A2C + GA & Seed ensemble & 4.04 & 4.17 & -0.13 [-0.13, -0.13] \\
+IEX, test & Seed ensemble: PPO + CMA-ES & Seed ensemble & 4.06 & 4.26 & -0.20 [-0.20, -0.20] \\
+IEX, test & Evolution strategies & Evolution & 3.83 & 4.24 & -0.42 [-0.72, -0.11] \\
+IEX, test & Genetic algorithm & Evolution & 3.87 & 4.39 & -0.52 [-0.75, -0.32] \\
+IEX, test & Imbalance placement (TWAP) & Schedule & 3.98 & 9.37 & -5.40 [-5.40, -5.40] \\
+IEX, test & Logistic-normal actor-critic & Deep RL & 4.62 & 10.78 & -6.15 [-8.27, -4.20] \\
+IEX, test & MOPO penalty (A5) & Robust RL & 3.35 & 3.61 & -0.26 [-0.42, -0.13] \\
+IEX, test & Obizhaeva-Wang & Schedule & 3.52 & 3.68 & -0.15 [-0.15, -0.15] \\
+IEX, test & POV (percentage of volume) & Schedule & 5.02 & 5.17 & -0.15 [-0.15, -0.15] \\
+IEX, test & PPO + ARS & Hybrid & 4.09 & 4.21 & -0.12 [-0.20, -0.03] \\
+IEX, test & PPO + CEM & Hybrid & 4.1 & 4.26 & -0.16 [-0.29, -0.02] \\
+IEX, test & PPO + separable CMA-ES & Hybrid & 4.06 & 4.24 & -0.18 [-0.29, -0.05] \\
+IEX, test & Recurrent PPO + domain randomisation & Robust RL & 4.19 & 4.19 & +0.00 [+0.00, +0.00] \\
+IEX, test & PPO then ES (hybrid) & Hybrid & 4.03 & 4.18 & -0.15 [-0.23, -0.06] \\
+IEX, test & PPO + GA & Hybrid & 4.0 & 4.28 & -0.28 [-0.44, -0.15] \\
+IEX, test & Recurrent PPO, mean-variance & Deep RL & 4.19 & 4.19 & +0.00 [+0.00, +0.00] \\
+IEX, test & PPO + SNES & Hybrid & 4.04 & 4.21 & -0.17 [-0.24, -0.11] \\
+IEX, test & RAMBO-style adversary & Robust RL & 4.39 & 13.08 & -8.69 [-13.10, -4.33] \\
+IEX, test & SNES & Evolution & 3.9 & 4.45 & -0.55 [-0.75, -0.41] \\
+IEX, test & PPO & Deep RL & 3.76 & 4.27 & -0.51 [-0.66, -0.37] \\
+IEX, test & PPO, day-randomised & Robust RL & 3.76 & 4.28 & -0.52 [-0.63, -0.41] \\
+IEX, test & TWAP & Schedule & 3.48 & 3.42 & +0.06 [+0.06, +0.06] \\
+IEX, test & TWAP with limit orders & Schedule & 5.35 & 28.85 & -23.50 [-23.50, -23.50] \\
+IEX, test & VWAP & Schedule & 3.48 & 3.42 & +0.06 [+0.06, +0.06] \\
+IEX, later & Adaptive AC, CMA-ES schedule (A11) & Evolution & 4.52 & 4.01 & +0.51 [+0.25, +0.78] \\
+IEX, later & A2C & Deep RL & 3.74 & 4.05 & -0.32 [-0.67, +0.05] \\
+IEX, later & A2C + ARS & Hybrid & 4.41 & 4.21 & +0.21 [+0.17, +0.24] \\
+IEX, later & A2C + CEM & Hybrid & 4.43 & 4.29 & +0.14 [+0.09, +0.18] \\
+IEX, later & A2C + separable CMA-ES & Hybrid & 4.43 & 4.29 & +0.14 [+0.06, +0.21] \\
+IEX, later & A2C + OpenAI-ES & Hybrid & 4.43 & 4.22 & +0.21 [+0.17, +0.24] \\
+IEX, later & A2C + GA & Hybrid & 4.41 & 4.22 & +0.19 [+0.15, +0.25] \\
+IEX, later & A2C + SNES & Hybrid & 4.4 & 4.24 & +0.16 [+0.11, +0.20] \\
+IEX, later & Posterior ensemble (A3) & Robust RL & 4.31 & 4.64 & -0.33 [-0.41, -0.24] \\
+IEX, later & Cross-simulator ensemble & Robust RL & 4.1 & 4.32 & -0.21 [-0.64, +0.20] \\
+IEX, later & Cross-simulator ensemble + OpenAI-ES & Hybrid & 3.82 & 3.93 & -0.11 [-0.49, +0.26] \\
+IEX, later & Ambiguity-averse AC (A9) & Schedule & 3.4 & 4.11 & -0.71 [-0.71, -0.71] \\
+IEX, later & KL-robust AC (A9) & Schedule & 4.09 & 4.03 & +0.06 [+0.06, +0.06] \\
+IEX, later & Budget-aware AC & Schedule & 3.45 & 3.63 & -0.17 [-0.17, -0.17] \\
+IEX, later & Almgren-Chriss (AC) & Schedule & 3.45 & 3.63 & -0.17 [-0.17, -0.17] \\
+IEX, later & AC + CEM correction & Hybrid & 4.58 & 4.24 & +0.33 [+0.21, +0.44] \\
+IEX, later & AC + separable CMA-ES & Hybrid & 4.51 & 4.21 & +0.30 [+0.15, +0.45] \\
+IEX, later & AC + OpenAI-ES & Hybrid & 4.29 & 4.03 & +0.26 [-0.24, +0.75] \\
+IEX, later & AC + GA & Hybrid & 4.49 & 4.35 & +0.14 [-0.11, +0.36] \\
+IEX, later & AC, passive child orders & Schedule & 4.12 & 8.43 & -4.31 [-4.31, -4.31] \\
+IEX, later & AC, passive + imbalance gate & Schedule & 3.93 & 6.73 & -2.81 [-2.81, -2.81] \\
+IEX, later & ARS & Evolution & 4.32 & 4.4 & -0.09 [-0.14, -0.04] \\
+IEX, later & Best single expert & Schedule & 3.45 & 3.63 & -0.17 [-0.17, -0.17] \\
+IEX, later & BRACE (constrained adversary) & BRACE & 4.37 & 10.59 & -6.22 [-10.14, -2.40] \\
+IEX, later & BRACE + OpenAI-ES & BRACE & 3.85 & 4.02 & -0.17 [-0.38, +0.06] \\
+IEX, later & BRACE ablation: impact + round-trip only & BRACE & 4.28 & 8.24 & -3.97 [-9.09, -1.13] \\
+IEX, later & BRACE ablation: likelihood constraint only & BRACE & 4.35 & 9.98 & -5.63 [-7.93, -3.36] \\
+IEX, later & BRACE ablation: adversary on mean cost & BRACE & 4.2 & 5.49 & -1.30 [-1.59, -0.99] \\
+IEX, later & Cross-entropy method & Evolution & 4.26 & 4.5 & -0.24 [-0.49, -0.04] \\
+IEX, later & CJ placement (TWAP, limit orders) & Schedule & 3.49 & 6.63 & -3.14 [-3.14, -3.14] \\
+IEX, later & Separable CMA-ES & Evolution & 4.3 & 4.34 & -0.04 [-0.14, +0.07] \\
+IEX, later & Double DQN (market orders) & Deep RL & 3.92 & 4.16 & -0.24 [-1.10, +0.49] \\
+IEX, later & Double DQN (placement) & Deep RL & 4.27 & 10.14 & -5.87 [-8.06, -3.79] \\
+IEX, later & Double DQN + ARS & Hybrid & 3.6 & 4.69 & -1.09 [-1.96, -0.39] \\
+IEX, later & Double DQN + CEM & Hybrid & 3.8 & 7.35 & -3.55 [-5.73, -1.33] \\
+IEX, later & Double DQN + separable CMA-ES & Hybrid & 3.54 & 5.58 & -2.03 [-3.29, -1.05] \\
+IEX, later & Double DQN + OpenAI-ES & Hybrid & 3.39 & 5.68 & -2.29 [-4.01, -0.94] \\
+IEX, later & Double DQN + GA & Hybrid & 4.11 & 8.2 & -4.10 [-6.39, -1.77] \\
+IEX, later & Double DQN + SNES & Hybrid & 3.6 & 5.46 & -1.86 [-2.89, -0.76] \\
+IEX, later & Seed ensemble: A2C + GA & Seed ensemble & 4.39 & 4.18 & +0.21 [+0.21, +0.21] \\
+IEX, later & Seed ensemble: PPO + CMA-ES & Seed ensemble & 4.4 & 4.28 & +0.12 [+0.12, +0.12] \\
+IEX, later & Evolution strategies & Evolution & 4.17 & 4.38 & -0.21 [-0.60, +0.03] \\
+IEX, later & Genetic algorithm & Evolution & 4.26 & 4.45 & -0.19 [-0.65, +0.21] \\
+IEX, later & Imbalance placement (TWAP) & Schedule & 3.89 & 9.22 & -5.34 [-5.34, -5.34] \\
+IEX, later & Logistic-normal actor-critic & Deep RL & 4.3 & 9.35 & -5.05 [-6.74, -3.40] \\
+IEX, later & MOPO penalty (A5) & Robust RL & 3.42 & 3.85 & -0.42 [-0.58, -0.30] \\
+IEX, later & Obizhaeva-Wang & Schedule & 3.44 & 3.7 & -0.26 [-0.26, -0.26] \\
+IEX, later & POV (percentage of volume) & Schedule & 4.8 & 5.3 & -0.50 [-0.50, -0.50] \\
+IEX, later & PPO + ARS & Hybrid & 4.42 & 4.23 & +0.20 [+0.14, +0.25] \\
+IEX, later & PPO + CEM & Hybrid & 4.41 & 4.26 & +0.15 [+0.07, +0.23] \\
+IEX, later & PPO + separable CMA-ES & Hybrid & 4.39 & 4.27 & +0.12 [+0.02, +0.22] \\
+IEX, later & Recurrent PPO + domain randomisation & Robust RL & 4.48 & 4.23 & +0.24 [+0.24, +0.24] \\
+IEX, later & PPO then ES (hybrid) & Hybrid & 4.38 & 4.24 & +0.13 [+0.06, +0.20] \\
+IEX, later & PPO + GA & Hybrid & 4.33 & 4.28 & +0.05 [-0.10, +0.17] \\
+IEX, later & Recurrent PPO, mean-variance & Deep RL & 4.48 & 4.23 & +0.24 [+0.24, +0.24] \\
+IEX, later & PPO + SNES & Hybrid & 4.38 & 4.25 & +0.13 [+0.08, +0.17] \\
+IEX, later & RAMBO-style adversary & Robust RL & 4.46 & 12.28 & -7.81 [-11.89, -3.69] \\
+IEX, later & SNES & Evolution & 4.31 & 4.42 & -0.11 [-0.21, -0.03] \\
+IEX, later & PPO & Deep RL & 4.0 & 4.29 & -0.29 [-0.50, -0.08] \\
+IEX, later & PPO, day-randomised & Robust RL & 3.97 & 4.22 & -0.25 [-0.41, -0.09] \\
+IEX, later & TWAP & Schedule & 3.4 & 4.11 & -0.71 [-0.71, -0.71] \\
+IEX, later & TWAP with limit orders & Schedule & 4.85 & 26.44 & -21.60 [-21.60, -21.60] \\
+IEX, later & VWAP & Schedule & 3.4 & 4.11 & -0.71 [-0.71, -0.71] \\
+CHI-X & Adaptive AC, CMA-ES schedule (A11) & Evolution & 1.38 & 1.26 & +0.11 [+0.08, +0.15] \\
+CHI-X & A2C & Deep RL & 1.38 & 1.25 & +0.13 [+0.08, +0.21] \\
+CHI-X & A2C + ARS & Hybrid & 1.34 & 1.25 & +0.08 [+0.07, +0.09] \\
+CHI-X & A2C + CEM & Hybrid & 1.34 & 1.26 & +0.08 [+0.06, +0.09] \\
+CHI-X & A2C + separable CMA-ES & Hybrid & 1.33 & 1.27 & +0.06 [+0.05, +0.07] \\
+CHI-X & A2C + OpenAI-ES & Hybrid & 1.34 & 1.26 & +0.08 [+0.07, +0.09] \\
+CHI-X & A2C + GA & Hybrid & 1.34 & 1.25 & +0.09 [+0.08, +0.10] \\
+CHI-X & A2C + SNES & Hybrid & 1.33 & 1.26 & +0.07 [+0.06, +0.08] \\
+CHI-X & Posterior ensemble (A3) & Robust RL & 1.32 & 1.34 & -0.02 [-0.11, +0.04] \\
+CHI-X & Cross-simulator ensemble & Robust RL & 1.35 & 1.3 & +0.05 [+0.01, +0.09] \\
+CHI-X & Cross-simulator ensemble + OpenAI-ES & Hybrid & 1.36 & 1.31 & +0.04 [-0.01, +0.10] \\
+CHI-X & Ambiguity-averse AC (A9) & Schedule & 1.38 & 1.07 & +0.31 [+0.31, +0.31] \\
+CHI-X & KL-robust AC (A9) & Schedule & 1.35 & 1.27 & +0.08 [+0.08, +0.08] \\
+CHI-X & Budget-aware AC & Schedule & 1.37 & 1.21 & +0.16 [+0.16, +0.16] \\
+CHI-X & Almgren-Chriss (AC) & Schedule & 1.37 & 1.21 & +0.16 [+0.16, +0.16] \\
+CHI-X & AC + CEM correction & Hybrid & 1.34 & 1.25 & +0.09 [+0.08, +0.10] \\
+CHI-X & AC + separable CMA-ES & Hybrid & 1.35 & 1.26 & +0.09 [+0.07, +0.11] \\
+CHI-X & AC + OpenAI-ES & Hybrid & 1.35 & 1.25 & +0.10 [+0.08, +0.12] \\
+CHI-X & AC + GA & Hybrid & 1.34 & 1.26 & +0.07 [+0.06, +0.09] \\
+CHI-X & AC, passive child orders & Schedule & 1.29 & 2.45 & -1.17 [-1.17, -1.17] \\
+CHI-X & AC, passive + imbalance gate & Schedule & 1.27 & 1.96 & -0.69 [-0.69, -0.69] \\
+CHI-X & ARS & Evolution & 1.32 & 1.29 & +0.03 [+0.00, +0.04] \\
+CHI-X & Best single expert & Schedule & 1.37 & 1.21 & +0.16 [+0.16, +0.16] \\
+CHI-X & BRACE (constrained adversary) & BRACE & 1.39 & 2.82 & -1.43 [-2.22, -0.64] \\
+CHI-X & BRACE + OpenAI-ES & BRACE & 1.36 & 1.31 & +0.06 [+0.01, +0.09] \\
+CHI-X & BRACE ablation: impact + round-trip only & BRACE & 1.35 & 2.34 & -0.99 [-2.17, -0.32] \\
+CHI-X & BRACE ablation: likelihood constraint only & BRACE & 1.37 & 2.8 & -1.43 [-1.89, -0.96] \\
+CHI-X & BRACE ablation: adversary on mean cost & BRACE & 1.3 & 1.73 & -0.43 [-0.53, -0.31] \\
+CHI-X & Cross-entropy method & Evolution & 1.31 & 1.36 & -0.04 [-0.08, +0.00] \\
+CHI-X & CJ placement (TWAP, limit orders) & Schedule & 1.38 & 2.28 & -0.90 [-0.90, -0.90] \\
+CHI-X & Separable CMA-ES & Evolution & 1.32 & 1.29 & +0.03 [-0.01, +0.06] \\
+CHI-X & Double DQN (market orders) & Deep RL & 1.56 & 1.23 & +0.33 [+0.22, +0.45] \\
+CHI-X & Double DQN (placement) & Deep RL & 1.52 & 1.83 & -0.30 [-0.62, -0.04] \\
+CHI-X & Double DQN + ARS & Hybrid & 1.36 & 1.27 & +0.09 [-0.01, +0.20] \\
+CHI-X & Double DQN + CEM & Hybrid & 1.42 & 1.45 & -0.02 [-0.26, +0.21] \\
+CHI-X & Double DQN + separable CMA-ES & Hybrid & 1.38 & 1.33 & +0.05 [-0.00, +0.10] \\
+CHI-X & Double DQN + OpenAI-ES & Hybrid & 1.37 & 1.43 & -0.06 [-0.25, +0.11] \\
+CHI-X & Double DQN + GA & Hybrid & 1.43 & 1.63 & -0.20 [-0.48, +0.09] \\
+CHI-X & Double DQN + SNES & Hybrid & 1.37 & 1.35 & +0.02 [-0.10, +0.14] \\
+CHI-X & Seed ensemble: A2C + GA & Seed ensemble & 1.34 & 1.26 & +0.08 [+0.08, +0.08] \\
+CHI-X & Seed ensemble: PPO + CMA-ES & Seed ensemble & 1.33 & 1.26 & +0.08 [+0.08, +0.08] \\
+CHI-X & Evolution strategies & Evolution & 1.33 & 1.26 & +0.08 [+0.05, +0.12] \\
+CHI-X & Genetic algorithm & Evolution & 1.32 & 1.31 & +0.01 [-0.03, +0.05] \\
+CHI-X & Imbalance placement (TWAP) & Schedule & 1.27 & 2.83 & -1.57 [-1.57, -1.57] \\
+CHI-X & Logistic-normal actor-critic & Deep RL & 1.62 & 1.94 & -0.32 [-0.72, -0.03] \\
+CHI-X & MOPO penalty (A5) & Robust RL & 1.38 & 1.15 & +0.23 [+0.19, +0.26] \\
+CHI-X & Obizhaeva-Wang & Schedule & 1.39 & 1.29 & +0.09 [+0.09, +0.09] \\
+CHI-X & POV (percentage of volume) & Schedule & 1.57 & 1.35 & +0.22 [+0.22, +0.22] \\
+CHI-X & PPO + ARS & Hybrid & 1.34 & 1.27 & +0.06 [+0.05, +0.07] \\
+CHI-X & PPO + CEM & Hybrid & 1.33 & 1.28 & +0.05 [+0.03, +0.06] \\
+CHI-X & PPO + separable CMA-ES & Hybrid & 1.33 & 1.27 & +0.07 [+0.06, +0.08] \\
+CHI-X & Recurrent PPO + domain randomisation & Robust RL & 1.34 & 1.26 & +0.09 [+0.09, +0.09] \\
+CHI-X & PPO then ES (hybrid) & Hybrid & 1.34 & 1.27 & +0.07 [+0.06, +0.07] \\
+CHI-X & PPO + GA & Hybrid & 1.33 & 1.28 & +0.05 [+0.03, +0.07] \\
+CHI-X & Recurrent PPO, mean-variance & Deep RL & 1.34 & 1.26 & +0.09 [+0.09, +0.09] \\
+CHI-X & PPO + SNES & Hybrid & 1.34 & 1.27 & +0.07 [+0.06, +0.08] \\
+CHI-X & RAMBO-style adversary & Robust RL & 1.44 & 3.4 & -1.96 [-2.82, -1.13] \\
+CHI-X & SNES & Evolution & 1.31 & 1.29 & +0.02 [-0.02, +0.05] \\
+CHI-X & PPO & Deep RL & 1.36 & 1.32 & +0.04 [-0.00, +0.07] \\
+CHI-X & PPO, day-randomised & Robust RL & 1.36 & 1.34 & +0.03 [-0.01, +0.06] \\
+CHI-X & TWAP & Schedule & 1.38 & 1.07 & +0.31 [+0.31, +0.31] \\
+CHI-X & TWAP with limit orders & Schedule & 1.55 & 6.62 & -5.06 [-5.06, -5.06] \\
+CHI-X & VWAP & Schedule & 1.38 & 1.07 & +0.31 [+0.31, +0.31] \\
+LOBSTER 2012 & Adaptive AC, CMA-ES schedule (A11) & Evolution & 1.8 & 2.19 & -0.39 [-0.45, -0.34] \\
+LOBSTER 2012 & A2C & Deep RL & 1.82 & 2.01 & -0.19 [-0.28, -0.11] \\
+LOBSTER 2012 & A2C + ARS & Hybrid & 1.7 & 2.21 & -0.51 [-0.51, -0.50] \\
+LOBSTER 2012 & A2C + CEM & Hybrid & 1.71 & 2.2 & -0.49 [-0.51, -0.47] \\
+LOBSTER 2012 & A2C + separable CMA-ES & Hybrid & 1.71 & 2.19 & -0.49 [-0.52, -0.46] \\
+LOBSTER 2012 & A2C + OpenAI-ES & Hybrid & 1.71 & 2.22 & -0.51 [-0.52, -0.50] \\
+LOBSTER 2012 & A2C + GA & Hybrid & 1.7 & 2.22 & -0.52 [-0.53, -0.51] \\
+LOBSTER 2012 & A2C + SNES & Hybrid & 1.7 & 2.21 & -0.50 [-0.52, -0.49] \\
+LOBSTER 2012 & Posterior ensemble (A3) & Robust RL & 1.69 & 2.03 & -0.34 [-0.35, -0.33] \\
+LOBSTER 2012 & Cross-simulator ensemble & Robust RL & 1.75 & 2.09 & -0.35 [-0.43, -0.24] \\
+LOBSTER 2012 & Cross-simulator ensemble + OpenAI-ES & Hybrid & 1.79 & 2.09 & -0.31 [-0.41, -0.20] \\
+LOBSTER 2012 & Ambiguity-averse AC (A9) & Schedule & 1.91 & 2.01 & -0.10 [-0.10, -0.10] \\
+LOBSTER 2012 & KL-robust AC (A9) & Schedule & 1.72 & 2.15 & -0.44 [-0.44, -0.44] \\
+LOBSTER 2012 & Budget-aware AC & Schedule & 1.86 & 1.95 & -0.09 [-0.09, -0.09] \\
+LOBSTER 2012 & Almgren-Chriss (AC) & Schedule & 1.86 & 1.95 & -0.09 [-0.09, -0.09] \\
+LOBSTER 2012 & AC + CEM correction & Hybrid & 1.71 & 2.22 & -0.51 [-0.52, -0.50] \\
+LOBSTER 2012 & AC + separable CMA-ES & Hybrid & 1.71 & 2.13 & -0.41 [-0.50, -0.32] \\
+LOBSTER 2012 & AC + OpenAI-ES & Hybrid & 1.73 & 2.15 & -0.41 [-0.50, -0.32] \\
+LOBSTER 2012 & AC + GA & Hybrid & 1.72 & 2.17 & -0.45 [-0.51, -0.36] \\
+LOBSTER 2012 & AC, passive child orders & Schedule & 1.7 & 1.82 & -0.12 [-0.12, -0.12] \\
+LOBSTER 2012 & AC, passive + imbalance gate & Schedule & 1.67 & 2.0 & -0.33 [-0.33, -0.33] \\
+LOBSTER 2012 & ARS & Evolution & 1.7 & 2.14 & -0.44 [-0.45, -0.41] \\
+LOBSTER 2012 & Best single expert & Schedule & 1.86 & 1.95 & -0.09 [-0.09, -0.09] \\
+LOBSTER 2012 & BRACE (constrained adversary) & BRACE & 1.98 & 2.05 & -0.07 [-0.25, +0.12] \\
+LOBSTER 2012 & BRACE + OpenAI-ES & BRACE & 1.78 & 2.05 & -0.27 [-0.35, -0.19] \\
+LOBSTER 2012 & BRACE ablation: impact + round-trip only & BRACE & 1.89 & 2.04 & -0.15 [-0.36, +0.15] \\
+LOBSTER 2012 & BRACE ablation: likelihood constraint only & BRACE & 1.93 & 2.03 & -0.10 [-0.23, +0.02] \\
+LOBSTER 2012 & BRACE ablation: adversary on mean cost & BRACE & 1.73 & 2.0 & -0.27 [-0.29, -0.25] \\
+LOBSTER 2012 & Cross-entropy method & Evolution & 1.72 & 2.12 & -0.40 [-0.45, -0.35] \\
+LOBSTER 2012 & CJ placement (TWAP, limit orders) & Schedule & 1.96 & 1.9 & +0.06 [+0.06, +0.06] \\
+LOBSTER 2012 & Separable CMA-ES & Evolution & 1.71 & 2.16 & -0.45 [-0.48, -0.42] \\
+LOBSTER 2012 & Double DQN (market orders) & Deep RL & 1.8 & 1.9 & -0.09 [-0.24, +0.06] \\
+LOBSTER 2012 & Double DQN (placement) & Deep RL & 1.77 & 1.82 & -0.05 [-0.16, +0.06] \\
+LOBSTER 2012 & Double DQN + ARS & Hybrid & 1.67 & 1.93 & -0.26 [-0.34, -0.18] \\
+LOBSTER 2012 & Double DQN + CEM & Hybrid & 1.67 & 1.86 & -0.18 [-0.29, -0.08] \\
+LOBSTER 2012 & Double DQN + separable CMA-ES & Hybrid & 1.66 & 1.9 & -0.23 [-0.29, -0.17] \\
+LOBSTER 2012 & Double DQN + OpenAI-ES & Hybrid & 1.67 & 1.93 & -0.25 [-0.32, -0.19] \\
+LOBSTER 2012 & Double DQN + GA & Hybrid & 1.68 & 1.82 & -0.14 [-0.21, -0.07] \\
+LOBSTER 2012 & Double DQN + SNES & Hybrid & 1.69 & 1.92 & -0.24 [-0.33, -0.15] \\
+LOBSTER 2012 & Seed ensemble: A2C + GA & Seed ensemble & 1.71 & 2.22 & -0.51 [-0.51, -0.51] \\
+LOBSTER 2012 & Seed ensemble: PPO + CMA-ES & Seed ensemble & 1.7 & 2.18 & -0.48 [-0.48, -0.48] \\
+LOBSTER 2012 & Evolution strategies & Evolution & 1.76 & 2.12 & -0.36 [-0.45, -0.24] \\
+LOBSTER 2012 & Genetic algorithm & Evolution & 1.72 & 2.16 & -0.44 [-0.46, -0.42] \\
+LOBSTER 2012 & Imbalance placement (TWAP) & Schedule & 1.87 & 2.09 & -0.23 [-0.23, -0.23] \\
+LOBSTER 2012 & Logistic-normal actor-critic & Deep RL & 2.81 & 2.12 & +0.69 [+0.45, +0.92] \\
+LOBSTER 2012 & MOPO penalty (A5) & Robust RL & 1.92 & 1.97 & -0.05 [-0.09, +0.02] \\
+LOBSTER 2012 & Obizhaeva-Wang & Schedule & 1.93 & 1.92 & +0.01 [+0.01, +0.01] \\
+LOBSTER 2012 & POV (percentage of volume) & Schedule & 2.53 & 2.09 & +0.44 [+0.44, +0.44] \\
+LOBSTER 2012 & PPO + ARS & Hybrid & 1.71 & 2.21 & -0.50 [-0.52, -0.49] \\
+LOBSTER 2012 & PPO + CEM & Hybrid & 1.7 & 2.18 & -0.49 [-0.51, -0.46] \\
+LOBSTER 2012 & PPO + separable CMA-ES & Hybrid & 1.7 & 2.19 & -0.48 [-0.51, -0.46] \\
+LOBSTER 2012 & Recurrent PPO + domain randomisation & Robust RL & 1.71 & 2.23 & -0.51 [-0.51, -0.51] \\
+LOBSTER 2012 & PPO then ES (hybrid) & Hybrid & 1.71 & 2.21 & -0.50 [-0.51, -0.48] \\
+LOBSTER 2012 & PPO + GA & Hybrid & 1.71 & 2.19 & -0.48 [-0.51, -0.45] \\
+LOBSTER 2012 & Recurrent PPO, mean-variance & Deep RL & 1.71 & 2.23 & -0.51 [-0.51, -0.51] \\
+LOBSTER 2012 & PPO + SNES & Hybrid & 1.7 & 2.2 & -0.49 [-0.51, -0.46] \\
+LOBSTER 2012 & RAMBO-style adversary & Robust RL & 2.13 & 2.11 & +0.02 [-0.24, +0.30] \\
+LOBSTER 2012 & SNES & Evolution & 1.7 & 2.15 & -0.45 [-0.47, -0.43] \\
+LOBSTER 2012 & PPO & Deep RL & 1.76 & 2.09 & -0.33 [-0.38, -0.28] \\
+LOBSTER 2012 & PPO, day-randomised & Robust RL & 1.78 & 2.06 & -0.27 [-0.33, -0.22] \\
+LOBSTER 2012 & TWAP & Schedule & 1.91 & 2.01 & -0.10 [-0.10, -0.10] \\
+LOBSTER 2012 & TWAP with limit orders & Schedule & 2.61 & 1.83 & +0.78 [+0.78, +0.78] \\
+LOBSTER 2012 & VWAP & Schedule & 1.91 & 2.01 & -0.10 [-0.10, -0.10] \\
+\bottomrule
+\end{tabular}
+\end{table}

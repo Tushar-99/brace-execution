@@ -1,0 +1,5 @@
+Method,Seeds,Budget levels met (%),Per seed (%)
+Evolution strategies,5,60,"60, 60, 60, 60, 60"
+"Hybrid (PPO, then evolution)",5,64,"70, 70, 60, 60, 60"
+PPO,5,56,"40, 60, 60, 60, 60"
+"PPO, matched compute",5,60,"60, 60, 60, 60, 60"

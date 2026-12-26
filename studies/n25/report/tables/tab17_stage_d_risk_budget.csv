@@ -1,0 +1,21 @@
+Method,Seeds,Budget levels met (%),Per seed (%)
+PPO,3,53,"40, 60, 60"
+OpenAI-ES,3,60,"60, 60, 60"
+PPO + separable CMA-ES,3,63,"60, 70, 60"
+A2C + separable CMA-ES,3,67,"60, 70, 70"
+A2C + cross-entropy method,3,67,"70, 60, 70"
+A2C + genetic algorithm,3,67,"70, 70, 60"
+SNES,3,60,"60, 60, 60"
+Cross-simulator ensemble,3,60,"60, 60, 60"
+Almgren-Chriss,1,70,70
+Best single expert,1,60,60
+PPO (residual simulator) + OpenAI-ES,3,70,"70, 70, 70"
+Almgren-Chriss + OpenAI-ES,3,70,"70, 70, 70"
+Almgren-Chriss + separable CMA-ES,3,70,"70, 70, 70"
+Almgren-Chriss + cross-entropy method,3,70,"70, 70, 70"
+Almgren-Chriss + genetic algorithm,3,70,"70, 70, 70"
+Adaptive Almgren-Chriss (A11),3,57,"50, 60, 60"
+Seed ensemble: A2C + genetic algorithm,1,70,70
+Seed ensemble: PPO + separable CMA-ES,1,60,60
+Seed ensemble: PPO (residual simulator) + OpenAI-ES,1,70,70
+Budget-aware Almgren-Chriss,1,70,70

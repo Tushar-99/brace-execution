@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\caption{PPO then ES against PPO (replication of the N25 headline).}
+\label{tab:T3b_hybrid_vs_PPO}
+\begin{tabular}{lllllll}
+\toprule
+Setting & Measure & PPO then ES (hybrid) (hs) & PPO (hs) & Difference [95\% CI] & p (Holm) & Outcome \\
+\midrule
+Test (8-12 Dec 2025) & mean cost & 13.05 & 13.18 & -0.13 [-0.23, -0.02] & 0.107 & No clear difference \\
+Test (8-12 Dec 2025) & CVaR95 & 49.62 & 54.70 & -5.09 [-7.83, -2.48] & 0.019 & Better \\
+Later test (May-Jun 2026) & mean cost & 9.59 & 8.61 & +0.98 [+0.58, +1.38] & 0.007 & Worse \\
+Later test (May-Jun 2026) & CVaR95 & 31.19 & 31.36 & -0.16 [-0.44, +0.11] & 0.306 & Inconclusive \\
+Held-out stocks & mean cost & 14.82 & 16.28 & -1.46 [-2.12, -0.79] & 0.010 & Better \\
+Held-out stocks & CVaR95 & 69.33 & 85.16 & -15.83 [-22.88, -8.81] & 0.008 & Better \\
+\bottomrule
+\end{tabular}
+\end{table}

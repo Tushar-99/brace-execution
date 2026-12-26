@@ -1,0 +1,2834 @@
+{
+ "plan": "PLAN_X2.md",
+ "R": 10000,
+ "rp_fresh|registered": {
+  "ac_frontier": {
+   "ac:0.01": {
+    "mean": 2.9628,
+    "cvar": 22.6126
+   },
+   "ac:0.5": {
+    "mean": 2.9628,
+    "cvar": 22.6126
+   },
+   "ac:1": {
+    "mean": 2.9933,
+    "cvar": 21.2855
+   },
+   "ac:2": {
+    "mean": 3.1087,
+    "cvar": 19.3433
+   },
+   "ac:3": {
+    "mean": 3.2927,
+    "cvar": 17.4494
+   },
+   "ac:4": {
+    "mean": 3.4932,
+    "cvar": 17.4236
+   },
+   "ac:6": {
+    "mean": 3.6428,
+    "cvar": 17.3118
+   },
+   "ac:8": {
+    "mean": 3.7832,
+    "cvar": 17.4587
+   },
+   "ac:12": {
+    "mean": 3.8277,
+    "cvar": 17.6091
+   },
+   "ac:16": {
+    "mean": 3.8285,
+    "cvar": 17.6125
+   },
+   "ac:24": {
+    "mean": 3.8285,
+    "cvar": 17.6125
+   },
+   "ac:32": {
+    "mean": 3.8286,
+    "cvar": 17.6125
+   }
+  },
+  "methods": {
+   "TWAP MO": {
+    "mean": 2.9628,
+    "cvar": 22.6126,
+    "D": {
+     "est": -0.0,
+     "ci95": [
+      -0.0,
+      0.0
+     ],
+     "p_one_sided_less": 0.3045
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "TWAP L1 re-post": {
+    "mean": 5.0428,
+    "cvar": 39.6978,
+    "D": {
+     "est": 2.08,
+     "ci95": [
+      1.7769,
+      2.3801
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.9031
+   },
+   "TWAP CAP": {
+    "mean": 3.273,
+    "cvar": 31.3566,
+    "D": {
+     "est": 0.3101,
+     "ci95": [
+      0.0975,
+      0.5174
+     ],
+     "p_one_sided_less": 0.9978
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4254
+   },
+   "TWAP L1 KEEP": {
+    "mean": 5.0419,
+    "cvar": 39.6847,
+    "D": {
+     "est": 2.0791,
+     "ci95": [
+      1.7771,
+      2.3795
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.9031
+   },
+   "TWAP L1 KEEP+CAP": {
+    "mean": 3.419,
+    "cvar": 32.43,
+    "D": {
+     "est": 0.4562,
+     "ci95": [
+      0.2346,
+      0.6751
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4837
+   },
+   "AC2 MO": {
+    "mean": 3.1087,
+    "cvar": 19.3433,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0009
+   },
+   "AC-LO re-post (study)": {
+    "mean": 3.4959,
+    "cvar": 22.2971,
+    "D": {
+     "est": 0.5259,
+     "ci95": [
+      0.402,
+      0.6434
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0379
+   },
+   "AC2 CAP": {
+    "mean": 3.1095,
+    "cvar": 30.761,
+    "D": {
+     "est": 0.1467,
+     "ci95": [
+      -0.0577,
+      0.3513
+     ],
+     "p_one_sided_less": 0.9225
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3825
+   },
+   "AC2 L1 KEEP": {
+    "mean": 4.9383,
+    "cvar": 39.3817,
+    "D": {
+     "est": 1.9755,
+     "ci95": [
+      1.679,
+      2.2693
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8847
+   },
+   "AC2 L1 KEEP+CAP": {
+    "mean": 3.2151,
+    "cvar": 31.5651,
+    "D": {
+     "est": 0.2523,
+     "ci95": [
+      0.0433,
+      0.4621
+     ],
+     "p_one_sided_less": 0.9909
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4247
+   },
+   "arm27 (new actions)": {
+    "mean": 3.4724,
+    "cvar": 25.9814,
+    "D": {
+     "est": 0.5096,
+     "ci95": [
+      0.3705,
+      0.6549
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1561
+   },
+   "arm21 (study actions)": {
+    "mean": 3.7919,
+    "cvar": 21.5832,
+    "D": {
+     "est": 0.8055,
+     "ci95": [
+      0.5245,
+      1.0309
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.046
+   }
+  },
+  "contrasts": {
+   "Q1 TWAP KEEP - re-post": {
+    "mean": {
+     "est": -0.0009,
+     "ci95": [
+      -0.003,
+      0.0011
+     ],
+     "p_one_sided_less": 0.1896
+    },
+    "cvar": {
+     "est": -0.0131,
+     "ci95": [
+      -0.0342,
+      0.0
+     ],
+     "p_one_sided_less": 0.1286
+    }
+   },
+   "Q1 AC2 KEEP - AC-LO re-post": {
+    "mean": {
+     "est": 1.4424,
+     "ci95": [
+      1.1111,
+      1.7756
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 17.0846,
+     "ci95": [
+      14.081,
+      20.3294
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 TWAP CAP - MO": {
+    "mean": {
+     "est": 0.3101,
+     "ci95": [
+      0.0975,
+      0.5174
+     ],
+     "p_one_sided_less": 0.9978
+    },
+    "cvar": {
+     "est": 8.744,
+     "ci95": [
+      6.8235,
+      10.7874
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 AC2 CAP - MO": {
+    "mean": {
+     "est": 0.0008,
+     "ci95": [
+      -0.2305,
+      0.2317
+     ],
+     "p_one_sided_less": 0.505
+    },
+    "cvar": {
+     "est": 11.4178,
+     "ci95": [
+      9.3975,
+      13.6143
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "TWAP KEEP+CAP - MO": {
+    "mean": {
+     "est": 0.4562,
+     "ci95": [
+      0.2346,
+      0.6751
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 9.8174,
+     "ci95": [
+      7.8207,
+      11.9582
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q4 arm27 - arm21": {
+    "mean": {
+     "est": -0.3195,
+     "ci95": [
+      -0.5591,
+      -0.1189
+     ],
+     "p_one_sided_less": 0.0
+    },
+    "cvar": {
+     "est": 4.3982,
+     "ci95": [
+      1.0214,
+      7.9083
+     ],
+     "p_one_sided_less": 0.9965
+    }
+   },
+   "Q4 action shares": {
+    "arm27 (new actions)": {
+     "wait": 0.0492,
+     "MO": 0.7962,
+     "L1": 0.0985,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0558,
+     "KEEP": 0.0003
+    },
+    "arm21 (study actions)": {
+     "wait": 0.0452,
+     "MO": 0.8318,
+     "L1": 0.1229,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0,
+     "KEEP": 0.0
+    }
+   }
+  }
+ },
+ "rp_fresh_buy|registered": {
+  "ac_frontier": {
+   "ac:0.01": {
+    "mean": 3.2355,
+    "cvar": 25.3667
+   },
+   "ac:0.5": {
+    "mean": 3.2355,
+    "cvar": 25.3667
+   },
+   "ac:1": {
+    "mean": 3.2699,
+    "cvar": 24.0463
+   },
+   "ac:2": {
+    "mean": 3.3823,
+    "cvar": 21.9447
+   },
+   "ac:3": {
+    "mean": 3.5706,
+    "cvar": 20.0005
+   },
+   "ac:4": {
+    "mean": 3.7601,
+    "cvar": 19.5964
+   },
+   "ac:6": {
+    "mean": 3.9378,
+    "cvar": 19.6747
+   },
+   "ac:8": {
+    "mean": 4.1012,
+    "cvar": 19.9826
+   },
+   "ac:12": {
+    "mean": 4.1263,
+    "cvar": 19.9272
+   },
+   "ac:16": {
+    "mean": 4.1276,
+    "cvar": 19.9273
+   },
+   "ac:24": {
+    "mean": 4.1279,
+    "cvar": 19.9273
+   },
+   "ac:32": {
+    "mean": 4.1279,
+    "cvar": 19.9273
+   }
+  },
+  "methods": {
+   "TWAP MO": {
+    "mean": 3.2355,
+    "cvar": 25.3667,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      -0.0,
+      0.0
+     ],
+     "p_one_sided_less": 0.8132
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "TWAP L1 re-post": {
+    "mean": 4.6565,
+    "cvar": 39.4175,
+    "D": {
+     "est": 1.421,
+     "ci95": [
+      1.1229,
+      1.7153
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.9011
+   },
+   "TWAP CAP": {
+    "mean": 3.0241,
+    "cvar": 31.8836,
+    "D": {
+     "est": -0.2115,
+     "ci95": [
+      -0.4003,
+      -0.0271
+     ],
+     "p_one_sided_less": 0.0119
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.413
+   },
+   "TWAP L1 KEEP": {
+    "mean": 4.6551,
+    "cvar": 39.4175,
+    "D": {
+     "est": 1.4196,
+     "ci95": [
+      1.1214,
+      1.7137
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.9011
+   },
+   "TWAP L1 KEEP+CAP": {
+    "mean": 3.1303,
+    "cvar": 33.1332,
+    "D": {
+     "est": -0.1052,
+     "ci95": [
+      -0.3072,
+      0.093
+     ],
+     "p_one_sided_less": 0.1522
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4731
+   },
+   "AC2 MO": {
+    "mean": 3.3823,
+    "cvar": 21.9447,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0009
+   },
+   "AC-LO re-post (study)": {
+    "mean": 3.8987,
+    "cvar": 26.2153,
+    "D": {
+     "est": 0.6632,
+     "ci95": [
+      0.5458,
+      0.7808
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0377
+   },
+   "AC2 CAP": {
+    "mean": 2.8984,
+    "cvar": 31.1859,
+    "D": {
+     "est": -0.3371,
+     "ci95": [
+      -0.5198,
+      -0.1566
+     ],
+     "p_one_sided_less": 0.0001
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3703
+   },
+   "AC2 L1 KEEP": {
+    "mean": 4.5896,
+    "cvar": 39.3061,
+    "D": {
+     "est": 1.3541,
+     "ci95": [
+      1.0587,
+      1.6446
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8833
+   },
+   "AC2 L1 KEEP+CAP": {
+    "mean": 2.9825,
+    "cvar": 32.1972,
+    "D": {
+     "est": -0.253,
+     "ci95": [
+      -0.4386,
+      -0.0707
+     ],
+     "p_one_sided_less": 0.0033
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.413
+   },
+   "arm27 (new actions)": {
+    "mean": 3.5104,
+    "cvar": 27.5794,
+    "D": {
+     "est": 0.2749,
+     "ci95": [
+      0.1345,
+      0.4186
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1554
+   },
+   "arm21 (study actions)": {
+    "mean": 4.0354,
+    "cvar": 24.1685,
+    "D": {
+     "est": 0.7687,
+     "ci95": [
+      0.4624,
+      0.9967
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0444
+   }
+  },
+  "contrasts": {
+   "Q1 TWAP KEEP - re-post": {
+    "mean": {
+     "est": -0.0014,
+     "ci95": [
+      -0.0031,
+      0.0003
+     ],
+     "p_one_sided_less": 0.0483
+    },
+    "cvar": {
+     "est": -0.0,
+     "ci95": [
+      -0.0001,
+      0.0
+     ],
+     "p_one_sided_less": 0.4133
+    }
+   },
+   "Q1 AC2 KEEP - AC-LO re-post": {
+    "mean": {
+     "est": 0.6909,
+     "ci95": [
+      0.3586,
+      1.0239
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 13.0908,
+     "ci95": [
+      10.2248,
+      15.9543
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 TWAP CAP - MO": {
+    "mean": {
+     "est": -0.2115,
+     "ci95": [
+      -0.4003,
+      -0.0271
+     ],
+     "p_one_sided_less": 0.0119
+    },
+    "cvar": {
+     "est": 6.5169,
+     "ci95": [
+      5.0201,
+      8.0993
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 AC2 CAP - MO": {
+    "mean": {
+     "est": -0.484,
+     "ci95": [
+      -0.6923,
+      -0.2766
+     ],
+     "p_one_sided_less": 0.0
+    },
+    "cvar": {
+     "est": 9.2412,
+     "ci95": [
+      7.3515,
+      11.2523
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "TWAP KEEP+CAP - MO": {
+    "mean": {
+     "est": -0.1052,
+     "ci95": [
+      -0.3072,
+      0.093
+     ],
+     "p_one_sided_less": 0.1522
+    },
+    "cvar": {
+     "est": 7.7665,
+     "ci95": [
+      6.2628,
+      9.3565
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q4 arm27 - arm21": {
+    "mean": {
+     "est": -0.525,
+     "ci95": [
+      -0.7586,
+      -0.3212
+     ],
+     "p_one_sided_less": 0.0
+    },
+    "cvar": {
+     "est": 3.4109,
+     "ci95": [
+      -0.5283,
+      7.32
+     ],
+     "p_one_sided_less": 0.9524
+    }
+   },
+   "Q4 action shares": {
+    "arm27 (new actions)": {
+     "wait": 0.0473,
+     "MO": 0.7966,
+     "L1": 0.0992,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0568,
+     "KEEP": 0.0001
+    },
+    "arm21 (study actions)": {
+     "wait": 0.0454,
+     "MO": 0.8301,
+     "L1": 0.1245,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0,
+     "KEEP": 0.0
+    }
+   }
+  }
+ },
+ "rp_fresh|tt": {
+  "ac_frontier": {
+   "ac:0.01": {
+    "mean": 2.9628,
+    "cvar": 22.6126
+   },
+   "ac:0.5": {
+    "mean": 2.9628,
+    "cvar": 22.6126
+   },
+   "ac:1": {
+    "mean": 2.9933,
+    "cvar": 21.2855
+   },
+   "ac:2": {
+    "mean": 3.1087,
+    "cvar": 19.3433
+   },
+   "ac:3": {
+    "mean": 3.2927,
+    "cvar": 17.4494
+   },
+   "ac:4": {
+    "mean": 3.4932,
+    "cvar": 17.4236
+   },
+   "ac:6": {
+    "mean": 3.6428,
+    "cvar": 17.3118
+   },
+   "ac:8": {
+    "mean": 3.7832,
+    "cvar": 17.4587
+   },
+   "ac:12": {
+    "mean": 3.8277,
+    "cvar": 17.6091
+   },
+   "ac:16": {
+    "mean": 3.8285,
+    "cvar": 17.6125
+   },
+   "ac:24": {
+    "mean": 3.8285,
+    "cvar": 17.6125
+   },
+   "ac:32": {
+    "mean": 3.8286,
+    "cvar": 17.6125
+   }
+  },
+  "methods": {
+   "TWAP MO": {
+    "mean": 2.9628,
+    "cvar": 22.6126,
+    "D": {
+     "est": -0.0,
+     "ci95": [
+      -0.0,
+      0.0
+     ],
+     "p_one_sided_less": 0.3179
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "TWAP L1 re-post": {
+    "mean": 4.1788,
+    "cvar": 37.6742,
+    "D": {
+     "est": 1.216,
+     "ci95": [
+      0.9654,
+      1.4626
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.6967
+   },
+   "TWAP CAP": {
+    "mean": 3.273,
+    "cvar": 31.3566,
+    "D": {
+     "est": 0.3101,
+     "ci95": [
+      0.1041,
+      0.5163
+     ],
+     "p_one_sided_less": 0.9987
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4254
+   },
+   "TWAP L1 KEEP": {
+    "mean": 4.187,
+    "cvar": 37.6752,
+    "D": {
+     "est": 1.2242,
+     "ci95": [
+      0.9731,
+      1.4711
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.6979
+   },
+   "TWAP L1 KEEP+CAP": {
+    "mean": 3.3517,
+    "cvar": 32.1469,
+    "D": {
+     "est": 0.3889,
+     "ci95": [
+      0.1833,
+      0.5951
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4647
+   },
+   "AC2 MO": {
+    "mean": 3.1087,
+    "cvar": 19.3433,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0009
+   },
+   "AC-LO re-post (study)": {
+    "mean": 3.285,
+    "cvar": 22.1996,
+    "D": {
+     "est": 0.3127,
+     "ci95": [
+      0.1877,
+      0.4349
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0284
+   },
+   "AC2 CAP": {
+    "mean": 3.1095,
+    "cvar": 30.761,
+    "D": {
+     "est": 0.1467,
+     "ci95": [
+      -0.0554,
+      0.3476
+     ],
+     "p_one_sided_less": 0.9208
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3825
+   },
+   "AC2 L1 KEEP": {
+    "mean": 3.9891,
+    "cvar": 37.4493,
+    "D": {
+     "est": 1.0263,
+     "ci95": [
+      0.7858,
+      1.2667
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.6447
+   },
+   "AC2 L1 KEEP+CAP": {
+    "mean": 3.1824,
+    "cvar": 31.4381,
+    "D": {
+     "est": 0.2196,
+     "ci95": [
+      0.0268,
+      0.4164
+     ],
+     "p_one_sided_less": 0.9866
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4093
+   },
+   "arm27 (new actions)": {
+    "mean": 3.4324,
+    "cvar": 25.7894,
+    "D": {
+     "est": 0.4696,
+     "ci95": [
+      0.3494,
+      0.5954
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1352
+   },
+   "arm21 (study actions)": {
+    "mean": 3.7606,
+    "cvar": 21.5085,
+    "D": {
+     "est": 0.7725,
+     "ci95": [
+      0.4822,
+      1.0125
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0381
+   }
+  },
+  "contrasts": {
+   "Q1 TWAP KEEP - re-post": {
+    "mean": {
+     "est": 0.0082,
+     "ci95": [
+      0.0051,
+      0.0115
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 0.001,
+     "ci95": [
+      -0.0022,
+      0.0158
+     ],
+     "p_one_sided_less": 0.6596
+    }
+   },
+   "Q1 AC2 KEEP - AC-LO re-post": {
+    "mean": {
+     "est": 0.7041,
+     "ci95": [
+      0.4115,
+      0.9939
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 15.2497,
+     "ci95": [
+      12.6205,
+      18.0397
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 TWAP CAP - MO": {
+    "mean": {
+     "est": 0.3101,
+     "ci95": [
+      0.1041,
+      0.5162
+     ],
+     "p_one_sided_less": 0.9987
+    },
+    "cvar": {
+     "est": 8.744,
+     "ci95": [
+      6.8046,
+      10.761
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 AC2 CAP - MO": {
+    "mean": {
+     "est": 0.0008,
+     "ci95": [
+      -0.2279,
+      0.2255
+     ],
+     "p_one_sided_less": 0.4965
+    },
+    "cvar": {
+     "est": 11.4178,
+     "ci95": [
+      9.4107,
+      13.5731
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "TWAP KEEP+CAP - MO": {
+    "mean": {
+     "est": 0.3889,
+     "ci95": [
+      0.1833,
+      0.5951
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 9.5342,
+     "ci95": [
+      7.5575,
+      11.6168
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q4 arm27 - arm21": {
+    "mean": {
+     "est": -0.3282,
+     "ci95": [
+      -0.5702,
+      -0.1157
+     ],
+     "p_one_sided_less": 0.0006
+    },
+    "cvar": {
+     "est": 4.2809,
+     "ci95": [
+      0.9575,
+      7.5303
+     ],
+     "p_one_sided_less": 0.9962
+    }
+   },
+   "Q4 action shares": {
+    "arm27 (new actions)": {
+     "wait": 0.0493,
+     "MO": 0.7961,
+     "L1": 0.0983,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0559,
+     "KEEP": 0.0003
+    },
+    "arm21 (study actions)": {
+     "wait": 0.0452,
+     "MO": 0.8282,
+     "L1": 0.1266,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0,
+     "KEEP": 0.0
+    }
+   }
+  }
+ },
+ "rp_fresh_buy|tt": {
+  "ac_frontier": {
+   "ac:0.01": {
+    "mean": 3.2355,
+    "cvar": 25.3667
+   },
+   "ac:0.5": {
+    "mean": 3.2355,
+    "cvar": 25.3667
+   },
+   "ac:1": {
+    "mean": 3.2699,
+    "cvar": 24.0463
+   },
+   "ac:2": {
+    "mean": 3.3823,
+    "cvar": 21.9447
+   },
+   "ac:3": {
+    "mean": 3.5706,
+    "cvar": 20.0005
+   },
+   "ac:4": {
+    "mean": 3.7601,
+    "cvar": 19.5964
+   },
+   "ac:6": {
+    "mean": 3.9378,
+    "cvar": 19.6747
+   },
+   "ac:8": {
+    "mean": 4.1012,
+    "cvar": 19.9826
+   },
+   "ac:12": {
+    "mean": 4.1263,
+    "cvar": 19.9272
+   },
+   "ac:16": {
+    "mean": 4.1276,
+    "cvar": 19.9273
+   },
+   "ac:24": {
+    "mean": 4.1279,
+    "cvar": 19.9273
+   },
+   "ac:32": {
+    "mean": 4.1279,
+    "cvar": 19.9273
+   }
+  },
+  "methods": {
+   "TWAP MO": {
+    "mean": 3.2355,
+    "cvar": 25.3667,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "TWAP L1 re-post": {
+    "mean": 3.7704,
+    "cvar": 37.1961,
+    "D": {
+     "est": 0.5349,
+     "ci95": [
+      0.2876,
+      0.7796
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.68
+   },
+   "TWAP CAP": {
+    "mean": 3.0241,
+    "cvar": 31.8836,
+    "D": {
+     "est": -0.2114,
+     "ci95": [
+      -0.3975,
+      -0.0306
+     ],
+     "p_one_sided_less": 0.0108
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.413
+   },
+   "TWAP L1 KEEP": {
+    "mean": 3.7758,
+    "cvar": 37.1994,
+    "D": {
+     "est": 0.5403,
+     "ci95": [
+      0.2935,
+      0.7852
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.6813
+   },
+   "TWAP L1 KEEP+CAP": {
+    "mean": 3.0667,
+    "cvar": 33.055,
+    "D": {
+     "est": -0.1688,
+     "ci95": [
+      -0.3596,
+      0.0221
+     ],
+     "p_one_sided_less": 0.042
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4521
+   },
+   "AC2 MO": {
+    "mean": 3.3823,
+    "cvar": 21.9447,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0009
+   },
+   "AC-LO re-post (study)": {
+    "mean": 3.6599,
+    "cvar": 25.8542,
+    "D": {
+     "est": 0.4244,
+     "ci95": [
+      0.2998,
+      0.5458
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0277
+   },
+   "AC2 CAP": {
+    "mean": 2.8984,
+    "cvar": 31.1859,
+    "D": {
+     "est": -0.3371,
+     "ci95": [
+      -0.515,
+      -0.1625
+     ],
+     "p_one_sided_less": 0.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3703
+   },
+   "AC2 L1 KEEP": {
+    "mean": 3.5937,
+    "cvar": 36.9777,
+    "D": {
+     "est": 0.3582,
+     "ci95": [
+      0.1182,
+      0.5964
+     ],
+     "p_one_sided_less": 0.9988
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.6245
+   },
+   "AC2 L1 KEEP+CAP": {
+    "mean": 2.9171,
+    "cvar": 31.9827,
+    "D": {
+     "est": -0.3185,
+     "ci95": [
+      -0.4996,
+      -0.1422
+     ],
+     "p_one_sided_less": 0.0003
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3971
+   },
+   "arm27 (new actions)": {
+    "mean": 3.5079,
+    "cvar": 27.9637,
+    "D": {
+     "est": 0.2724,
+     "ci95": [
+      0.139,
+      0.4096
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1338
+   },
+   "arm21 (study actions)": {
+    "mean": 4.0077,
+    "cvar": 24.1233,
+    "D": {
+     "est": 0.7398,
+     "ci95": [
+      0.4202,
+      0.9848
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.037
+   }
+  },
+  "contrasts": {
+   "Q1 TWAP KEEP - re-post": {
+    "mean": {
+     "est": 0.0054,
+     "ci95": [
+      0.0025,
+      0.0083
+     ],
+     "p_one_sided_less": 0.9999
+    },
+    "cvar": {
+     "est": 0.0033,
+     "ci95": [
+      -0.0001,
+      0.0102
+     ],
+     "p_one_sided_less": 0.7759
+    }
+   },
+   "Q1 AC2 KEEP - AC-LO re-post": {
+    "mean": {
+     "est": -0.0662,
+     "ci95": [
+      -0.3439,
+      0.2174
+     ],
+     "p_one_sided_less": 0.3162
+    },
+    "cvar": {
+     "est": 11.1235,
+     "ci95": [
+      8.4423,
+      13.6264
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 TWAP CAP - MO": {
+    "mean": {
+     "est": -0.2114,
+     "ci95": [
+      -0.3975,
+      -0.0306
+     ],
+     "p_one_sided_less": 0.0108
+    },
+    "cvar": {
+     "est": 6.5169,
+     "ci95": [
+      4.9997,
+      8.0773
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 AC2 CAP - MO": {
+    "mean": {
+     "est": -0.484,
+     "ci95": [
+      -0.6895,
+      -0.28
+     ],
+     "p_one_sided_less": 0.0
+    },
+    "cvar": {
+     "est": 9.2412,
+     "ci95": [
+      7.3216,
+      11.2696
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "TWAP KEEP+CAP - MO": {
+    "mean": {
+     "est": -0.1688,
+     "ci95": [
+      -0.3596,
+      0.0221
+     ],
+     "p_one_sided_less": 0.042
+    },
+    "cvar": {
+     "est": 7.6883,
+     "ci95": [
+      6.1925,
+      9.2343
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q4 arm27 - arm21": {
+    "mean": {
+     "est": -0.4998,
+     "ci95": [
+      -0.7387,
+      -0.294
+     ],
+     "p_one_sided_less": 0.0
+    },
+    "cvar": {
+     "est": 3.8404,
+     "ci95": [
+      0.1208,
+      7.5184
+     ],
+     "p_one_sided_less": 0.9789
+    }
+   },
+   "Q4 action shares": {
+    "arm27 (new actions)": {
+     "wait": 0.0474,
+     "MO": 0.7973,
+     "L1": 0.0982,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0569,
+     "KEEP": 0.0001
+    },
+    "arm21 (study actions)": {
+     "wait": 0.0454,
+     "MO": 0.8257,
+     "L1": 0.1288,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0,
+     "KEEP": 0.0
+    }
+   }
+  }
+ },
+ "rp_fresh|deep": {
+  "ac_frontier": {
+   "ac:0.01": {
+    "mean": 4.2921,
+    "cvar": 31.5182
+   },
+   "ac:0.5": {
+    "mean": 4.2921,
+    "cvar": 31.5182
+   },
+   "ac:1": {
+    "mean": 4.4282,
+    "cvar": 31.2273
+   },
+   "ac:2": {
+    "mean": 4.9736,
+    "cvar": 32.8048
+   },
+   "ac:3": {
+    "mean": 5.9204,
+    "cvar": 37.0355
+   },
+   "ac:4": {
+    "mean": 6.9261,
+    "cvar": 43.1623
+   },
+   "ac:6": {
+    "mean": 7.5712,
+    "cvar": 47.5286
+   },
+   "ac:8": {
+    "mean": 8.2894,
+    "cvar": 51.5956
+   },
+   "ac:12": {
+    "mean": 8.4027,
+    "cvar": 52.3103
+   },
+   "ac:16": {
+    "mean": 8.4099,
+    "cvar": 52.3824
+   },
+   "ac:24": {
+    "mean": 8.4103,
+    "cvar": 52.3824
+   },
+   "ac:32": {
+    "mean": 8.4103,
+    "cvar": 52.3824
+   }
+  },
+  "methods": {
+   "TWAP MO": {
+    "mean": 4.2921,
+    "cvar": 31.5182,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      -0.0,
+      0.0
+     ],
+     "p_one_sided_less": 0.7999
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "TWAP L1 re-post": {
+    "mean": 27.9546,
+    "cvar": 187.2287,
+    "D": {
+     "est": 23.6625,
+     "ci95": [
+      22.1523,
+      25.1776
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.9031
+   },
+   "TWAP CAP": {
+    "mean": 19.154,
+    "cvar": 172.4556,
+    "D": {
+     "est": 14.8618,
+     "ci95": [
+      13.5355,
+      16.2176
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4254
+   },
+   "TWAP L1 KEEP": {
+    "mean": 27.9531,
+    "cvar": 187.1406,
+    "D": {
+     "est": 23.661,
+     "ci95": [
+      22.1456,
+      25.1733
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.9031
+   },
+   "TWAP L1 KEEP+CAP": {
+    "mean": 20.0144,
+    "cvar": 174.3141,
+    "D": {
+     "est": 15.7223,
+     "ci95": [
+      14.3904,
+      17.0835
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4838
+   },
+   "AC2 MO": {
+    "mean": 4.9736,
+    "cvar": 32.8048,
+    "D": {
+     "est": 0.6815,
+     "ci95": [
+      0.6051,
+      0.7577
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0009
+   },
+   "AC-LO re-post (study)": {
+    "mean": 7.3328,
+    "cvar": 48.4258,
+    "D": {
+     "est": 3.0407,
+     "ci95": [
+      2.8142,
+      3.2768
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0379
+   },
+   "AC2 CAP": {
+    "mean": 18.746,
+    "cvar": 172.5332,
+    "D": {
+     "est": 14.4539,
+     "ci95": [
+      13.1135,
+      15.8163
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3825
+   },
+   "AC2 L1 KEEP": {
+    "mean": 27.668,
+    "cvar": 186.835,
+    "D": {
+     "est": 23.3758,
+     "ci95": [
+      21.8666,
+      24.8974
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8847
+   },
+   "AC2 L1 KEEP+CAP": {
+    "mean": 19.3446,
+    "cvar": 173.4434,
+    "D": {
+     "est": 15.0525,
+     "ci95": [
+      13.7207,
+      16.4147
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4247
+   },
+   "arm27 (new actions)": {
+    "mean": 6.8867,
+    "cvar": 50.5015,
+    "D": {
+     "est": 2.5946,
+     "ci95": [
+      2.1776,
+      3.0256
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1518
+   },
+   "arm21 (study actions)": {
+    "mean": 7.8222,
+    "cvar": 55.9418,
+    "D": {
+     "est": 3.53,
+     "ci95": [
+      2.7264,
+      4.3122
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.055
+   }
+  },
+  "contrasts": {
+   "Q1 TWAP KEEP - re-post": {
+    "mean": {
+     "est": -0.0015,
+     "ci95": [
+      -0.0155,
+      0.0109
+     ],
+     "p_one_sided_less": 0.4214
+    },
+    "cvar": {
+     "est": -0.0881,
+     "ci95": [
+      -0.2696,
+      0.0
+     ],
+     "p_one_sided_less": 0.3625
+    }
+   },
+   "Q1 AC2 KEEP - AC-LO re-post": {
+    "mean": {
+     "est": 20.3352,
+     "ci95": [
+      19.0098,
+      21.6727
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 138.4091,
+     "ci95": [
+      125.2531,
+      151.3839
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 TWAP CAP - MO": {
+    "mean": {
+     "est": 14.8618,
+     "ci95": [
+      13.5355,
+      16.2176
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 140.9374,
+     "ci95": [
+      124.6926,
+      157.428
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 AC2 CAP - MO": {
+    "mean": {
+     "est": 13.7725,
+     "ci95": [
+      12.4647,
+      15.0982
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 139.7283,
+     "ci95": [
+      124.1777,
+      155.5958
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "TWAP KEEP+CAP - MO": {
+    "mean": {
+     "est": 15.7223,
+     "ci95": [
+      14.3904,
+      17.0835
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 142.7959,
+     "ci95": [
+      126.9832,
+      158.8142
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q4 arm27 - arm21": {
+    "mean": {
+     "est": -0.9354,
+     "ci95": [
+      -1.627,
+      -0.2592
+     ],
+     "p_one_sided_less": 0.0029
+    },
+    "cvar": {
+     "est": -5.4403,
+     "ci95": [
+      -11.6493,
+      0.4626
+     ],
+     "p_one_sided_less": 0.0348
+    }
+   },
+   "Q4 action shares": {
+    "arm27 (new actions)": {
+     "wait": 0.052,
+     "MO": 0.8026,
+     "L1": 0.0951,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.05,
+     "KEEP": 0.0003
+    },
+    "arm21 (study actions)": {
+     "wait": 0.0852,
+     "MO": 0.8021,
+     "L1": 0.1127,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0,
+     "KEEP": 0.0
+    }
+   }
+  }
+ },
+ "rp_fresh_buy|deep": {
+  "ac_frontier": {
+   "ac:0.01": {
+    "mean": 4.6158,
+    "cvar": 35.8954
+   },
+   "ac:0.5": {
+    "mean": 4.6158,
+    "cvar": 35.8954
+   },
+   "ac:1": {
+    "mean": 4.7529,
+    "cvar": 35.4827
+   },
+   "ac:2": {
+    "mean": 5.2719,
+    "cvar": 36.7364
+   },
+   "ac:3": {
+    "mean": 6.1981,
+    "cvar": 40.6413
+   },
+   "ac:4": {
+    "mean": 7.1689,
+    "cvar": 46.45
+   },
+   "ac:6": {
+    "mean": 7.8195,
+    "cvar": 50.7087
+   },
+   "ac:8": {
+    "mean": 8.5452,
+    "cvar": 55.1181
+   },
+   "ac:12": {
+    "mean": 8.6351,
+    "cvar": 55.7193
+   },
+   "ac:16": {
+    "mean": 8.6466,
+    "cvar": 55.8627
+   },
+   "ac:24": {
+    "mean": 8.6473,
+    "cvar": 55.8627
+   },
+   "ac:32": {
+    "mean": 8.6473,
+    "cvar": 55.8627
+   }
+  },
+  "methods": {
+   "TWAP MO": {
+    "mean": 4.6158,
+    "cvar": 35.8954,
+    "D": {
+     "est": -0.0,
+     "ci95": [
+      -0.0,
+      0.0
+     ],
+     "p_one_sided_less": 0.0575
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "TWAP L1 re-post": {
+    "mean": 26.9325,
+    "cvar": 186.8691,
+    "D": {
+     "est": 22.3167,
+     "ci95": [
+      20.5033,
+      24.1398
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.9011
+   },
+   "TWAP CAP": {
+    "mean": 18.5164,
+    "cvar": 172.2237,
+    "D": {
+     "est": 13.9006,
+     "ci95": [
+      12.3154,
+      15.5402
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.413
+   },
+   "TWAP L1 KEEP": {
+    "mean": 26.9157,
+    "cvar": 186.7278,
+    "D": {
+     "est": 22.2999,
+     "ci95": [
+      20.4858,
+      24.121
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.9011
+   },
+   "TWAP L1 KEEP+CAP": {
+    "mean": 19.3106,
+    "cvar": 174.5781,
+    "D": {
+     "est": 14.6947,
+     "ci95": [
+      13.0769,
+      16.3628
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4729
+   },
+   "AC2 MO": {
+    "mean": 5.2719,
+    "cvar": 36.7364,
+    "D": {
+     "est": 0.6561,
+     "ci95": [
+      0.5495,
+      0.7373
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0009
+   },
+   "AC-LO re-post (study)": {
+    "mean": 7.7074,
+    "cvar": 53.6233,
+    "D": {
+     "est": 3.0916,
+     "ci95": [
+      2.7865,
+      3.4094
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0377
+   },
+   "AC2 CAP": {
+    "mean": 18.1645,
+    "cvar": 172.0965,
+    "D": {
+     "est": 13.5487,
+     "ci95": [
+      11.9731,
+      15.1694
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3703
+   },
+   "AC2 L1 KEEP": {
+    "mean": 26.7142,
+    "cvar": 186.7312,
+    "D": {
+     "est": 22.0984,
+     "ci95": [
+      20.2943,
+      23.9238
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8833
+   },
+   "AC2 L1 KEEP+CAP": {
+    "mean": 18.7492,
+    "cvar": 173.8856,
+    "D": {
+     "est": 14.1334,
+     "ci95": [
+      12.5346,
+      15.7798
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.413
+   },
+   "arm27 (new actions)": {
+    "mean": 7.0415,
+    "cvar": 53.7422,
+    "D": {
+     "est": 2.4257,
+     "ci95": [
+      2.0043,
+      2.8397
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1526
+   },
+   "arm21 (study actions)": {
+    "mean": 8.0368,
+    "cvar": 60.3064,
+    "D": {
+     "est": 3.421,
+     "ci95": [
+      2.6116,
+      4.2238
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.053
+   }
+  },
+  "contrasts": {
+   "Q1 TWAP KEEP - re-post": {
+    "mean": {
+     "est": -0.0168,
+     "ci95": [
+      -0.0347,
+      -0.0027
+     ],
+     "p_one_sided_less": 0.0075
+    },
+    "cvar": {
+     "est": -0.1413,
+     "ci95": [
+      -0.3961,
+      0.0209
+     ],
+     "p_one_sided_less": 0.0599
+    }
+   },
+   "Q1 AC2 KEEP - AC-LO re-post": {
+    "mean": {
+     "est": 19.0068,
+     "ci95": [
+      17.4534,
+      20.5713
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 133.1079,
+     "ci95": [
+      117.0457,
+      150.2767
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 TWAP CAP - MO": {
+    "mean": {
+     "est": 13.9006,
+     "ci95": [
+      12.3154,
+      15.5402
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 136.3283,
+     "ci95": [
+      116.2746,
+      157.7183
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 AC2 CAP - MO": {
+    "mean": {
+     "est": 12.8926,
+     "ci95": [
+      11.3717,
+      14.4632
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 135.3601,
+     "ci95": [
+      115.9617,
+      155.9404
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "TWAP KEEP+CAP - MO": {
+    "mean": {
+     "est": 14.6947,
+     "ci95": [
+      13.0769,
+      16.3628
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "cvar": {
+     "est": 138.6827,
+     "ci95": [
+      118.5456,
+      160.1174
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q4 arm27 - arm21": {
+    "mean": {
+     "est": -0.9953,
+     "ci95": [
+      -1.6548,
+      -0.3481
+     ],
+     "p_one_sided_less": 0.0009
+    },
+    "cvar": {
+     "est": -6.5642,
+     "ci95": [
+      -13.1271,
+      -0.5383
+     ],
+     "p_one_sided_less": 0.0162
+    }
+   },
+   "Q4 action shares": {
+    "arm27 (new actions)": {
+     "wait": 0.0497,
+     "MO": 0.8021,
+     "L1": 0.0964,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0517,
+     "KEEP": 0.0001
+    },
+    "arm21 (study actions)": {
+     "wait": 0.0847,
+     "MO": 0.8015,
+     "L1": 0.1138,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0,
+     "KEEP": 0.0
+    }
+   }
+  }
+ },
+ "rp_fresh_long|registered": {
+  "ac_frontier": {
+   "ac:0.01": {
+    "mean": 3.5277,
+    "cvar": 37.1992
+   },
+   "ac:0.5": {
+    "mean": 3.5277,
+    "cvar": 37.1992
+   },
+   "ac:1": {
+    "mean": 3.5356,
+    "cvar": 34.9166
+   },
+   "ac:2": {
+    "mean": 3.6334,
+    "cvar": 31.0316
+   },
+   "ac:3": {
+    "mean": 3.7749,
+    "cvar": 26.5257
+   },
+   "ac:4": {
+    "mean": 3.9709,
+    "cvar": 24.5097
+   },
+   "ac:6": {
+    "mean": 4.1398,
+    "cvar": 24.0538
+   },
+   "ac:8": {
+    "mean": 4.3207,
+    "cvar": 24.0357
+   },
+   "ac:12": {
+    "mean": 4.3835,
+    "cvar": 24.2123
+   },
+   "ac:16": {
+    "mean": 4.3835,
+    "cvar": 24.2123
+   },
+   "ac:24": {
+    "mean": 4.3835,
+    "cvar": 24.2123
+   },
+   "ac:32": {
+    "mean": 4.3835,
+    "cvar": 24.2123
+   }
+  },
+  "methods": {
+   "TWAP MO": {
+    "mean": 3.5277,
+    "cvar": 37.1992,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.035
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "TWAP L1 re-post": {
+    "mean": 4.6397,
+    "cvar": 58.142,
+    "D": {
+     "est": 1.112,
+     "ci95": [
+      0.6435,
+      1.5974
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8341
+   },
+   "TWAP CAP": {
+    "mean": 3.5099,
+    "cvar": 48.6159,
+    "D": {
+     "est": -0.0178,
+     "ci95": [
+      -0.3316,
+      0.2975
+     ],
+     "p_one_sided_less": 0.464
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4105
+   },
+   "TWAP L1 KEEP": {
+    "mean": 4.6423,
+    "cvar": 58.142,
+    "D": {
+     "est": 1.1146,
+     "ci95": [
+      0.6458,
+      1.6002
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8343
+   },
+   "TWAP L1 KEEP+CAP": {
+    "mean": 3.601,
+    "cvar": 51.2894,
+    "D": {
+     "est": 0.0734,
+     "ci95": [
+      -0.2669,
+      0.4184
+     ],
+     "p_one_sided_less": 0.6704
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4631
+   },
+   "AC2 MO": {
+    "mean": 3.6334,
+    "cvar": 31.0316,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "AC-LO re-post (study)": {
+    "mean": 4.0257,
+    "cvar": 34.4418,
+    "D": {
+     "est": 0.4781,
+     "ci95": [
+      0.3434,
+      0.6245
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0351
+   },
+   "AC2 CAP": {
+    "mean": 3.3545,
+    "cvar": 46.2656,
+    "D": {
+     "est": -0.1731,
+     "ci95": [
+      -0.4718,
+      0.124
+     ],
+     "p_one_sided_less": 0.1273
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3591
+   },
+   "AC2 L1 KEEP": {
+    "mean": 4.477,
+    "cvar": 57.7743,
+    "D": {
+     "est": 0.9494,
+     "ci95": [
+      0.4921,
+      1.4252
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.7993
+   },
+   "AC2 L1 KEEP+CAP": {
+    "mean": 3.409,
+    "cvar": 48.6055,
+    "D": {
+     "est": -0.1186,
+     "ci95": [
+      -0.4305,
+      0.191
+     ],
+     "p_one_sided_less": 0.2312
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4008
+   },
+   "arm27 (new actions)": {
+    "mean": 3.7209,
+    "cvar": 39.4744,
+    "D": {
+     "est": 0.1932,
+     "ci95": [
+      0.0027,
+      0.4
+     ],
+     "p_one_sided_less": 0.9769
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1505
+   },
+   "arm21 (study actions)": {
+    "mean": 4.1734,
+    "cvar": 33.3306,
+    "D": {
+     "est": 0.5979,
+     "ci95": [
+      0.2943,
+      0.8943
+     ],
+     "p_one_sided_less": 0.9997
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1159
+   }
+  },
+  "contrasts": {
+   "Q1 TWAP KEEP - re-post": {
+    "mean": {
+     "est": 0.0026,
+     "ci95": [
+      -0.0007,
+      0.0064
+     ],
+     "p_one_sided_less": 0.9352
+    },
+    "cvar": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q1 AC2 KEEP - AC-LO re-post": {
+    "mean": {
+     "est": 0.4513,
+     "ci95": [
+      -0.1011,
+      1.0108
+     ],
+     "p_one_sided_less": 0.9437
+    },
+    "cvar": {
+     "est": 23.3325,
+     "ci95": [
+      18.2604,
+      28.9083
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 TWAP CAP - MO": {
+    "mean": {
+     "est": -0.0178,
+     "ci95": [
+      -0.3329,
+      0.2855
+     ],
+     "p_one_sided_less": 0.4528
+    },
+    "cvar": {
+     "est": 11.4168,
+     "ci95": [
+      8.3124,
+      14.8157
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 AC2 CAP - MO": {
+    "mean": {
+     "est": -0.2788,
+     "ci95": [
+      -0.6247,
+      0.0513
+     ],
+     "p_one_sided_less": 0.0499
+    },
+    "cvar": {
+     "est": 15.234,
+     "ci95": [
+      11.7032,
+      19.112
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "TWAP KEEP+CAP - MO": {
+    "mean": {
+     "est": 0.0734,
+     "ci95": [
+      -0.2678,
+      0.4051
+     ],
+     "p_one_sided_less": 0.6639
+    },
+    "cvar": {
+     "est": 14.0903,
+     "ci95": [
+      10.6889,
+      17.7988
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q4 arm27 - arm21": {
+    "mean": {
+     "est": -0.4526,
+     "ci95": [
+      -0.7874,
+      -0.1743
+     ],
+     "p_one_sided_less": 0.0009
+    },
+    "cvar": {
+     "est": 6.1438,
+     "ci95": [
+      0.2889,
+      12.3266
+     ],
+     "p_one_sided_less": 0.9814
+    }
+   },
+   "Q4 action shares": {
+    "arm27 (new actions)": {
+     "wait": 0.0206,
+     "MO": 0.7823,
+     "L1": 0.1831,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0138,
+     "KEEP": 0.0001
+    },
+    "arm21 (study actions)": {
+     "wait": 0.0233,
+     "MO": 0.7139,
+     "L1": 0.2628,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0,
+     "KEEP": 0.0
+    }
+   }
+  }
+ },
+ "rp_fresh_long_buy|registered": {
+  "ac_frontier": {
+   "ac:0.01": {
+    "mean": 2.626,
+    "cvar": 31.4361
+   },
+   "ac:0.5": {
+    "mean": 2.626,
+    "cvar": 31.4361
+   },
+   "ac:1": {
+    "mean": 2.6853,
+    "cvar": 29.4031
+   },
+   "ac:2": {
+    "mean": 2.8157,
+    "cvar": 25.5947
+   },
+   "ac:3": {
+    "mean": 3.0738,
+    "cvar": 21.8104
+   },
+   "ac:4": {
+    "mean": 3.3083,
+    "cvar": 20.2124
+   },
+   "ac:6": {
+    "mean": 3.4979,
+    "cvar": 19.6809
+   },
+   "ac:8": {
+    "mean": 3.7134,
+    "cvar": 20.0402
+   },
+   "ac:12": {
+    "mean": 3.7381,
+    "cvar": 20.0234
+   },
+   "ac:16": {
+    "mean": 3.7381,
+    "cvar": 20.0234
+   },
+   "ac:24": {
+    "mean": 3.7381,
+    "cvar": 20.0234
+   },
+   "ac:32": {
+    "mean": 3.7381,
+    "cvar": 20.0234
+   }
+  },
+  "methods": {
+   "TWAP MO": {
+    "mean": 2.626,
+    "cvar": 31.4361,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "TWAP L1 re-post": {
+    "mean": 4.2188,
+    "cvar": 53.9964,
+    "D": {
+     "est": 1.5928,
+     "ci95": [
+      1.1417,
+      2.0526
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8349
+   },
+   "TWAP CAP": {
+    "mean": 2.6922,
+    "cvar": 42.9924,
+    "D": {
+     "est": 0.0661,
+     "ci95": [
+      -0.2285,
+      0.3589
+     ],
+     "p_one_sided_less": 0.6724
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3998
+   },
+   "TWAP L1 KEEP": {
+    "mean": 4.2168,
+    "cvar": 53.9964,
+    "D": {
+     "est": 1.5907,
+     "ci95": [
+      1.1413,
+      2.0514
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8351
+   },
+   "TWAP L1 KEEP+CAP": {
+    "mean": 2.7997,
+    "cvar": 45.2713,
+    "D": {
+     "est": 0.1736,
+     "ci95": [
+      -0.1389,
+      0.4856
+     ],
+     "p_one_sided_less": 0.8622
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.4544
+   },
+   "AC2 MO": {
+    "mean": 2.8157,
+    "cvar": 25.5947,
+    "D": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0
+   },
+   "AC-LO re-post (study)": {
+    "mean": 3.2493,
+    "cvar": 28.7205,
+    "D": {
+     "est": 0.5406,
+     "ci95": [
+      0.3825,
+      0.7125
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.0364
+   },
+   "AC2 CAP": {
+    "mean": 2.4901,
+    "cvar": 41.7701,
+    "D": {
+     "est": -0.136,
+     "ci95": [
+      -0.4333,
+      0.1557
+     ],
+     "p_one_sided_less": 0.1838
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3496
+   },
+   "AC2 L1 KEEP": {
+    "mean": 4.0366,
+    "cvar": 53.7031,
+    "D": {
+     "est": 1.4105,
+     "ci95": [
+      0.9565,
+      1.8653
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.8002
+   },
+   "AC2 L1 KEEP+CAP": {
+    "mean": 2.509,
+    "cvar": 43.3097,
+    "D": {
+     "est": -0.1171,
+     "ci95": [
+      -0.4243,
+      0.1892
+     ],
+     "p_one_sided_less": 0.2291
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.3922
+   },
+   "arm27 (new actions)": {
+    "mean": 3.0203,
+    "cvar": 34.5696,
+    "D": {
+     "est": 0.3942,
+     "ci95": [
+      0.1932,
+      0.5945
+     ],
+     "p_one_sided_less": 1.0
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1533
+   },
+   "arm21 (study actions)": {
+    "mean": 3.4563,
+    "cvar": 26.8199,
+    "D": {
+     "est": 0.6825,
+     "ci95": [
+      0.2841,
+      1.0398
+     ],
+     "p_one_sided_less": 0.9994
+    },
+    "D_reachable": true,
+    "forced_final_share": 0.1175
+   }
+  },
+  "contrasts": {
+   "Q1 TWAP KEEP - re-post": {
+    "mean": {
+     "est": -0.0021,
+     "ci95": [
+      -0.0064,
+      0.0018
+     ],
+     "p_one_sided_less": 0.1652
+    },
+    "cvar": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q1 AC2 KEEP - AC-LO re-post": {
+    "mean": {
+     "est": 0.7873,
+     "ci95": [
+      0.2442,
+      1.3367
+     ],
+     "p_one_sided_less": 0.9982
+    },
+    "cvar": {
+     "est": 24.9825,
+     "ci95": [
+      20.6972,
+      29.4059
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 TWAP CAP - MO": {
+    "mean": {
+     "est": 0.0661,
+     "ci95": [
+      -0.2285,
+      0.3588
+     ],
+     "p_one_sided_less": 0.6723
+    },
+    "cvar": {
+     "est": 11.5563,
+     "ci95": [
+      9.0335,
+      14.0862
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q2 AC2 CAP - MO": {
+    "mean": {
+     "est": -0.3256,
+     "ci95": [
+      -0.6597,
+      0.0083
+     ],
+     "p_one_sided_less": 0.0288
+    },
+    "cvar": {
+     "est": 16.1754,
+     "ci95": [
+      13.0725,
+      19.1818
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "TWAP KEEP+CAP - MO": {
+    "mean": {
+     "est": 0.1736,
+     "ci95": [
+      -0.1389,
+      0.4856
+     ],
+     "p_one_sided_less": 0.8622
+    },
+    "cvar": {
+     "est": 13.8352,
+     "ci95": [
+      11.2511,
+      16.3561
+     ],
+     "p_one_sided_less": 1.0
+    }
+   },
+   "Q4 arm27 - arm21": {
+    "mean": {
+     "est": -0.436,
+     "ci95": [
+      -0.8088,
+      -0.1284
+     ],
+     "p_one_sided_less": 0.0011
+    },
+    "cvar": {
+     "est": 7.7496,
+     "ci95": [
+      2.7228,
+      13.2415
+     ],
+     "p_one_sided_less": 0.9998
+    }
+   },
+   "Q4 action shares": {
+    "arm27 (new actions)": {
+     "wait": 0.0229,
+     "MO": 0.7792,
+     "L1": 0.1833,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0137,
+     "KEEP": 0.0008
+    },
+    "arm21 (study actions)": {
+     "wait": 0.0218,
+     "MO": 0.71,
+     "L1": 0.2683,
+     "L2": 0.0,
+     "L3": 0.0,
+     "CAP": 0.0,
+     "KEEP": 0.0
+    }
+   }
+  }
+ },
+ "check_twap_X2_vs_X1_max_abs_diff_hs": {
+  "rp_fresh|registered": 0.0,
+  "rp_fresh_buy|registered": 0.0,
+  "rp_fresh|tt": 0.0,
+  "rp_fresh_buy|tt": 0.0,
+  "rp_fresh_long|registered": 0.0,
+  "rp_fresh_long_buy|registered": 0.0
+ },
+ "Q3_below_frontier_holm": {
+  "rp_fresh_buy|tt|AC2 CAP": 0.0,
+  "rp_fresh_buy|registered|AC2 CAP": 0.0063,
+  "rp_fresh_buy|tt|AC2 L1 KEEP+CAP": 0.0186
+ },
+ "Q3_n_tests": 64
+}

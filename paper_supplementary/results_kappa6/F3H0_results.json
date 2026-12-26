@@ -1,0 +1,42 @@
+{
+ "cloneG": {
+  "cvar_policy_minus_clone": 0.2222,
+  "ci95": [
+   -2.3423798961617135,
+   2.817785327874823
+  ],
+  "p_less": 0.5771,
+  "mean_policy_minus_clone": 0.2361,
+  "mean_ci95": [
+   0.0639200412317407,
+   0.40500207757257634
+  ],
+  "per_seed": {
+   "ppo_snes@qr_s0": 1.6061,
+   "ppo_snes@qr_s1": -3.8412,
+   "ppo_snes@qr_s2": 1.2352,
+   "ppo_snes@qr_s3": 0.1891,
+   "ppo_snes@qr_s4": 1.9216
+  }
+ },
+ "cloneA": {
+  "cvar_policy_minus_clone": 0.295,
+  "ci95": [
+   -2.2416056393174557,
+   2.8666779281353088
+  ],
+  "p_less": 0.5984,
+  "mean_policy_minus_clone": 0.2397,
+  "mean_ci95": [
+   0.06447442662384405,
+   0.4062359014676714
+  ],
+  "per_seed": {
+   "ppo_snes@qr_s0": 1.4611,
+   "ppo_snes@qr_s1": -3.789,
+   "ppo_snes@qr_s2": 1.5782,
+   "ppo_snes@qr_s3": 0.2827,
+   "ppo_snes@qr_s4": 1.9418
+  }
+ }
+}

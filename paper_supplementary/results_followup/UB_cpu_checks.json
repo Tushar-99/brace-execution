@@ -1,0 +1,83 @@
+{
+ "note": "UrgencyBench CPU-class checks (PLAN_V6 amendments 6 and 7). Pairs are [n108, stored reference]. Costs in hs.",
+ "amend6_scan2": {
+  "runs": 11302,
+  "avx_only": 886,
+  "known_host": 10139,
+  "host_disagree": 0
+ },
+ "amend6_quarantine_round1": {
+  "moved": 886,
+  "failed": 0
+ },
+ "scan3_after_all_runs": {
+  "runs": 11809,
+  "avx_only": 3,
+  "known_host": 10739,
+  "host_disagree": 0,
+  "groups_without_reference": 13
+ },
+ "amend6_quarantine_round2": {
+  "moved": 4,
+  "failed": 0
+ },
+ "amend7_quarantine_round3": {
+  "moved": 35,
+  "failed": 0
+ },
+ "scan4_final": {
+  "runs": 12264,
+  "avx_only": 0,
+  "known_host": 10774,
+  "host_disagree": 0,
+  "groups_without_reference": 0
+ },
+ "runs_set_aside_total": 925,
+ "G3d_n108_vs_stored_IEX25_rp_u25": {
+  "run:twap@qrr_s0": {
+   "max_abs_cost_diff_hs": 9.1552734375e-05,
+   "max_abs_hold_diff": 3.5762786865234375e-07,
+   "orders_diff_gt_1e-3": 0,
+   "orders": 4096,
+   "mean_is_hs": [
+    6.982542991638184,
+    6.982543468475342
+   ],
+   "cvar95_is_hs": [
+    62.584815979003906,
+    62.584815979003906
+   ],
+   "within_G3b": true
+  },
+  "trun:ov_twap_snes_s0": {
+   "max_abs_cost_diff_hs": 6.580352783203125e-05,
+   "max_abs_hold_diff": 3.5762786865234375e-07,
+   "orders_diff_gt_1e-3": 0,
+   "orders": 4096,
+   "mean_is_hs": [
+    6.2557830810546875,
+    6.2557830810546875
+   ],
+   "cvar95_is_hs": [
+    57.223392486572266,
+    57.223392486572266
+   ],
+   "within_G3b": true
+  },
+  "cloneG:ov_twap_snes_s0": {
+   "max_abs_cost_diff_hs": 2.3372802734375,
+   "max_abs_hold_diff": 0.001749870483763516,
+   "orders_diff_gt_1e-3": 3669,
+   "orders": 4096,
+   "mean_is_hs": [
+    6.982550621032715,
+    6.969544887542725
+   ],
+   "cvar95_is_hs": [
+    62.585418701171875,
+    62.51079559326172
+   ],
+   "within_G3b": false
+  }
+ }
+}

@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Mean cost (hs) on unseen simulator families and under shifts.}
+\label{tab:T8_unseen_and_shifts}
+\begin{tabular}{lllllll}
+\toprule
+Method & KNN & agent-based & generative & high volatility & longer horizon & larger order \\
+\midrule
+Almgren-Chriss (AC) & 3.31 & 4.19 & 3.05 & 15.88 & 12.29 & 42.20 \\
+AC, passive child orders & 3.35 & 4.38 & 3.07 & 11.69 & 7.10 & 38.69 \\
+AC, passive + imbalance gate & 3.42 & 4.49 & 2.94 & 13.70 & 10.73 & 39.41 \\
+Budget-aware AC & 3.31 & 4.19 & 3.05 & 15.88 & 12.29 & 42.20 \\
+TWAP & 3.20 & 4.13 & 2.89 & 16.58 & 11.94 & 43.29 \\
+TWAP with limit orders & 4.48 & 4.82 & 3.87 & 8.78 & 4.77 & 16.90 \\
+VWAP & 3.20 & 4.13 & 2.89 & 16.58 & 11.94 & 43.29 \\
+Best single expert & 3.31 & 4.19 & 3.05 & 15.88 & 12.29 & 42.20 \\
+PPO & 3.52 & 4.46 & 3.08 & 14.60 & 11.22 & 42.08 \\
+PPO, day-randomised & 3.49 & 4.42 & 3.02 & 14.73 & 11.11 & 41.59 \\
+Evolution strategies & 3.57 & 4.61 & 3.17 & 14.55 & 11.73 & 42.19 \\
+PPO then ES (hybrid) & 3.74 & 4.77 & 3.23 & 14.12 & 11.83 & 40.16 \\
+AC + CEM correction & 3.78 & 4.81 & 3.24 & 14.18 & 11.99 & 41.05 \\
+Double DQN (placement) & 3.21 & 3.94 & 2.90 & 14.98 & 10.81 & 36.04 \\
+Cross-simulator ensemble & 3.54 & 4.47 & 3.09 & 14.53 & 11.07 & 41.57 \\
+BRACE (constrained adversary) & 3.74 & 4.54 & 3.21 & 14.03 & 10.77 & 40.85 \\
+\bottomrule
+\end{tabular}
+\end{table}

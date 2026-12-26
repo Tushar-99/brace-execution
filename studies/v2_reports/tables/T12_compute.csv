@@ -1,0 +1,17 @@
+Method,Runs,Minutes per run,GPU hours
+Cross-simulator ensemble,5,31.9,2.66
+Budget-aware AC,1,6.3,0.11
+Almgren-Chriss (AC),1,4.2,0.07
+AC + CEM correction,5,17.7,1.48
+"AC, passive child orders",1,20.1,0.33
+"AC, passive + imbalance gate",1,35.5,0.59
+Best single expert,1,6.6,0.11
+BRACE (constrained adversary),5,19.9,1.66
+Double DQN (placement),5,9.4,0.79
+Evolution strategies,5,15.0,1.25
+PPO then ES (hybrid),5,15.0,1.25
+PPO,10,5.7,0.96
+"PPO, day-randomised",10,21.6,3.6
+TWAP,1,0.0,0.0
+TWAP with limit orders,1,0.0,0.0
+VWAP,1,0.0,0.0

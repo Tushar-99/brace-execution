@@ -1,0 +1,10 @@
+{
+ "episodes": 4096,
+ "agree_within_tol": 4096,
+ "share_agree": 1.0,
+ "max_abs_diff_hs": 1.9336533624070285e-05,
+ "median_abs_diff_hs": 4.0104910886684664e-07,
+ "mean_cost_independent_hs": 3.2355115830441017,
+ "mean_cost_logged_hs": 3.235511541366577,
+ "pass": true
+}

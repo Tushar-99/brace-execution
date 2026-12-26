@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\caption{R2: constrained-adversary BRACE against PPO on unseen simulator families and held-out stocks.}
+\label{tab:T4_R2_BRACE_transfer}
+\begin{tabular}{llllll}
+\toprule
+Set & BRACE (hs) & PPO (hs) & Difference [95\% CI] & p (Holm) & Outcome \\
+\midrule
+e5\_knn & 3.74 & 3.52 & +0.22 [+0.05, +0.42] & 0.348 & Inconclusive \\
+e5\_abm & 4.54 & 4.46 & +0.08 [-0.10, +0.25] & 0.800 & Inconclusive \\
+e5\_gen & 3.21 & 3.08 & +0.13 [-0.03, +0.29] & 0.649 & Inconclusive \\
+held-out stocks & 16.81 & 16.28 & +0.53 [-0.69, +1.93] & 0.800 & Inconclusive \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,66 @@
+Method,Group,Key,Trained runs,Benchmark sets with results
+Almgren-Chriss (AC),Schedule,ac_cal,1,24/24
+"AC, passive child orders",Schedule,ac_lo,1,24/24
+"AC, passive + imbalance gate",Schedule,ac_lo_imb,1,24/24
+Budget-aware AC,Schedule,ac_budget,1,24/24
+TWAP,Schedule,twap,1,24/24
+TWAP with limit orders,Schedule,twap_l1,1,24/24
+VWAP,Schedule,vwap,1,24/24
+Best single expert,Schedule,best_expert,1,24/24
+POV (percentage of volume),Schedule,pov,1,24/24
+"CJ placement (TWAP, limit orders)",Schedule,cj,1,24/24
+Imbalance placement (TWAP),Schedule,imb,1,24/24
+Obizhaeva-Wang,Schedule,ow,1,24/24
+KL-robust AC (A9),Schedule,a9_kl,1,24/24
+Ambiguity-averse AC (A9),Schedule,a9_amb,1,24/24
+PPO,Deep RL,stack,10,24/24
+Double DQN (placement),Deep RL,ddqn_place,5,24/24
+A2C,Deep RL,a2c,5,24/24
+Logistic-normal actor-critic,Deep RL,lnac,5,24/24
+Double DQN (market orders),Deep RL,ddqn_mo,5,24/24
+"Recurrent PPO, mean-variance",Deep RL,ppo_mv,5,24/24
+"PPO, day-randomised",Robust RL,stack_dr,10,24/24
+Cross-simulator ensemble,Robust RL,a4,5,24/24
+Recurrent PPO + domain randomisation,Robust RL,ppo_dr,5,24/24
+Posterior ensemble (A3),Robust RL,a3,5,24/24
+RAMBO-style adversary,Robust RL,rambo,5,24/24
+MOPO penalty (A5),Robust RL,mopo,5,24/24
+Evolution strategies,Evolution,es,5,24/24
+"Adaptive AC, CMA-ES schedule (A11)",Evolution,a11,5,24/24
+Separable CMA-ES,Evolution,cma,5,24/24
+Cross-entropy method,Evolution,cem,5,24/24
+Genetic algorithm,Evolution,ga,5,24/24
+ARS,Evolution,ars,5,24/24
+SNES,Evolution,snes,5,24/24
+PPO then ES (hybrid),Hybrid,ppo_es,5,24/24
+AC + CEM correction,Hybrid,ac_cem,5,24/24
+Cross-simulator ensemble + OpenAI-ES,Hybrid,a4_es,5,24/24
+PPO + separable CMA-ES,Hybrid,ppo_cma,5,24/24
+PPO + CEM,Hybrid,ppo_cem,5,24/24
+PPO + GA,Hybrid,ppo_ga,5,24/24
+PPO + ARS,Hybrid,ppo_ars,5,24/24
+PPO + SNES,Hybrid,ppo_snes,5,24/24
+A2C + OpenAI-ES,Hybrid,a2c_es,5,24/24
+A2C + separable CMA-ES,Hybrid,a2c_cma,5,24/24
+A2C + CEM,Hybrid,a2c_cem,5,24/24
+A2C + GA,Hybrid,a2c_ga,5,24/24
+A2C + ARS,Hybrid,a2c_ars,5,24/24
+A2C + SNES,Hybrid,a2c_snes,5,24/24
+Double DQN + OpenAI-ES,Hybrid,dqn_es,5,24/24
+Double DQN + separable CMA-ES,Hybrid,dqn_cma,5,24/24
+Double DQN + CEM,Hybrid,dqn_cem,5,24/24
+Double DQN + GA,Hybrid,dqn_ga,5,24/24
+Double DQN + ARS,Hybrid,dqn_ars,5,24/24
+Double DQN + SNES,Hybrid,dqn_snes,5,24/24
+AC + OpenAI-ES,Hybrid,ac_es,5,24/24
+AC + separable CMA-ES,Hybrid,ac_cma,5,24/24
+AC + GA,Hybrid,ac_ga,5,24/24
+AC + ARS,Hybrid,ac_ars,0,0/24
+AC + SNES,Hybrid,ac_snes,0,0/24
+Seed ensemble: A2C + GA,Seed ensemble,ens_a2c_ga,1,24/24
+Seed ensemble: PPO + CMA-ES,Seed ensemble,ens_ppo_cma,1,24/24
+BRACE (constrained adversary),BRACE,brace,5,24/24
+BRACE ablation: likelihood constraint only,BRACE,brace_lik,5,24/24
+BRACE ablation: impact + round-trip only,BRACE,brace_know,5,24/24
+BRACE ablation: adversary on mean cost,BRACE,brace_mean,5,24/24
+BRACE + OpenAI-ES,BRACE,brace_es,5,24/24

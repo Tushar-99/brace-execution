@@ -1,0 +1,14 @@
+Method,Runs,Simulated orders per run,Training time per run (min)
+"Hybrid (PPO, then evolution)",10,"202,752",106
+PPO,10,"20,480",22
+Evolution strategies,10,"202,752",93
+"PPO, matched compute",5,"204,800",202
+"PPO, residual simulator",5,"20,480",14
+Adversarial BRACE,5,"20,480",51
+Cross-simulator ensemble,5,"20,480",74
+Logistic-normal actor-critic,5,"20,480",15
+TWAP,1,n/a,0
+TWAP with limit orders,1,n/a,0
+VWAP,1,n/a,0
+Almgren-Chriss,1,n/a,7
+Best single expert,1,n/a,10

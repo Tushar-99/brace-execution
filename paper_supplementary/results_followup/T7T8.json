@@ -1,0 +1,63 @@
+{
+ "T7": {
+  "w6_mean": 3.5690437470361416,
+  "w6_cvar": 17.047346821761714,
+  "ac_matched_mean": NaN,
+  "diff": NaN,
+  "ci95": [
+   -0.05828142059521868,
+   0.36284504183169863
+  ],
+  "p_one_sided": 0.0934,
+  "resamples_beyond_frontier": 8859,
+  "ac_frontier": [
+   {
+    "mean": 3.642849277622147,
+    "cvar95": 17.311822244597643
+   },
+   {
+    "mean": 3.493188558582543,
+    "cvar95": 17.423648941226123
+   },
+   {
+    "mean": 3.2926889704640416,
+    "cvar95": 17.449359182032143
+   },
+   {
+    "mean": 3.10870131676279,
+    "cvar95": 19.343268147910514
+   },
+   {
+    "mean": 2.993260942237157,
+    "cvar95": 21.285530318283453
+   },
+   {
+    "mean": 2.962815470245914,
+    "cvar95": 22.61262710850413
+   },
+   {
+    "mean": 2.962815470245914,
+    "cvar95": 22.61262710850413
+   }
+  ],
+  "rule": "beyond-frontier resamples (W6 CVaR below every AC point) count as below; their number is reported",
+  "ci_entirely_below_0": false,
+  "p_holm": 0.1868,
+  "supported": false
+ },
+ "T8": {
+  "policy_cvar": 49.744203092063344,
+  "comparator_cvar": 33.742587075582364,
+  "policy_mean": 9.368658902461732,
+  "comparator_mean": 5.651342059696617,
+  "diff": 16.00161601648098,
+  "ci95": [
+   12.896045046227185,
+   19.29976226277177
+  ],
+  "p_one_sided": 1.0,
+  "orders": 4096,
+  "p_holm": 1.0,
+  "supported": false
+ }
+}

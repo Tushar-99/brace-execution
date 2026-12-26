@@ -1,0 +1,49 @@
+Method,Group,Seeds,Budget levels met (%)
+Budget-aware AC,Schedule,1,0
+A2C,Deep RL,5,0
+Double DQN (market orders),Deep RL,5,0
+Double DQN (placement),Deep RL,5,0
+Logistic-normal actor-critic,Deep RL,5,0
+PPO,Deep RL,5,0
+"Recurrent PPO, mean-variance",Deep RL,5,0
+Cross-simulator ensemble,Robust RL,5,0
+MOPO penalty (A5),Robust RL,5,0
+"PPO, day-randomised",Robust RL,5,0
+Posterior ensemble (A3),Robust RL,5,0
+RAMBO-style adversary,Robust RL,5,0
+Recurrent PPO + domain randomisation,Robust RL,5,0
+ARS,Evolution,5,0
+"Adaptive AC, CMA-ES schedule (A11)",Evolution,5,0
+Cross-entropy method,Evolution,5,0
+Evolution strategies,Evolution,5,0
+Genetic algorithm,Evolution,5,0
+SNES,Evolution,5,0
+Separable CMA-ES,Evolution,5,0
+A2C + ARS,Hybrid,5,0
+A2C + CEM,Hybrid,5,0
+A2C + GA,Hybrid,5,0
+A2C + OpenAI-ES,Hybrid,5,0
+A2C + SNES,Hybrid,5,0
+A2C + separable CMA-ES,Hybrid,5,0
+AC + CEM correction,Hybrid,5,0
+AC + GA,Hybrid,5,0
+AC + OpenAI-ES,Hybrid,5,0
+AC + separable CMA-ES,Hybrid,5,0
+Cross-simulator ensemble + OpenAI-ES,Hybrid,5,0
+Double DQN + ARS,Hybrid,5,0
+Double DQN + CEM,Hybrid,5,0
+Double DQN + GA,Hybrid,5,0
+Double DQN + OpenAI-ES,Hybrid,5,0
+Double DQN + SNES,Hybrid,5,0
+Double DQN + separable CMA-ES,Hybrid,5,0
+PPO + ARS,Hybrid,5,0
+PPO + CEM,Hybrid,5,0
+PPO + GA,Hybrid,5,0
+PPO + SNES,Hybrid,5,0
+PPO + separable CMA-ES,Hybrid,5,0
+PPO then ES (hybrid),Hybrid,5,0
+BRACE (constrained adversary),BRACE,5,0
+BRACE + OpenAI-ES,BRACE,5,0
+BRACE ablation: adversary on mean cost,BRACE,5,0
+BRACE ablation: impact + round-trip only,BRACE,5,0
+BRACE ablation: likelihood constraint only,BRACE,5,0

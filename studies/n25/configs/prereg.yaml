@@ -1,0 +1,40 @@
+# PRE-REGISTRATION (PDF 5A, 5F, 7.5). Frozen on 2026-11-10 09:20 local time, BEFORE any
+# test-split policy evaluation. Thresholds marked "pre-register" in the PDF are fixed here.
+# Changing this file after test-split runs invalidates the confirmatory status of the tests.
+frozen_at: "2026-11-10T09:20:00"
+primary_metric: is_hs            # implementation shortfall in half-spread units (bps reported too)
+alpha_cvar: 0.95
+alpha_secondary: 0.90
+practical_threshold:             # minimum meaningful difference (per comparison, in hs units)
+  half_spread_frac: 0.10         # 10% of the median half-spread  -> 0.10 hs
+  best_mean_frac: 0.05           # 5% of the best baseline's mean IS
+H1a:
+  ll_gap_to_mdqr_tolerance: 0.10 # nats/event: QR-R may trail MDQR by at most this
+H1b:
+  delta_range: [0.4, 0.7]        # published square-root range (Sato & Kanazawa 2025; Toth 2011)
+  roundtrip_min: 0.0
+H2:
+  tost_margin_hs: 0.25           # nominal cost penalty equivalence margin (hs)
+H3:
+  target: best_expert_mean       # steps to reach the best single expert's mean IS
+  noninferiority_margin_hs: 0.25
+H4:
+  belief_logscore_tolerance: 0.15   # nats/decision vs the exact filter
+H5:
+  grid_fraction: 0.90
+  n_kappa: 10
+H6:
+  regret_threshold_hs: 1.0       # per held-out axis
+H7:
+  auroc: 0.80
+  train_artifacts: [instant_refill, stale_price]
+  heldout_artifacts: [deterministic_flow, deep_fill]
+  exploit_label_drop_hs: 0.25    # ground truth: cost rises by > 0.25 hs when the artifact is removed
+E3:
+  harm_threshold: practical      # harm above the practical threshold
+  ll_drop_tolerance_eps_mult: 1.0
+  stylised_distance_rel_tolerance: 0.10
+seeds:
+  main: [0, 1, 2]
+  ablation: [0, 1]
+multiple_comparisons: {within_experiment: holm, regret_cells: bh}

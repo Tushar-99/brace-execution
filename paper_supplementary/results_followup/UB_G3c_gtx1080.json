@@ -1,0 +1,604 @@
+{
+ "NQ-HO40": {
+  "draw": "rp_ho",
+  "runs": {
+   "ac:1": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.57763671875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.0663788318634033,
+    "mean_cpu": 2.066378116607666,
+    "pass": true
+   },
+   "acc:1": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.482269287109375e-05,
+    "max_abs_hold_diff": 7.450580596923828e-08,
+    "mean_gpu": 2.0370988845825195,
+    "mean_cpu": 2.0370984077453613,
+    "pass": true
+   },
+   "cloneG:ov_twap_snes_s0": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.291534423828125e-05,
+    "max_abs_hold_diff": 5.960464477539063e-08,
+    "mean_gpu": 2.007507801055908,
+    "mean_cpu": 2.007507801055908,
+    "pass": true
+   },
+   "run:twap@qrr_s0": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 5.340576171875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.0075466632843018,
+    "mean_cpu": 2.0075459480285645,
+    "pass": true
+   },
+   "trun:ov_twap_snes_s0": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 5.340576171875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.006934642791748,
+    "mean_cpu": 2.0069336891174316,
+    "pass": true
+   }
+  },
+  "missing_reference": [
+   "run:ddqn_place@qr_s0",
+   "run:es@qr_s0",
+   "run:stack@qr_s0"
+  ],
+  "pass": true
+ },
+ "NQ": {
+  "draw": "rp_nq",
+  "runs": {
+   "run:twap@qrr_s0": {
+    "reference": "out/V5/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.0001354217529296875,
+    "max_abs_hold_diff": 3.5652732321977965e-07,
+    "mean_gpu": 3.484335422515869,
+    "mean_cpu": 3.4843339920043945,
+    "pass": true
+   }
+  },
+  "missing_reference": [],
+  "pass": true
+ },
+ "NQ-HO40 a14": {
+  "draw": "rp_ho",
+  "runs": {
+   "ac:1": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.57763671875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.0663788318634033,
+    "mean_cpu": 2.066378116607666,
+    "pass": true
+   },
+   "acc:1": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.482269287109375e-05,
+    "max_abs_hold_diff": 7.450580596923828e-08,
+    "mean_gpu": 2.0370988845825195,
+    "mean_cpu": 2.0370984077453613,
+    "pass": true
+   },
+   "cloneG:ov_twap_snes_s0": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.291534423828125e-05,
+    "max_abs_hold_diff": 5.960464477539063e-08,
+    "mean_gpu": 2.007507801055908,
+    "mean_cpu": 2.007507801055908,
+    "pass": true
+   },
+   "mmm:3": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.10301780700683594,
+    "max_abs_hold_diff": 0.04999994486570358,
+    "mean_gpu": 3.343126058578491,
+    "mean_cpu": 3.3431501388549805,
+    "pass": false
+   },
+   "run:a11@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 1.0679864883422852,
+    "max_abs_hold_diff": 0.05000000819563866,
+    "mean_gpu": 3.2601006031036377,
+    "mean_cpu": 3.2605373859405518,
+    "pass": false
+   },
+   "run:ac_budget@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.57763671875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.0663788318634033,
+    "mean_cpu": 2.066378116607666,
+    "pass": true
+   },
+   "run:ac_cem@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.00021457672119140625,
+    "max_abs_hold_diff": 2.3096799850463867e-07,
+    "mean_gpu": 3.5325429439544678,
+    "mean_cpu": 3.5325422286987305,
+    "pass": true
+   },
+   "run:ac_lo_imb@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 3.5586891174316406,
+    "max_abs_hold_diff": 0.28394466638565063,
+    "mean_gpu": 2.5457825660705566,
+    "mean_cpu": 2.546494960784912,
+    "pass": false
+   },
+   "run:ddqn_place@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 12.239910125732422,
+    "max_abs_hold_diff": 0.6746476292610168,
+    "mean_gpu": 2.725917100906372,
+    "mean_cpu": 2.726619243621826,
+    "pass": false
+   },
+   "run:dqn_cma@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 19.989425659179688,
+    "max_abs_hold_diff": 0.3399483561515808,
+    "mean_gpu": 2.6690640449523926,
+    "mean_cpu": 2.6761319637298584,
+    "pass": false
+   },
+   "run:ens_ppo_cma@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 2.5035738945007324,
+    "max_abs_hold_diff": 0.09999994188547134,
+    "mean_gpu": 3.4426422119140625,
+    "mean_cpu": 3.443310260772705,
+    "pass": false
+   },
+   "run:es@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 2.3714659214019775,
+    "max_abs_hold_diff": 0.14999990165233612,
+    "mean_gpu": 3.4337258338928223,
+    "mean_cpu": 3.4351797103881836,
+    "pass": false
+   },
+   "run:lnac@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 3.293642044067383,
+    "max_abs_hold_diff": 0.24688999354839325,
+    "mean_gpu": 3.987583637237549,
+    "mean_cpu": 3.985776662826538,
+    "pass": false
+   },
+   "run:mopo@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 1.7059354782104492,
+    "max_abs_hold_diff": 0.13149499893188477,
+    "mean_gpu": 2.0495200157165527,
+    "mean_cpu": 2.049811840057373,
+    "pass": false
+   },
+   "run:ppo_snes@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.3019390106201172,
+    "max_abs_hold_diff": 0.06172440946102142,
+    "mean_gpu": 3.459296941757202,
+    "mean_cpu": 3.4594717025756836,
+    "pass": false
+   },
+   "run:stack@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.523406982421875,
+    "max_abs_hold_diff": 0.29874923825263977,
+    "mean_gpu": 2.9644551277160645,
+    "mean_cpu": 2.9632081985473633,
+    "pass": false
+   },
+   "run:twap@qrr_s0": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 5.340576171875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.0075466632843018,
+    "mean_cpu": 2.0075459480285645,
+    "pass": true
+   },
+   "run:twap_l1@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.574956893920898,
+    "max_abs_hold_diff": 0.26143234968185425,
+    "mean_gpu": 7.870535850524902,
+    "mean_cpu": 7.8642730712890625,
+    "pass": false
+   },
+   "trun:ov_mmm_snes_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.13068008422851562,
+    "max_abs_hold_diff": 0.02203284204006195,
+    "mean_gpu": 3.4474129676818848,
+    "mean_cpu": 3.447460651397705,
+    "pass": false
+   },
+   "trun:ov_twap_snes_s0": {
+    "reference": "out/BENCH/NQ-HO40/a14/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 5.340576171875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.006934642791748,
+    "mean_cpu": 2.0069336891174316,
+    "pass": true
+   }
+  },
+  "missing_reference": [],
+  "pass": false
+ },
+ "NQ-HO40 flat": {
+  "draw": "rp_ho",
+  "runs": {
+   "ac:1": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/flat/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 7.62939453125e-06,
+    "max_abs_hold_diff": 3.5762786865234375e-07,
+    "mean_gpu": 2.060616970062256,
+    "mean_cpu": 2.060616970062256,
+    "pass": true
+   },
+   "acc:1": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/flat/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 1.1444091796875e-05,
+    "max_abs_hold_diff": 1.1920928955078125e-07,
+    "mean_gpu": 2.0326197147369385,
+    "mean_cpu": 2.0326197147369385,
+    "pass": true
+   },
+   "cloneG:ov_twap_snes_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/flat/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 5.7220458984375e-06,
+    "max_abs_hold_diff": 5.960464477539063e-08,
+    "mean_gpu": 2.0037550926208496,
+    "mean_cpu": 2.0037550926208496,
+    "pass": true
+   },
+   "run:twap@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/flat/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 1.1444091796875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.0037922859191895,
+    "mean_cpu": 2.0037922859191895,
+    "pass": true
+   },
+   "trun:ov_twap_snes_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/flat/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 1.1444091796875e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.0031800270080566,
+    "mean_cpu": 2.0031800270080566,
+    "pass": true
+   }
+  },
+  "missing_reference": [],
+  "pass": true
+ },
+ "NQ-HO40 h60": {
+  "draw": "rp_ho",
+  "runs": {
+   "ac:1": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/h60/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.000263214111328125,
+    "max_abs_hold_diff": 3.948807716369629e-07,
+    "mean_gpu": 6.045718193054199,
+    "mean_cpu": 6.045718193054199,
+    "pass": true
+   },
+   "acc:1": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/h60/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.0002593994140625,
+    "max_abs_hold_diff": 1.1920928955078125e-07,
+    "mean_gpu": 6.06765604019165,
+    "mean_cpu": 6.067655563354492,
+    "pass": true
+   },
+   "cloneG:ov_twap_snes_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/h60/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.00028228759765625,
+    "max_abs_hold_diff": 1.564621925354004e-07,
+    "mean_gpu": 6.052548408508301,
+    "mean_cpu": 6.052547454833984,
+    "pass": true
+   },
+   "run:twap@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/h60/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.000274658203125,
+    "max_abs_hold_diff": 4.0978193283081055e-07,
+    "mean_gpu": 6.0525641441345215,
+    "mean_cpu": 6.0525641441345215,
+    "pass": true
+   },
+   "trun:ov_twap_snes_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/h60/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.000274658203125,
+    "max_abs_hold_diff": 4.0978193283081055e-07,
+    "mean_gpu": 6.051672458648682,
+    "mean_cpu": 6.051672458648682,
+    "pass": true
+   }
+  },
+  "missing_reference": [],
+  "pass": true
+ },
+ "NQ-HO40 buy": {
+  "draw": "rp_ho",
+  "runs": {
+   "ac:1": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/buy/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 8.338689804077148e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.294482707977295,
+    "mean_cpu": 2.2944817543029785,
+    "pass": true
+   },
+   "acc:1": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/buy/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 8.350610733032227e-05,
+    "max_abs_hold_diff": 1.1920928955078125e-07,
+    "mean_gpu": 2.267834424972534,
+    "mean_cpu": 2.267833709716797,
+    "pass": true
+   },
+   "cloneG:ov_twap_snes_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/buy/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 7.87973403930664e-05,
+    "max_abs_hold_diff": 1.1920928955078125e-07,
+    "mean_gpu": 2.256411552429199,
+    "mean_cpu": 2.25641131401062,
+    "pass": true
+   },
+   "run:twap@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/buy/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 8.362531661987305e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.2564122676849365,
+    "mean_cpu": 2.256411552429199,
+    "pass": true
+   },
+   "trun:ov_twap_snes_s0": {
+    "reference": "out/UB_G3c/cpu/NQ-HO40/buy/rp_ho",
+    "orders": 4096,
+    "max_abs_cost_diff": 8.362531661987305e-05,
+    "max_abs_hold_diff": 3.427267074584961e-07,
+    "mean_gpu": 2.2564122676849365,
+    "mean_cpu": 2.256411552429199,
+    "pass": true
+   }
+  },
+  "missing_reference": [],
+  "pass": true
+ },
+ "NQ a14": {
+  "draw": "rp_nq",
+  "runs": {
+   "ac:1": {
+    "reference": "out/V5/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.0001277923583984375,
+    "max_abs_hold_diff": 3.650784492492676e-07,
+    "mean_gpu": 3.624248743057251,
+    "mean_cpu": 3.6242475509643555,
+    "pass": true
+   },
+   "acc:1": {
+    "reference": "out/V5/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.0001239776611328125,
+    "max_abs_hold_diff": 1.4901161193847656e-07,
+    "mean_gpu": 3.545264720916748,
+    "mean_cpu": 3.54526424407959,
+    "pass": true
+   },
+   "cloneG:ov_twap_snes_s0": {
+    "reference": "out/V5/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.0001392364501953125,
+    "max_abs_hold_diff": 3.241157742195355e-07,
+    "mean_gpu": 3.48433256149292,
+    "mean_cpu": 3.4843320846557617,
+    "pass": true
+   },
+   "mmm:3": {
+    "reference": "out/BENCH/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.9773359298706055,
+    "max_abs_hold_diff": 0.05000000819563866,
+    "mean_gpu": 6.850956439971924,
+    "mean_cpu": 6.851043224334717,
+    "pass": false
+   },
+   "run:a11@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 2.1635475158691406,
+    "max_abs_hold_diff": 0.04999999329447746,
+    "mean_gpu": 6.083697319030762,
+    "mean_cpu": 6.084926128387451,
+    "pass": false
+   },
+   "run:ac_budget@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.0001277923583984375,
+    "max_abs_hold_diff": 3.650784492492676e-07,
+    "mean_gpu": 3.624248743057251,
+    "mean_cpu": 3.6242475509643555,
+    "pass": true
+   },
+   "run:ac_cem@qr_s0": {
+    "reference": "out/BENCH/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.1994781494140625,
+    "max_abs_hold_diff": 0.004930067807435989,
+    "mean_gpu": 7.210384368896484,
+    "mean_cpu": 7.210285663604736,
+    "pass": false
+   },
+   "run:ac_lo_imb@qrr_s0": {
+    "reference": "out/BENCH/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 2.0996007919311523,
+    "max_abs_hold_diff": 0.1920338273048401,
+    "mean_gpu": 4.958332538604736,
+    "mean_cpu": 4.957679748535156,
+    "pass": false
+   },
+   "run:ddqn_place@qr_s0": {
+    "reference": "out/BENCH/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 8.552515029907227,
+    "max_abs_hold_diff": 0.31708699464797974,
+    "mean_gpu": 5.126220226287842,
+    "mean_cpu": 5.130016326904297,
+    "pass": false
+   },
+   "run:dqn_cma@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 1.1240730285644531,
+    "max_abs_hold_diff": 0.12199074774980545,
+    "mean_gpu": 5.424273490905762,
+    "mean_cpu": 5.4245686531066895,
+    "pass": false
+   },
+   "run:ens_ppo_cma@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.627593994140625,
+    "max_abs_hold_diff": 0.06840711086988449,
+    "mean_gpu": 6.985620498657227,
+    "mean_cpu": 6.98488712310791,
+    "pass": false
+   },
+   "run:es@qr_s0": {
+    "reference": "out/BENCH/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 3.725343704223633,
+    "max_abs_hold_diff": 0.2590048015117645,
+    "mean_gpu": 6.625383377075195,
+    "mean_cpu": 6.625048637390137,
+    "pass": false
+   },
+   "run:lnac@qr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 4.442598342895508,
+    "max_abs_hold_diff": 0.1343541145324707,
+    "mean_gpu": 8.236977577209473,
+    "mean_cpu": 8.229156494140625,
+    "pass": false
+   },
+   "run:mopo@qrr_s0": {
+    "reference": "out/BENCH/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 1.4277353286743164,
+    "max_abs_hold_diff": 0.17608657479286194,
+    "mean_gpu": 3.599543571472168,
+    "mean_cpu": 3.5981991291046143,
+    "pass": false
+   },
+   "run:ppo_snes@qr_s0": {
+    "reference": "out/BENCH/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 2.326051712036133,
+    "max_abs_hold_diff": 0.30151379108428955,
+    "mean_gpu": 7.00699520111084,
+    "mean_cpu": 7.00660514831543,
+    "pass": false
+   },
+   "run:stack@qr_s0": {
+    "reference": "out/BENCH/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 2.361103057861328,
+    "max_abs_hold_diff": 0.19190272688865662,
+    "mean_gpu": 5.725884914398193,
+    "mean_cpu": 5.727110862731934,
+    "pass": false
+   },
+   "run:twap@qrr_s0": {
+    "reference": "out/V5/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.0001354217529296875,
+    "max_abs_hold_diff": 3.5652732321977965e-07,
+    "mean_gpu": 3.484335422515869,
+    "mean_cpu": 3.4843339920043945,
+    "pass": true
+   },
+   "run:twap_l1@qrr_s0": {
+    "reference": "out/UB_G3c/cpu/NQ/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 5.2890167236328125,
+    "max_abs_hold_diff": 0.28573840856552124,
+    "mean_gpu": 17.167388916015625,
+    "mean_cpu": 17.169471740722656,
+    "pass": false
+   },
+   "trun:ov_mmm_snes_s0": {
+    "reference": "out/UB_G3c/cpu/NQ/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.9118924140930176,
+    "max_abs_hold_diff": 0.029887456446886063,
+    "mean_gpu": 7.019018173217773,
+    "mean_cpu": 7.018655776977539,
+    "pass": false
+   },
+   "trun:ov_twap_snes_s0": {
+    "reference": "out/V5/a14/rp_nq",
+    "orders": 4096,
+    "max_abs_cost_diff": 0.0001354217529296875,
+    "max_abs_hold_diff": 3.5652732321977965e-07,
+    "mean_gpu": 3.486543893814087,
+    "mean_cpu": 3.4865424633026123,
+    "pass": true
+   }
+  },
+  "missing_reference": [],
+  "pass": false
+ }
+}

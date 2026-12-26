@@ -1,0 +1,25 @@
+{
+ "equivalence": {},
+ "equivalence_pass": "skipped (passed in job 168769)",
+ "cap_violation_details": [
+  {
+   "k": 6,
+   "fill": 0.10736846923828125,
+   "best_bid_volume": 0.10737037658691406,
+   "avg_price_minus_best_bid": 0.0001068115234375,
+   "size_violation": false,
+   "price_violation": true
+  }
+ ],
+ "cap_orders": 690,
+ "cap_violations": 1,
+ "keep_orders": 31,
+ "keep_violations": 0,
+ "pass": false,
+ "twap_cap_mean_hs": 13.286203384399414,
+ "twap_l1_keep_mean_hs": 19.49142837524414,
+ "twap_l1_keep_cap_mean_hs": 14.57596206665039,
+ "twap_mo_mean_hs": 16.551856994628906,
+ "twap_l1_mean_hs": 19.27797508239746,
+ "note": "The single flagged CAP order (690 checked) filled 0.10737 units against a best-bid volume of 0.10737 (no size violation); its average price differs from the best bid by 1.1e-4 coarse ticks, i.e. float32 rounding of the cumulative fill cash divided by a small fill. Equivalence with the study's environment: max |difference| = 0 for 8 policies (job 168769)."
+}

@@ -1,0 +1,197 @@
+# Nasdaq 2025 study, part 2: method search. Written on 2026-11-12 at 13:00, before any of the new methods was trained
+# and before any test-day, out-of-time or held-out evaluation of the part-1 methods had finished (only 4 seed-0 test-day
+# runs existed, from a pipeline check). Part 1 (configs/n25_prereg.yaml) is unchanged and reported as registered.
+
+question: >
+  Among a range of deep reinforcement-learning methods, evolution methods and combinations of the two, which one is
+  best, and does the chosen one beat PPO from several angles?
+
+candidates:
+  deep_rl:
+    ppo: stack@qr, PPO (part 1, 10 seeds)
+    a2c: a2c@qr, advantage actor-critic on the same policy (PPO trainer with one pass, 16 minibatches, no clipping, lr 7e-4)
+    ddqn: ddqn_place@qr, double DQN with order placement (Espana et al. 2025 features)
+    lnac: lnac@qr, logistic-normal actor-critic (Cheridito and Weiss 2025)
+  evolution:    # the same bounded linear correction on the behaviour prior, same objective, budget 200,000 simulated orders
+    openai_es: es@qr (part 1, 10 seeds)
+    sep_cma_es: cma@qr, CMA-ES with a diagonal covariance (sigma0 0.05)
+    cem: cem@qr, cross-entropy method, diagonal Gaussian, elite 25 %, decaying extra noise
+    ga: ga@qr, truncation-selection genetic algorithm, 8 parents, elitism, mutation 0.05
+  combinations:  # deep RL first, then an evolution-searched correction on top of the frozen policy
+    ppo_then_openai_es: ppo_es@qr (part 1, 10 seeds)
+    ppo_then_sep_cma_es: ppo_cma@qr
+    ppo_then_cem: ppo_cem@qr
+    ppo_then_ga: ppo_ga@qr
+    a2c_then_openai_es: a2c_es@qr
+  seeds: 5 for every new method (seeds 0-4); part-1 methods keep their seeds
+  not_done: >
+    Interleaved hybrids (ERL, CEM-RL), population-based training and off-policy actor-critics (SAC) were not run: they
+    need new training code that could not be built and checked before the 15 November report.
+
+selection:
+  set: e12_val (validation day 11 Dec 2025, training stocks, risk budget at its reference value, 1024 orders per policy)
+  score: mean cost + 10 x max(0, CVaR_95 - risk budget), per seed, averaged over the method's seeds (lower is better)
+  rule: >
+    The method with the lowest score is "the selected method". Only the validation day is used for the choice, so the
+    test-day, out-of-time and held-out results of the selected method are not biased by the choice.
+
+confirmation:
+  comparisons: selected method minus PPO (stack@qr), mean cost and CVaR, on the test day, out-of-time days and held-out
+    stocks (6 comparisons), statistics as in part 1 (seed bootstrap, Welch, Holm over the 6)
+  claim: >
+    "The selected method beats PPO from several angles" is supported if it is better on at least 3 of the 6 and its
+    interval's upper end is below +0.10 hs on the others (the same rule as part 1). If the selected method is PPO itself,
+    that is the result.
+  descriptive: every candidate on every evaluation set, with intervals; no other test is claimed
+
+reporting: Every candidate is reported, including those that fail; deviations are listed with the results.
+
+amendments:
+  - date: "2026-11-12 19:00, written before any part-2 selection (e12_val) or test evaluation of a new method existed;
+      25 of the 50 search runs were trained, 15 were training"
+    what: >
+      The cluster's SLURM controller stopped starting jobs at about 16:10 (sbatch "I/O error writing script/environment
+      to file"), so the GTX 1080 Ti nodes that part 1 used for evaluation could not be used. The rest of part 2 moved to
+      the institute's DGX B200 (one B200 GPU, PyTorch 2.7.1 with CUDA 12.8, because PyTorch 2.1.2 does not run on B200).
+      Training of the remaining runs is shared between the cluster's two Quadro GP100 nodes (6 runs) and the B200 (19
+      runs); training hardware does not enter the comparison. Every part-2 evaluation runs on the B200, including new
+      evaluations of PPO, OpenAI-ES and PPO + OpenAI-ES on every set part 2 reads, so that every part-2 comparison uses
+      one kind of GPU. Part-1 numbers stay as reported (GTX 1080 Ti). A file-by-file comparison of the two GPUs' episodes
+      for the same policies is reported (report/dgx_repro.md); a smoke test already showed identical costs for six of
+      seven policy types and a different one for the logistic-normal actor-critic.
+      Rules, candidates, seeds, budgets, selection score, selection set, confirmation comparisons and decision rule are
+      unchanged.
+
+stage_b:
+  date: "2026-11-12 19:55, fixed before any part-2 selection (e12_val) or test evaluation of a part-2 candidate existed
+    (stage-A training in progress; only the part-1 methods had been re-evaluated on the B200); training-simulator logs
+    of running stage-A searches had been seen; they do not enter the choice below, which completes the design grid"
+  reason: the user asked for every deep-RL x evolution combination and for further methods suited to the problem
+  new_candidates:
+    complete_grid: >
+      Every remaining pair of a deep-RL base whose policy chooses among the discrete actions {PPO, A2C, double DQN} and
+      an evolution method {OpenAI-ES, separable CMA-ES, cross-entropy method, genetic algorithm, ARS, SNES}:
+      a2c_cma, a2c_cem, a2c_ga, a2c_ars, a2c_snes, dqn_es, dqn_cma, dqn_cem, dqn_ga, dqn_ars, dqn_snes, ppo_ars,
+      ppo_snes. Double-DQN base (fixed before any run): preferences = Q-values standardised across actions in each state
+      (mean 0, standard deviation 1), features = the Q-network's last hidden layer (128 units).
+    new_evolution: >
+      ars = Augmented Random Search (Mania, Guy and Recht 2018): 16 antithetic directions per generation (32 rollouts,
+      as for the other methods), the best 8 directions, step 0.02, noise 0.05, rank-based returns.
+      snes = separable natural evolution strategies (Schaul, Glasmachers and Schmidhuber 2011): 32 samples, NES utilities
+      from ranks, eta_mu 1, eta_sigma (3 + ln D) / (5 sqrt D), initial sigma 0.05.
+      Both alone (on the behaviour prior): ars, snes; and on PPO / A2C / double DQN as listed above.
+    count: 15 new candidates (28 in all), 5 seeds each (0-4), the same 200,000-order budget, objective, ranking,
+      correction and snapshot selection as the other evolution methods
+  not_included: >
+    Logistic-normal actor-critic combinations (its actions are continuous order splits, not the discrete actions the
+    correction acts on); distributional risk-sensitive deep RL (QR-DQN with CVaR action choice), SAC, and interleaved
+    hybrids (ERL, CEM-RL, population-based training): each needs a new trainer that could not be built and checked in
+    time.
+  evaluation: every new candidate on e12_val (selection) and the 4 primary sets (test day, later months, held-out
+    stocks); the unseen and shifted sets only for the selected method if it is a new one
+  selection: the part-2 score and rule applied to all 28 candidates together on e12_val; the selected method is
+    compared with PPO exactly as in part 2. Stage A (the 13 candidates registered at 13:00) is also reported as
+    registered; the final answer is the stage-B selection over all 28.
+
+stage_c:
+  date: "2026-11-12 21:10, fixed before any part-2 selection (e12_val) or test evaluation of a part-2 candidate existed
+    (stage-A and stage-B training in progress)"
+  reason: the user asked for as many approaches as possible with complete and honest evaluation
+  new_candidates:
+    without_new_training: >
+      Every method trained or defined in part 1 that is not yet a part-2 candidate: PPO with matched compute
+      (stack@qr_it200), PPO on the residual simulator (stack@qrr), adversarial BRACE (brace@qrr), cross-simulator
+      ensemble (a4@qrr), logistic-normal actor-critic on the residual simulator (lnac@qrr), TWAP, TWAP with limit
+      orders, VWAP, calibrated Almgren-Chriss, best single expert (10 candidates; seeds as in part 1).
+    evolution_on_robust_bases: >
+      OpenAI-ES (the correction, objective and budget of the part-2 evolution methods) on each part-1 deep-RL policy
+      not yet used as a base: PPO (residual simulator) + ES = ppo_es@qrr, BRACE + ES = brace_es@qrr, ensemble + ES =
+      a4_es@qrr (all three searched on the residual simulator the base was trained on), PPO (matched compute) + ES =
+      ppo_es@qr_it200 (4 candidates, seeds 0-4).
+  evaluation: every stage-C candidate on e12_val and the 4 primary sets on the B200
+  selection: the part-2 score and rule over all candidates of stages A, B and C together (42); stages A and B are also
+    reported as registered; the final answer is the selection over all 42, compared with PPO as in part 2.
+  schedules_rule: >
+    A schedule (TWAP, VWAP, Almgren-Chriss, best expert) is one deterministic run, so the seed-level two-sample test
+    does not apply. If a schedule is selected, its comparison with PPO treats the schedule's value as fixed: difference
+    = schedule minus mean of PPO's 10 seeds, 95% interval from the bootstrap of PPO's seeds, p from a one-sample t-test
+    of PPO's seeds against the schedule's value, Holm over the 6 as before; same better / not-worse rule. Its selection
+    score has no seed spread (the interval is a single point). Fixed 2026-11-12 21:12, before any part-2 result.
+
+stage_d:
+  date: "2026-11-13 06:10, written before any stage-D candidate was built, trained or evaluated and before any policy was
+    evaluated on the fresh stocks below. Unlike stages A-C, every stage A-C result (validation, test day, later months,
+    held-out stocks) was known when this was written."
+  reason: >
+    The user asked what was still missing. Stage C selected a fixed schedule (calibrated Almgren-Chriss); no learned
+    correction had been searched on top of that schedule; the adaptive schedule A11 of the original design was never run;
+    every method failed the risk-budget criterion; stress and risk-budget results were missing for most stage B/C candidates.
+  integrity: >
+    (1) The stage-C selection (Almgren-Chriss) and its confirmation stay the registered result of stages A-C and are
+    reported unchanged. (2) Stage D is reported as a separate, later stage. (3) Because the test day, later months and
+    held-out stocks have been seen, the decisive check of stage D uses a confirmation set on which no policy has ever
+    been evaluated (fresh stocks, below). The stage-D choices below were made without using any test-set number except
+    the stage-C validation ranking (selection set), which picks the seed ensembles.
+  new_candidates:
+    ac_corrections: >
+      ac_es, ac_cma, ac_cem, ac_ga: OpenAI-ES, separable CMA-ES, cross-entropy method and genetic algorithm searching the
+      same bounded linear correction as every part-2 evolution candidate (bound 2, 200,000 simulated orders, same
+      objective, budget interaction, snapshot selection on the validation-period simulator, qr training simulator, seeds
+      0-4), on top of the calibrated Almgren-Chriss schedule ac_cal@qrr_s0 (the stage-C selection). Base preferences: 1.0
+      for the schedule's action and 0 for every other action, so theta = 0 is the schedule itself; base features: the
+      schedule's state (remaining inventory / order size, the schedule's target after this step / order size, elapsed
+      steps / N, the schedule's child order in TWAP slices).
+    a11: >
+      a11@qr: the adaptive Almgren-Chriss schedule of the original design (A11, brace.baselines.schedules.ParametricPolicy:
+      urgency, 5 feature weights on book imbalance, price move, volatility, schedule lag and fill rate, 3 placement
+      thresholds, size scale), tuned by CMA-ES (population 12, 25 generations, existing code) on the qr training
+      simulator at the reference budget; seeds 0-4.
+    seed_ensembles: >
+      ens_a2c_ga, ens_ppo_cma, ens_ppo_es_qrr: one policy per method that averages the action probabilities of the
+      method's 5 seeds and takes the most probable action, for the three learned candidates with the best stage-C
+      validation scores (A2C + genetic algorithm, PPO + separable CMA-ES, PPO (residual simulator) + OpenAI-ES). No new
+      training. Each is one deterministic policy and is scored like a schedule.
+    ac_budget: >
+      ac_budget@qrr: Almgren-Chriss whose urgency depends on the requested risk budget. For each urgency in the grid
+      {0.01, 0.5, 1, 2, 3, 4, 6, 8, 12, 16} (the ac_cal grid plus three more urgent values, needed for tight budgets),
+      mean cost and CVaR are measured once on the qrr training simulator (1024 orders, as for ac_cal); for a requested
+      budget k the policy uses the urgency minimising mean + 10 x max(0, CVaR - k). One deterministic policy.
+  evidence_completion: >
+    Descriptive only, no test: the 10 best stage-C candidates by validation score and every stage-D candidate on every
+    unseen-simulator, shift and perturbation set and on the risk-budget grid (10 levels; seeds 0-2 for multi-seed
+    methods), wherever these outputs do not exist on the B200 yet.
+  fresh_confirmation_set:
+    stocks: >
+      The five stocks not used so far with the most order-book events on the test day (12 Dec 2025) in the converted
+      Nasdaq sample, counted before this was written: NVDA (15.9 M events), TSLA (10.6 M), AMD (5.27 M), AVGO (5.24 M),
+      NFLX (2.64 M).
+    simulator: >
+      Built with the study's own procedure in a separate root (BRACE_N25F; config identical except the stock list and the
+      out-of-time days, which are not needed): events from the rebuilt books (brace/data/itch.py) for the training,
+      validation and test days; QR tables and the theta fit on the training days; the residual network fitted on these
+      stocks' training days with the registered settings, then fine-tuned on the first 80% of the test day as every
+      test-period simulator is. Only the qrr family is built. The parameter file is copied to the study as
+      sim_params_fresh.pt.
+    set: n25_fresh_test = test day, qrr simulator, the five stocks, 2048 orders per policy, seed 2529, risk budget at its
+      reference value, common random numbers.
+    evaluated: every candidate of stages A-D (every seed) on the B200.
+  selection: >
+    The part-2 score and rule over all candidates of stages A-D together on e12_val (the validation day). Stages A-C are
+    also reported as registered.
+  confirmation: >
+    (a) The stage-D selection against PPO: the 6 registered comparisons as before (seen sets; reported, not decisive) and,
+    decisive, mean cost and CVaR on the fresh stocks (Holm over these 2; same better / not-worse rule; a single-policy
+    selection uses the schedules rule). (b) On the fresh stocks, the learned candidate with the best stage-D validation
+    score against Almgren-Chriss (ac_cal), mean cost and CVaR, two-sided, Holm over 2: a multi-seed learned method uses the
+    schedules rule with the schedule's value fixed; if both are single policies, a paired bootstrap over the 2048 common
+    episodes. Reported whatever the outcome.
+  risk_budget: share of the 10 budget levels met (criterion 90%) for every stage-D candidate and the 10 best stage-C ones.
+  not_done: >
+    Interleaved hybrids (ERL, CEM-RL), population-based training, SAC and distributional RL with CVaR action choice: each
+    needs a new trainer that cannot be built and checked before the 15 November report.
+  hardware: training on the DGX B200 and the cluster GP100 nodes; every stage-D evaluation on the B200 (or its 1g.45gb
+    slices, shown bit-identical through the job wrapper).
+  clarification: "2026-11-13 06:28, before any stage-D result: on the fresh stocks (2 comparisons) the better / not-worse
+    rule reads as for 6 (better on at least half, i.e. 1 of 2, and not worse on the other). 'Learned candidate' in (b) =
+    any candidate whose approach is not a fixed schedule (TWAP, TWAP with limit orders, VWAP, Almgren-Chriss, best
+    expert, budget-aware Almgren-Chriss)."

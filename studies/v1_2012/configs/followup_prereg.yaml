@@ -1,0 +1,86 @@
+# Follow-up study (FU1-FU6). Written 2026-11-11, after the main study had finished and before any
+# follow-up run was started. It is NOT part of the original pre-registration (configs/prereg.yaml):
+# the original verdicts stay as they are, and every follow-up result is reported as a follow-up.
+# Motivation: the audit of the paper (research_paper/README.md) and the limitations of the main study.
+#
+# Shared rules
+# - Evaluation runs on one GPU model so common random numbers hold exactly within each follow-up
+#   comparison: NVIDIA GTX 1080 Ti (gpuq nodes n69, n71, n72). [Amended 2026-11-11 12:05, before any
+#   follow-up result existed: the GP100 nodes first named here stayed occupied by other users.] Harms in
+#   FU2 and FU4 are computed within one job on one GPU, so the GPU model does not affect them; the
+#   main study's FU2 runs used GP100, so the FU2 reproducibility check is approximate. Training may run
+#   on any GPU.
+# - Unit of inference = training seed (policy seed). Attacker / adversary seeds are averaged within it.
+# - Bootstrap: percentile, 5000 resamples of seed means, rng default_rng(0). Welch t-tests on seed means.
+#   Holm correction over the comparisons listed under each item.
+# - Outputs live in results/followup/ and results/episodes/fu_*; the main study's files are not touched.
+
+FU1_regime_filter:
+  defect: >
+    The exact regime filter (src/brace/sim/models.py, RegimeModel._filter) underflows: exp(-Lambda dt)
+    reaches exponents of about -4e3, every regime weight becomes 0, and the belief is all zeros on
+    about 25 % of decisions. Fix: factor out exp(-min_r Lambda_r dt), which cancels in the normalisation.
+  runs: retrain the policy that takes the filter as input (stack@regime, belief=oracle, seeds 0-2);
+        re-trace all E7 policies with the corrected filter.
+  criterion: >
+    Original H4 log-score criterion: switching-belief log-score within 0.15 nats/decision of the
+    corrected exact filter. The H4 post-switch-cost criterion is unaffected by the defect (the filter
+    is not an input of the switching or memory policies) and is recomputed only as a check.
+
+FU2_posthoc_attack_replication:
+  runs: post-hoc adversary against each frozen policy {brace, stack, a4, a11, ppo_dr} @qrr,
+        policy seeds 0-2 x attacker seeds 0-2, variants {none (unconstrained), revised (constrained)}.
+        The policy-seed-0 / attacker-seed-0 cells repeat the main study's runs (reproducibility check).
+  criterion: >
+    BRACE is less exploitable than comparator X if the mean harm difference (BRACE - X) is below 0,
+    its 95 % bootstrap CI excludes 0, and the Welch p-value, Holm-corrected over the 4 comparators,
+    is below 0.05. Evaluated separately for each attacker variant.
+
+FU3_detection_independent:
+  changes:
+    - >
+      label and signals use independent episodes: the label (cost rise > 0.25 hs when the flaw is
+      removed) uses the original episode seed 6161; the training-simulator cost inside every signal
+      uses a fresh seed 6262.
+    - >
+      more held-out policies (methods stack, ppo_mv, a11 as before): seeds 0-4 for the held-out flaws
+      (deterministic_flow, deep_fill; seeds 0-1 exist); one new held-out flaw type, queue_front (the
+      agent's limit order is placed at the front of its queue), seeds 0-4; clean training, seeds 1-4.
+      Tuning set unchanged: training flaws, seeds 0-1, plus clean seed 0 (12 + 3 policies).
+  criterion: >
+    Same as H7: the threshold is tuned on the training flaws (instant_refill, stale_price; Youden J);
+    pass if the held-out AUROC of the best signal is >= 0.80. The DeLong 95 % CI is reported for every
+    signal. The training-to-held-out cost gap is the primary signal (it was the best in the main study).
+
+FU4_adversary_gate_seeds:
+  runs: the 14 E3 configurations with adversary seeds 0-2 (seed 0 repeats the main study's run as a
+        reproducibility check; the analysis uses the follow-up's three seeds); a finer budget grid
+        for the revised adversary, eps multiplier in {0.6, 0.7, 0.8, 0.9}, seeds 0-2.
+  criterion: >
+    The original E3 gate, applied to each run. A configuration passes if the gate passes on the seed
+    means and in at least 2 of its 3 seeds. Every configuration is reported, passing or not.
+  diagnostic: >
+    The validation log-likelihood drop of the adversary is reported per configuration; a negative drop
+    means the adversary fits the validation data better than the fitted simulator.
+
+FU5_transfer_seeds:
+  runs: seeds 3-9 (10 in total, the design document's count) for brace@qrr, stack@qrr, stack@qr,
+        a4@qrr, a11@qrr; evaluated on the test period (e4) and the unseen simulators (knn, abm, gen).
+  criterion: >
+    BRACE's mean regret on unseen simulators is compared with each of the 4 other policies (Welch on
+    seed means, Holm over the 4). The in-distribution cost is compared the same way. The main
+    study's oracle costs per unseen simulator are reused.
+
+FU6_training_length:
+  runs: brace@qrr and stack@qrr with 60 PPO iterations instead of 20, seeds 0-2; evaluated on e4,
+        the unseen simulators and the E8 kappa grid.
+  criterion: >
+    Risk budget: original H5 criterion (CVaR95 upper bound <= kappa on >= 90 % of the kappa grid,
+    mean over seeds) for brace with 60 iterations. Cost and regret are compared with the 20-iteration
+    runs of the same seeds (paired over seeds, reported with 95 % CI; no claim without p_Holm < 0.05
+    over the 2 policies).
+
+not_done:
+  - "Crypto market: the only crypto data is the held-out test market, so any change tuned to it would be fit on test data."
+  - "Simulator fit versus the multi-dimensional QR model: needs a new simulator model, beyond a follow-up."
+  - "More trading days: only one LOBSTER sample day is available."

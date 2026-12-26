@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\small
+\caption{R1: calibrated Almgren-Chriss against PPO (replication of the stage-D claim).}
+\label{tab:T3_R1_AC_vs_PPO}
+\begin{tabular}{lllllll}
+\toprule
+Setting & Measure & Almgren-Chriss (AC) (hs) & PPO (hs) & Difference [95\% CI] & p (Holm) & Outcome \\
+\midrule
+Test (8-12 Dec 2025) & mean cost & 14.27 & 13.18 & +1.10 [+0.99, +1.20] & $<$0.001 & Worse \\
+Test (8-12 Dec 2025) & CVaR95 & 67.08 & 54.70 & +12.37 [+9.69, +14.93] & $<$0.001 & Worse \\
+Later test (May-Jun 2026) & mean cost & 8.07 & 8.61 & -0.54 [-0.93, -0.15] & 0.031 & Better \\
+Later test (May-Jun 2026) & CVaR95 & 33.47 & 31.36 & +2.11 [+1.85, +2.37] & $<$0.001 & Worse \\
+Held-out stocks & mean cost & 18.56 & 16.28 & +2.28 [+1.62, +2.93] & $<$0.001 & Worse \\
+Held-out stocks & CVaR95 & 106.19 & 85.16 & +21.03 [+14.37, +27.66] & $<$0.001 & Worse \\
+\bottomrule
+\end{tabular}
+\end{table}

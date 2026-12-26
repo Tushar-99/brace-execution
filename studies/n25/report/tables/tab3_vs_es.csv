@@ -1,0 +1,7 @@
+Setting,Measure,"Hybrid (PPO, then evolution) (hs)",Evolution strategies (hs),Difference [95% CI],p (Holm),Outcome
+Test day (12 Dec 2025),mean cost,10.78,10.84,"−0.06 [−0.12, 0.01]",0.59,No clear difference
+Test day (12 Dec 2025),CVaR,32.26,32.53,"−0.28 [−0.69, 0.13]",0.94,Inconclusive
+Later months (May-June 2026),mean cost,18.63,18.69,"−0.06 [−0.22, 0.14]",1.00,Inconclusive
+Later months (May-June 2026),CVaR,55.28,56.46,"−1.18 [−2.11, −0.25]",0.20,No clear difference
+"Held-out stocks (MSFT, AMZN)",mean cost,14.79,14.83,"−0.04 [−0.13, 0.06]",1.00,No clear difference
+"Held-out stocks (MSFT, AMZN)",CVaR,40.13,40.25,"−0.12 [−0.57, 0.46]",1.00,Inconclusive

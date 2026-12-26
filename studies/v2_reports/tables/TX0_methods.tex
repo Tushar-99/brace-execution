@@ -1,0 +1,77 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Every method in the extension with its group and the number of trained runs and benchmark sets with results.}
+\label{tab:TX0_methods}
+\begin{tabular}{lllll}
+\toprule
+Method & Group & Key & Trained runs & Benchmark sets with results \\
+\midrule
+Almgren-Chriss (AC) & Schedule & ac\_cal & 1 & 24/24 \\
+AC, passive child orders & Schedule & ac\_lo & 1 & 24/24 \\
+AC, passive + imbalance gate & Schedule & ac\_lo\_imb & 1 & 24/24 \\
+Budget-aware AC & Schedule & ac\_budget & 1 & 24/24 \\
+TWAP & Schedule & twap & 1 & 24/24 \\
+TWAP with limit orders & Schedule & twap\_l1 & 1 & 24/24 \\
+VWAP & Schedule & vwap & 1 & 24/24 \\
+Best single expert & Schedule & best\_expert & 1 & 24/24 \\
+POV (percentage of volume) & Schedule & pov & 1 & 24/24 \\
+CJ placement (TWAP, limit orders) & Schedule & cj & 1 & 24/24 \\
+Imbalance placement (TWAP) & Schedule & imb & 1 & 24/24 \\
+Obizhaeva-Wang & Schedule & ow & 1 & 24/24 \\
+KL-robust AC (A9) & Schedule & a9\_kl & 1 & 24/24 \\
+Ambiguity-averse AC (A9) & Schedule & a9\_amb & 1 & 24/24 \\
+PPO & Deep RL & stack & 10 & 24/24 \\
+Double DQN (placement) & Deep RL & ddqn\_place & 5 & 24/24 \\
+A2C & Deep RL & a2c & 5 & 24/24 \\
+Logistic-normal actor-critic & Deep RL & lnac & 5 & 24/24 \\
+Double DQN (market orders) & Deep RL & ddqn\_mo & 5 & 24/24 \\
+Recurrent PPO, mean-variance & Deep RL & ppo\_mv & 5 & 24/24 \\
+PPO, day-randomised & Robust RL & stack\_dr & 10 & 24/24 \\
+Cross-simulator ensemble & Robust RL & a4 & 5 & 24/24 \\
+Recurrent PPO + domain randomisation & Robust RL & ppo\_dr & 5 & 24/24 \\
+Posterior ensemble (A3) & Robust RL & a3 & 5 & 24/24 \\
+RAMBO-style adversary & Robust RL & rambo & 5 & 24/24 \\
+MOPO penalty (A5) & Robust RL & mopo & 5 & 24/24 \\
+Evolution strategies & Evolution & es & 5 & 24/24 \\
+Adaptive AC, CMA-ES schedule (A11) & Evolution & a11 & 5 & 24/24 \\
+Separable CMA-ES & Evolution & cma & 5 & 24/24 \\
+Cross-entropy method & Evolution & cem & 5 & 24/24 \\
+Genetic algorithm & Evolution & ga & 5 & 24/24 \\
+ARS & Evolution & ars & 5 & 24/24 \\
+SNES & Evolution & snes & 5 & 24/24 \\
+PPO then ES (hybrid) & Hybrid & ppo\_es & 5 & 24/24 \\
+AC + CEM correction & Hybrid & ac\_cem & 5 & 24/24 \\
+Cross-simulator ensemble + OpenAI-ES & Hybrid & a4\_es & 5 & 24/24 \\
+PPO + separable CMA-ES & Hybrid & ppo\_cma & 5 & 24/24 \\
+PPO + CEM & Hybrid & ppo\_cem & 5 & 24/24 \\
+PPO + GA & Hybrid & ppo\_ga & 5 & 24/24 \\
+PPO + ARS & Hybrid & ppo\_ars & 5 & 24/24 \\
+PPO + SNES & Hybrid & ppo\_snes & 5 & 24/24 \\
+A2C + OpenAI-ES & Hybrid & a2c\_es & 5 & 24/24 \\
+A2C + separable CMA-ES & Hybrid & a2c\_cma & 5 & 24/24 \\
+A2C + CEM & Hybrid & a2c\_cem & 5 & 24/24 \\
+A2C + GA & Hybrid & a2c\_ga & 5 & 24/24 \\
+A2C + ARS & Hybrid & a2c\_ars & 5 & 24/24 \\
+A2C + SNES & Hybrid & a2c\_snes & 5 & 24/24 \\
+Double DQN + OpenAI-ES & Hybrid & dqn\_es & 5 & 24/24 \\
+Double DQN + separable CMA-ES & Hybrid & dqn\_cma & 5 & 24/24 \\
+Double DQN + CEM & Hybrid & dqn\_cem & 5 & 24/24 \\
+Double DQN + GA & Hybrid & dqn\_ga & 5 & 24/24 \\
+Double DQN + ARS & Hybrid & dqn\_ars & 5 & 24/24 \\
+Double DQN + SNES & Hybrid & dqn\_snes & 5 & 24/24 \\
+AC + OpenAI-ES & Hybrid & ac\_es & 5 & 24/24 \\
+AC + separable CMA-ES & Hybrid & ac\_cma & 5 & 24/24 \\
+AC + GA & Hybrid & ac\_ga & 5 & 24/24 \\
+AC + ARS & Hybrid & ac\_ars & 0 & 0/24 \\
+AC + SNES & Hybrid & ac\_snes & 0 & 0/24 \\
+Seed ensemble: A2C + GA & Seed ensemble & ens\_a2c\_ga & 1 & 24/24 \\
+Seed ensemble: PPO + CMA-ES & Seed ensemble & ens\_ppo\_cma & 1 & 24/24 \\
+BRACE (constrained adversary) & BRACE & brace & 5 & 24/24 \\
+BRACE ablation: likelihood constraint only & BRACE & brace\_lik & 5 & 24/24 \\
+BRACE ablation: impact + round-trip only & BRACE & brace\_know & 5 & 24/24 \\
+BRACE ablation: adversary on mean cost & BRACE & brace\_mean & 5 & 24/24 \\
+BRACE + OpenAI-ES & BRACE & brace\_es & 5 & 24/24 \\
+\bottomrule
+\end{tabular}
+\end{table}

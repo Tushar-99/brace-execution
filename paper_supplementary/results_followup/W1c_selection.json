@@ -1,0 +1,17 @@
+{
+ "arm": "ft",
+ "iteration": 150,
+ "val_cvar95": 59.391064961751304,
+ "val_mean": 9.917841911315918,
+ "lowest_val_cvar95": 59.391064961751304,
+ "within_0.1": [
+  "ft@150: 59.391"
+ ],
+ "ac_val": {
+  "label": "TWAP",
+  "policy": "run:twap@qrr_s0",
+  "val_cvar95": 43.76736068725586,
+  "val_mean": 8.173986434936523
+ },
+ "rule": "PLAN_V3_W1c.md Selection: lowest mean CVaR95 over seeds 0-2; within 0.1 hs fewer iterations, then ft"
+}

@@ -1,0 +1,13 @@
+Condition,"Hybrid (PPO, then evolution)",PPO,Evolution strategies,"PPO, matched compute",Almgren-Chriss,TWAP
+KNN resampling,8.66,8.71,8.68,8.66,8.77,10.15
+agent-based,10.51,10.49,10.50,10.51,10.39,10.24
+generative,7.76,7.99,7.79,7.85,7.81,8.65
+high volatility,9.38,9.72,9.43,9.46,9.16,11.80
+longer horizon,12.06,13.93,12.10,12.20,12.83,22.55
+larger order,34.36,34.46,34.16,33.95,32.69,34.66
+baseline,10.35,10.94,10.38,10.37,10.29,14.50
+observation noise,10.90,12.12,11.27,11.33,10.84,14.97
+latency,10.17,10.70,10.16,10.26,10.01,14.77
+missing book levels,10.50,11.84,10.49,10.71,10.29,14.50
+activity x 0.8,9.99,10.64,10.00,10.05,9.95,13.24
+activity x 1.2,11.01,11.44,11.03,11.07,11.11,16.97

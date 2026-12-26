@@ -1,0 +1,58 @@
+{
+ "T1": {
+  "condition": "real deep book, h=0",
+  "policy": "BRACE",
+  "cvar_policy": 44.24728619366157,
+  "cvar_twap": 33.742587075582364,
+  "diff": 10.504699118079209,
+  "ci95": [
+   7.950867962509971,
+   13.321263436545081
+  ],
+  "p_one_sided": 1.0,
+  "p_holm": 1.0,
+  "supported": false
+ },
+ "T2": {
+  "condition": "real deep book, h=0",
+  "policy": "BRACE + SNES",
+  "cvar_policy": 50.18593051445193,
+  "cvar_twap": 33.742587075582364,
+  "diff": 16.44334343886957,
+  "ci95": [
+   13.278493639963836,
+   19.73983844837819
+  ],
+  "p_one_sided": 1.0,
+  "p_holm": 1.0,
+  "supported": false
+ },
+ "T3": {
+  "condition": "real deep book, h=60",
+  "policy": "BRACE",
+  "cvar_policy": 97.75626326212068,
+  "cvar_twap": 94.91722520037395,
+  "diff": 2.8390380617467343,
+  "ci95": [
+   -0.06610531214272898,
+   5.659090364902633
+  ],
+  "p_one_sided": 0.9726,
+  "p_holm": 1.0,
+  "supported": false
+ },
+ "T4": {
+  "condition": "registered replay, VWAP benchmark",
+  "policy": "BRACE",
+  "cvar_policy": 15.97365532135709,
+  "cvar_twap": 11.772416685200676,
+  "diff": 4.201238636156413,
+  "ci95": [
+   3.149441308571352,
+   5.308296060772109
+  ],
+  "p_one_sided": 1.0,
+  "p_holm": 1.0,
+  "supported": false
+ }
+}

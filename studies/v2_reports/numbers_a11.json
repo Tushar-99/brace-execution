@@ -1,0 +1,131 @@
+{
+ "iex": {
+  "P1": {
+   "text": "brace - stack@qrr (mean) below 0 on >= 5 of the 6 perturbation sets",
+   "below": 0,
+   "of": 6,
+   "missing": 0,
+   "met": false
+  },
+  "P2": {
+   "text": "brace - stack@qrr (CVaR95) below 0 on more of the 13 sets than above 0",
+   "below": 11,
+   "above": 0,
+   "of": 13,
+   "missing": 0,
+   "met": true
+  },
+  "P3": {
+   "text": "brace - ac_cal (mean) below 0 on at most 1 of the 4 replay sets",
+   "below": 0,
+   "of": 4,
+   "missing": 0,
+   "met": true
+  },
+  "P4": {
+   "text": "BRACE's limit fill rate (mean over seeds) lower on rp_test than on v2_test",
+   "v2_test": null,
+   "rp_test": 0.19312836744509373,
+   "met": null
+  },
+  "P5": {
+   "text": "brace trained here - brace trained on Nasdaq (mean) below 0 on >= 3 of the 4 primary sets",
+   "below": 4,
+   "of": 4,
+   "per_set": {
+    "v2_test": "below 0",
+    "v2_oot": "below 0",
+    "v2_heldout_test": "below 0",
+    "v2_heldout_oot": "below 0"
+   },
+   "missing": 0,
+   "met": true
+  }
+ },
+ "chix": {
+  "P1": {
+   "text": "brace - stack@qrr (mean) below 0 on >= 5 of the 6 perturbation sets",
+   "below": 0,
+   "of": 6,
+   "missing": 0,
+   "met": false
+  },
+  "P2": {
+   "text": "brace - stack@qrr (CVaR95) below 0 on more of the 13 sets than above 0",
+   "below": 0,
+   "above": 5,
+   "of": 13,
+   "missing": 0,
+   "met": false
+  },
+  "P3": {
+   "text": "brace - ac_cal (mean) below 0 on at most 1 of the 4 replay sets",
+   "below": 2,
+   "of": 4,
+   "missing": 0,
+   "met": false
+  },
+  "P4": {
+   "text": "BRACE's limit fill rate (mean over seeds) lower on rp_test than on v2_test",
+   "v2_test": 0.31834203538038036,
+   "rp_test": 0.2991107131962851,
+   "met": true
+  },
+  "P5": {
+   "text": "brace trained here - brace trained on Nasdaq (mean) below 0 on >= 3 of the 4 primary sets",
+   "below": 4,
+   "of": 4,
+   "per_set": {
+    "v2_test": "below 0",
+    "v2_oot": "below 0",
+    "v2_heldout_test": "below 0",
+    "v2_heldout_oot": "below 0"
+   },
+   "missing": 0,
+   "met": true
+  }
+ },
+ "nas40": {
+  "P1": {
+   "text": "brace - stack@qrr (mean) below 0 on >= 5 of the 6 perturbation sets",
+   "below": 0,
+   "of": 6,
+   "missing": 0,
+   "met": false
+  },
+  "P2": {
+   "text": "brace - stack@qrr (CVaR95) below 0 on more of the 13 sets than above 0",
+   "below": 12,
+   "above": 0,
+   "of": 13,
+   "missing": 0,
+   "met": true
+  },
+  "P3": {
+   "text": "brace - ac_cal (mean) below 0 on at most 1 of the 4 replay sets",
+   "below": 0,
+   "of": 4,
+   "missing": 0,
+   "met": true
+  },
+  "P4": {
+   "text": "BRACE's limit fill rate (mean over seeds) lower on rp_test than on v2_test",
+   "v2_test": 0.4491044139869411,
+   "rp_test": 0.21649743150878026,
+   "met": true
+  },
+  "P5": {
+   "text": "brace trained here - brace trained on Nasdaq (mean) below 0 on >= 3 of the 4 primary sets",
+   "below": 3,
+   "of": 4,
+   "per_set": {
+    "v2_test": "below 0",
+    "v2_oot": "below 0",
+    "v2_heldout_test": "contains 0",
+    "v2_heldout_oot": "below 0"
+   },
+   "missing": 0,
+   "met": true
+  }
+ }
+}
