@@ -200,11 +200,14 @@ def make_deep_sim_class(ImpactReplaySim):
     """DeepReplaySim on top of review_A13 harness.ImpactReplaySim (imported by the caller with its env set up)."""
 
     class DeepReplaySim(ImpactReplaySim):
-        def __init__(self, *a, deep=None, registered_visible=False, **kw):
+        def __init__(self, *a, deep=None, registered_visible=False, beyond="a14", **kw):
             super().__init__(*a, **kw)
             if registered_visible and self.half_life != 0:
                 raise ValueError("Registered visible fills require instantaneous refill (h=0)")
+            if beyond not in ("a14", "flat", "thin", "thick"):
+                raise ValueError(f"unknown rule beyond the record: {beyond}")
             self.registered_visible = registered_visible
+            self.beyond = beyond          # v4d (PLAN_V4d_stress.md): how depth beyond the KD recorded levels is priced
             self.R_qd = torch.as_tensor(deep["qd"][:, K_REG:KD], dtype=torch.float32, device=self.dev)   # bid 4..KD
             self.R_q0d = torch.as_tensor(deep["q0d"][:, K_REG:KD], dtype=torch.float32, device=self.dev)
             self.n_beyond_real = 0
@@ -232,6 +235,15 @@ def make_deep_sim_class(ImpactReplaySim):
                 return self.D
             return self.D * torch.pow(torch.tensor(0.5, device=self.dev),
                                       (self.t - self.tD).clamp_min(0) / self.half_life)
+
+        def beyond_sizes(self, B, E2):
+            """Levels beyond the record. a14: the window's mean visible level size (registered rule); thin / thick: 0.5 x /
+            2 x that size; flat: unlimited depth one coarse tick beyond level KD (the cheapest price beyond the record)."""
+            if self.beyond == "a14":
+                return self.lvl_size.unsqueeze(1).expand(B, E2)
+            if self.beyond == "flat":                   # no levels: agent_market prices the overflow at level KD + 1
+                return torch.zeros(B, E2, dtype=self.lvl_size.dtype, device=self.dev)
+            return ((0.5 if self.beyond == "thin" else 2.0) * self.lvl_size).unsqueeze(1).expand(B, E2)
 
         @staticmethod
         def price_market(sizes, price, D, rem):
@@ -268,8 +280,12 @@ def make_deep_sim_class(ImpactReplaySim):
                     rem = torch.where(mask, rem, torch.zeros_like(rem))
             deep = self.deep_now()
             E2 = self.E - (KD - K)
-            sizes = torch.cat([vis, deep, self.lvl_size.unsqueeze(1).expand(B, E2)], 1)
+            sizes = torch.cat([vis, deep, self.beyond_sizes(B, E2)], 1)
             price = self.pref.unsqueeze(1) - (torch.arange(K + self.E, device=self.dev).float() + 0.5)
+            if self.beyond == "flat":
+                # every share beyond the record at one coarse tick beyond level KD: price_market prices the overflow at
+                # the last column, so cut the ladder there (a huge level size instead loses the depth below it in float32)
+                sizes, price = sizes[:, :KD + 1], price[:, :KD + 1]
             fill, cash, exe = self.price_market(sizes, price, D, rem)
             act_any = mask & (rem > 1e-9)
             beyond_vis = act_any & ((D + rem) > vis.sum(1) + 1e-9)

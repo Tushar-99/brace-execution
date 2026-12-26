@@ -140,6 +140,9 @@ def load_policy(path, dev="cuda", greedy=True, _home=None):
             base = PPOBase(load_policy(pol_dir / f"{spec['base_rid']}.pt", dev, greedy=True, _home=_home).ac)
         elif spec["base"] == "dqn":
             base = DQNBase(load_policy(pol_dir / f"{spec['base_rid']}.pt", dev, _home=_home))
+        elif spec["base"] == "mmm":                    # v4 (PLAN_V4_overlay.md): SNES correction on top of MMM
+            from brace.v3.overlay import MMMBase
+            base = MMMBase(spec["base_kT"])
         else:
             prior = PriorNet(spec["d_obs"], spec["n_actions"]).to(dev)
             pp = Path(spec["prior_path"])

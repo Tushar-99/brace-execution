@@ -7,6 +7,7 @@
   python ptests.py t11      -> out/T11.json    W2c dose-response (Spearman, permutation over seeds)
   python ptests.py t12      -> out/T12.json    W3b VWAP-objective BRACE on the interval-VWAP benchmark (PLAN_V3_amend2.md)
   python ptests.py t13      -> out/T13.json    W2a test-time adversary, permutation over 10 + 10 seeds (PLAN_V3_amend3.md)
+  python ptests.py t18      -> out/T18T20.json v4 overlays (PLAN_V4_overlay.md), Holm over {T18, T19, T20}
   python ptests.py t14      -> out/T14.json    L9 equal training budget: BRACE + SNES vs equal-budget BRACE (PLAN_V3_amend4.md)
 Day-clustered paired bootstrap over the set's trading days (10,000 resamples), one-sided p = share of resamples with
 policy CVaR95 - comparator CVaR95 >= 0; per-run CVaR95 averaged over seeds.
@@ -293,6 +294,12 @@ def t14():
     print(json.dumps(res, indent=1))
 
 
+def t18():
+    """PLAN_V4_overlay.md: T18-T20 (BRACE's SNES correction on MMM / TWAP), seed 20261219, Holm over three."""
+    from v4_report import report
+    report(V3)
+
+
 def t15():
     """PLAN_V3_W1c.md: T15-T17 on the real 10-level book at h = 0 (W1 setting of T1), seed 20261207, Holm over three."""
     from w1c_report import report
@@ -300,4 +307,4 @@ def t15():
 
 
 if __name__ == "__main__":
-    {"t5t6": t5t6, "g2": g2, "t7t8": t7t8, "t9t10": t9t10, "t11": t11, "t12": t12, "t13": t13, "t14": t14, "t15": t15}[sys.argv[1]]()
+    {"t5t6": t5t6, "g2": g2, "t7t8": t7t8, "t9t10": t9t10, "t11": t11, "t12": t12, "t13": t13, "t14": t14, "t15": t15, "t18": t18}[sys.argv[1]]()
